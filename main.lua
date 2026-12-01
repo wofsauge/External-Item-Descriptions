@@ -423,7 +423,7 @@ function EID:HandleScaleKey()
 	local scaleKey = EID.Config["SizeHotkey"]
 
 	-- press and hold ScaleKey
-	if Input.IsButtonPressed(scaleKey, 0) then
+	if Input.IsButtonPressed(scaleKey, EID:GetKeyboardControllerIndex()) then
 		if scaleHoldFrame > 60 then
 			EID.MCM_OptionChanged = true
 			local newScale
