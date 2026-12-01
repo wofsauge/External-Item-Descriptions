@@ -580,7 +580,7 @@ local function getHotkeyString()
 	local hideDesc = EID:getDescriptionEntry("CraftingHideKey")
 	local previewDesc = EID:getDescriptionEntry("CraftingPreviewKey")
 
-	local controllerEnabled = EID.bagPlayer.ControllerIndex > 0
+	local controllerEnabled = EID.bagPlayer.ControllerIndex ~= EID:GetKeyboardControllerIndex()
 	local hideKey = EID.KeyboardToString[EID.Config["CraftingHideKey"]]
 	local hideButton = controllerEnabled and EID.ButtonToIconMap[EID.Config["CraftingHideButton"]]
 	local previewKey = EID.KeyboardToString[EID.Config["CraftingResultKey"]]
@@ -855,11 +855,11 @@ function EID:handleBagOfCraftingUpdating()
 
 	-- Check for Hide/Preview hotkeys; prevent them from triggering while in MCM
 	if not ModConfigMenu or not ModConfigMenu.IsVisible then
-		if Input.IsButtonTriggered(EID.Config["CraftingHideKey"], 0) or Input.IsButtonTriggered(EID.Config["CraftingHideButton"], EID.bagPlayer.ControllerIndex) then
+		if Input.IsButtonTriggered(EID.Config["CraftingHideKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingHideButton"], EID.bagPlayer.ControllerIndex) then
 			EID.CraftingIsHidden = not EID.CraftingIsHidden
 		end
 
-		if Input.IsButtonTriggered(EID.Config["CraftingResultKey"], 0) or Input.IsButtonTriggered(EID.Config["CraftingResultButton"], EID.bagPlayer.ControllerIndex) then
+		if Input.IsButtonTriggered(EID.Config["CraftingResultKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingResultButton"], EID.bagPlayer.ControllerIndex) then
 			EID.ShowCraftingResult = not EID.ShowCraftingResult
 		end
 	end

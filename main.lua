@@ -405,7 +405,7 @@ EID:AddCallback(ModCallbacks.MC_PRE_USE_ITEM, EID.CheckVoidAbsorbs, CollectibleT
 function EID:HandleRenderingKeys()
 	-- scale key must be handled before resetting to non-local mode
 	EID:HandleScaleKey()
-	if Input.IsButtonTriggered(EID.Config["HideKey"], 0) or (EID.player and Input.IsButtonTriggered(EID.Config["HideButton"], EID.player.ControllerIndex)) then
+	if Input.IsButtonTriggered(EID.Config["HideKey"], EID:GetKeyboardControllerIndex()) or (EID.player and Input.IsButtonTriggered(EID.Config["HideButton"], EID.player.ControllerIndex)) then
 		EID.isHidden = not EID.isHidden
 	end
 end
@@ -445,7 +445,7 @@ function EID:HandleScaleKey()
 		end
 	end
 	-- press ScaleKey
-	if Input.IsButtonTriggered(scaleKey, 0) then
+	if Input.IsButtonTriggered(scaleKey, EID:GetKeyboardControllerIndex()) then
 		EID.MCM_OptionChanged = true
 		scaleHoldFrame = 0
 		local scale = EID.Scale

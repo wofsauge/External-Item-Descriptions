@@ -299,7 +299,7 @@ EID.ItemReminderDescriptionModifier = {
 			if total < 8 then text = text .. "#{{Warning}} ".. EID:getDescriptionEntry("CraftingWarningAvailableItems") end
 			
 			if EID.CraftingIsHidden then
-				local controllerEnabled = EID.bagPlayer.ControllerIndex > 0
+				local controllerEnabled = EID.bagPlayer.ControllerIndex ~= EID:GetKeyboardControllerIndex()
 				local hideKey = EID.KeyboardToString[EID.Config["CraftingHideKey"]]
 				local hideButton = controllerEnabled and EID.ButtonToIconMap[EID.Config["CraftingHideButton"]]
 				text = text .. "#!!! ".. EID:ReplaceVariableStr(EID:getDescriptionEntry("CraftingIsHidden"), 1, (hideKey or hideButton))

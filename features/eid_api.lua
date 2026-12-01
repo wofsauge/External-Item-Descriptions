@@ -3466,3 +3466,13 @@ function EID:ShouldShowPillAsIdentified(pillColor)
 		return false
 	end
 end
+
+--- Helper function to get the keyboard controller index for the Keyboard controller.
+--- In Rep+ Patch 1.9.7.19.J511, the keyboard controller index was changed to 4294967294, which is the max value of a uint32 minus 2.
+function EID:GetKeyboardControllerIndex()
+    if EID.isRepentancePlus and not REPENTOGON then
+        return 4294967294
+    else
+        return 0
+    end
+end
