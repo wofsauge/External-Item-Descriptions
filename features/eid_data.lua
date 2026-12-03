@@ -268,6 +268,10 @@ EID.InlineIcons = {
 	["Trinket"] = {"Trinket", 0, 7, 7},
 	----- Use Markup "Trinket"+ ITEMID to render trinket sprites (example: {{Trinket1}} = Swallowed Penny)
 	----- Modded Trinket-icons are automatically generated. No code needed!
+	-- Golden Trinket
+	["GoldenTrinket"] = {"GoldenTrinket", -1, 7, 7},
+	----- Use Markup "GoldenTrinket"+ ITEMID to render golden trinket sprites (example: {{GoldenTrinket1}} = Swallowed Penny)
+	----- Modded Golden Trinket-icons are automatically generated. No code needed!
 
 	-- Machines
 	["Slotmachine"] = {"machines", 0, 8, 7, 0, 3},

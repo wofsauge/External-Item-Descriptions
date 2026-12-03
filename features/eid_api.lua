@@ -1289,13 +1289,20 @@ function EID:createItemIconObject(str)
 		item = EID.itemConfig:GetTrinket(tonumber(trinketID))
 		subTypeIdentifier = tonumber(trinketID)
 	end
-	local cardID,numReplace3 = string.gsub(str, "Card", "")
-	if numReplace3 > 0 and cardID ~= "" and tonumber(cardID) ~= nil then
+	local goldenTrinketID,numReplace3 = string.gsub(str, "GoldenTrinket", "")
+	local isGoldenEffect = false
+	if numReplace3 > 0 and goldenTrinketID ~= "" and tonumber(goldenTrinketID) ~= nil then
+		item = EID.itemConfig:GetTrinket(tonumber(goldenTrinketID))
+		subTypeIdentifier = tonumber(goldenTrinketID)
+		isGoldenEffect = true
+	end
+	local cardID,numReplace4 = string.gsub(str, "Card", "")
+	if numReplace4 > 0 and cardID ~= "" and tonumber(cardID) ~= nil then
 		if tonumber(cardID) > maxCardID then return EID.InlineIcons[str] or EID.InlineIcons["Card"] end
 		return {"Cards", tonumber(cardID)-1, 8, 8, 0, 1, EID.CardPillSprite}
 	end
-	local pillID,numReplace4 = string.gsub(str, "Pill", "")
-	if numReplace4 > 0 and pillID ~= "" and tonumber(pillID) ~= nil then
+	local pillID,numReplace5 = string.gsub(str, "Pill", "")
+	if numReplace5 > 0 and pillID ~= "" and tonumber(pillID) ~= nil then
 		if tonumber(pillID % 2048) > maxPillID then return EID.InlineIcons[str] or EID.InlineIcons["Pill"] end
 		return {"Pills", tonumber(pillID % 2048)-1, 9, 8, 0, 1, EID.CardPillSprite}
 	end
@@ -1311,6 +1318,9 @@ function EID:createItemIconObject(str)
 		spriteDummy:ReplaceSpritesheet(0, backgroundImage)
 		spriteDummy:ReplaceSpritesheet(1, item.GfxFileName)
 		spriteDummy:LoadGraphics()
+		if isGoldenEffect then
+			return { "ItemIconGolden", -1, 11, 8, -2, -2, spriteDummy }
+		end
 		local newDynamicSprite = { "ItemIcon", subTypeIdentifier, 11, 8, -2, -2, spriteDummy }
 		dynamicSpriteCache[backgroundImage .. str] = newDynamicSprite
 		return newDynamicSprite
