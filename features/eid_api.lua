@@ -2502,7 +2502,7 @@ function EID:PlayersActionPressed(button, inputFunc)
 	end
 	if EID.isRepentancePlus and not REPENTOGON then
 		-- Rep+ v1.9.7.20 compatibility: controllerindex -1 checks all players. this is needed because controller actions are not mapped correctly in this patch
-		if EID:PlayerActionPressed(button, -1, inputFunc) then return true, 0 end
+		if EID:PlayerActionPressed(button, -1, inputFunc) then return true, 1 end
 	end
 	return false
 end
