@@ -2497,10 +2497,25 @@ end
 ---@param inputFunc nil | fun(button: BTN, playerIndex: integer): boolean
 ---@return boolean, integer?
 function EID:PlayersActionPressed(button, inputFunc)
-	inputFunc = inputFunc or Input.IsActionPressed
 	for k,v in pairs(EID.controllerIndexes) do
-		if inputFunc(button, k) then return true, v end
+		if EID:PlayerActionPressed(button, k, inputFunc) then return true, v end
 	end
+	if EID.isRepentancePlus and not REPENTOGON then
+		-- Rep+ v1.9.7.20 compatibility: controllerindex -1 checks all players. this is needed because controller actions are not mapped correctly in this patch
+		if EID:PlayerActionPressed(button, -1, inputFunc) then return true, 0 end
+	end
+	return false
+end
+
+---Returns true if the player is pressing the given button (you can also specify any of the input functions)
+---@generic BTN
+---@param button BTN
+---@param controllerIndex integer
+---@param inputFunc? nil | fun(button: BTN, playerIndex: integer): boolean
+---@return boolean, integer?
+function EID:PlayerActionPressed(button, controllerIndex, inputFunc)
+	inputFunc = inputFunc or Input.IsActionPressed
+	if inputFunc(button, controllerIndex) then return true, controllerIndex end
 	return false
 end
 
