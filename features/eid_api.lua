@@ -2500,22 +2500,18 @@ function EID:PlayersActionPressed(button, inputFunc)
 	for k,v in pairs(EID.controllerIndexes) do
 		if EID:PlayerActionPressed(button, k, inputFunc) then return true, v end
 	end
-	if EID.isRepentancePlus and not REPENTOGON then
-		-- Rep+ v1.9.7.20 compatibility: controllerindex -1 checks all players. this is needed because controller actions are not mapped correctly in this patch
-		if EID:PlayerActionPressed(button, -1, inputFunc) then return true, 1 end
-	end
 	return false
 end
 
 ---Returns true if the player is pressing the given button (you can also specify any of the input functions)
 ---@generic BTN
 ---@param button BTN
----@param controllerIndex integer
+---@param controllerIndex integer The player's ControllerIndex
 ---@param inputFunc? nil | fun(button: BTN, playerIndex: integer): boolean
 ---@return boolean, integer?
 function EID:PlayerActionPressed(button, controllerIndex, inputFunc)
 	inputFunc = inputFunc or Input.IsActionPressed
-	if inputFunc(button, controllerIndex) then return true, controllerIndex end
+	if inputFunc(button, EID:GetInputControllerIndex(controllerIndex)) then return true, controllerIndex end
 	return false
 end
 
@@ -3500,4 +3496,23 @@ function EID:GetKeyboardControllerIndex()
     else
         return 0
     end
+end
+
+--- Converts a player's ControllerIndex into the controller index expected by the Input functions.
+--- Since Rep+ v1.9.7.20 (the patch that added Input.GetKeyboardDeviceId), the Input functions remap their controller index:
+--- 0 reads the keyboard, -1 (any device) and the keyboard device id are kept, and any other index N reads device N - 1.
+--- EntityPlayer.ControllerIndex still returns the device id itself (keyboard: 4294967294, first controller: 0),
+--- so passing it unchanged reads the wrong device for controller players.
+---@param controllerIndex integer
+---@return integer
+function EID:GetInputControllerIndex(controllerIndex)
+	if not EID.isRepentancePlus or REPENTOGON or not Input.GetKeyboardDeviceId then
+		return controllerIndex
+	end
+	local deviceId = controllerIndex
+	if deviceId > 0x7FFFFFFF then deviceId = deviceId - 0x100000000 end -- ControllerIndex is returned as an unsigned 32 bit value
+	if deviceId < 0 then
+		return controllerIndex -- keyboard (-2) or any device (-1)
+	end
+	return controllerIndex + 1
 end

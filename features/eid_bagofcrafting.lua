@@ -481,7 +481,7 @@ local icount = 0
 ---@diagnostic disable-next-line: duplicate-set-field
 function EID:BoCTrackBagHolding()
 	if not IsTaintedCain() then return end
-	local isCardHold = Input.IsActionPressed(ButtonAction.ACTION_PILLCARD, EID.bagPlayer.ControllerIndex)
+	local isCardHold = Input.IsActionPressed(ButtonAction.ACTION_PILLCARD, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex))
 	local animationName = EID.bagPlayer:GetSprite():GetAnimation()
 	if isCardHold and string.match(animationName, "PickupWalk") and #EID.BoC.BagItems>=8 then
 		holdCounter = holdCounter + 1
@@ -517,7 +517,7 @@ end
 -- only Tainted Cain's consumable slot bag can have its ingredients shifted
 ---@diagnostic disable-next-line: duplicate-set-field
 function EID:BoCDetectBagContentShift()
-	if Input.IsActionTriggered(ButtonAction.ACTION_DROP, EID.bagPlayer.ControllerIndex) and IsTaintedCain() then
+	if Input.IsActionTriggered(ButtonAction.ACTION_DROP, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) and IsTaintedCain() then
 		shiftBagContent()
 	end
 end
@@ -855,11 +855,11 @@ function EID:handleBagOfCraftingUpdating()
 
 	-- Check for Hide/Preview hotkeys; prevent them from triggering while in MCM
 	if not ModConfigMenu or not ModConfigMenu.IsVisible then
-		if Input.IsButtonTriggered(EID.Config["CraftingHideKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingHideButton"], EID.bagPlayer.ControllerIndex) then
+		if Input.IsButtonTriggered(EID.Config["CraftingHideKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingHideButton"], EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			EID.CraftingIsHidden = not EID.CraftingIsHidden
 		end
 
-		if Input.IsButtonTriggered(EID.Config["CraftingResultKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingResultButton"], EID.bagPlayer.ControllerIndex) then
+		if Input.IsButtonTriggered(EID.Config["CraftingResultKey"], EID:GetKeyboardControllerIndex()) or Input.IsButtonTriggered(EID.Config["CraftingResultButton"], EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			EID.ShowCraftingResult = not EID.ShowCraftingResult
 		end
 	end
@@ -872,17 +872,17 @@ function EID:handleBagOfCraftingUpdating()
 	end
 
 	-- Check for Hold Tab key inputs
-	if displayingRecipeList and Input.IsActionPressed(EID.Config["BagOfCraftingToggleKey"], EID.bagPlayer.ControllerIndex, true) then
+	if displayingRecipeList and Input.IsActionPressed(EID.Config["BagOfCraftingToggleKey"], EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex), true) then
 		EID.TabDescThisFrame = true
 		EID.bagPlayer.ControlsCooldown = 2
-		if Input.IsActionTriggered(ButtonAction.ACTION_SHOOTDOWN, EID.bagPlayer.ControllerIndex) then
+		if Input.IsActionTriggered(ButtonAction.ACTION_SHOOTDOWN, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			bagOfCraftingOffset = math.min(numResults-(numResults%EID.Config["BagOfCraftingResults"]), bagOfCraftingOffset + EID.Config["BagOfCraftingResults"])
 			downHeld = Isaac.GetTime()
-		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTUP, EID.bagPlayer.ControllerIndex) then
+		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTUP, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			bagOfCraftingOffset = math.max(0, bagOfCraftingOffset - EID.Config["BagOfCraftingResults"])
 			upHeld = Isaac.GetTime()
 		--lock the current results so you can actually do a recipe that you've scrolled down to without losing it
-		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTLEFT, EID.bagPlayer.ControllerIndex, true) then
+		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTLEFT, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex), true) then
 			EID.RefreshBagTextbox = true
 			if (lockedResults == nil) then
 				lockedResults = queryString
@@ -892,21 +892,21 @@ function EID:handleBagOfCraftingUpdating()
 				EID:BoCSSetLocked(false)
 			end
 		--refresh the recipes
-		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTRIGHT, EID.bagPlayer.ControllerIndex) then
+		elseif Input.IsActionTriggered(ButtonAction.ACTION_SHOOTRIGHT, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			if (lockedResults == nil) then
 				refreshNextTick = true
 			end
 		end
 		--scroll pages quickly if the button is held
-		if Input.IsActionPressed(ButtonAction.ACTION_SHOOTDOWN, EID.bagPlayer.ControllerIndex) and Isaac.GetTime() - downHeld > 750 then
+		if Input.IsActionPressed(ButtonAction.ACTION_SHOOTDOWN, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) and Isaac.GetTime() - downHeld > 750 then
 			bagOfCraftingOffset = math.min(numResults-(numResults%EID.Config["BagOfCraftingResults"]), bagOfCraftingOffset + EID.Config["BagOfCraftingResults"])
 			downHeld = Isaac.GetTime() - 700
-		elseif Input.IsActionPressed(ButtonAction.ACTION_SHOOTUP, EID.bagPlayer.ControllerIndex) and Isaac.GetTime() - upHeld > 750 then
+		elseif Input.IsActionPressed(ButtonAction.ACTION_SHOOTUP, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) and Isaac.GetTime() - upHeld > 750 then
 			bagOfCraftingOffset = math.max(0, bagOfCraftingOffset - EID.Config["BagOfCraftingResults"])
 			upHeld = Isaac.GetTime() - 700
 		end
 		--reset bag contents when holding Use Pill/Card
-		if Input.IsActionPressed(ButtonAction.ACTION_PILLCARD, EID.bagPlayer.ControllerIndex) then
+		if Input.IsActionPressed(ButtonAction.ACTION_PILLCARD, EID:GetInputControllerIndex(EID.bagPlayer.ControllerIndex)) then
 			resetBagCounter = resetBagCounter + 1
 			if resetBagCounter > 120 then
 				EID.BoC.BagItems = {}
