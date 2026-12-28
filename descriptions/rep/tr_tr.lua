@@ -2348,8 +2348,8 @@ EID.descriptions[languageCode].GlowingHourglassTransformed = "Sonraki katta yine
 EID.descriptions[languageCode].ModdedRecipesWarningText = "Mod eşyaları varken torbadan çıkacak eşya yanlış görünebilir!#Doğrusunu görmek için REPENTOGON kur#(Bu uyarıyı EID ayarlarından kapatabilirsin)"
 EID.descriptions[languageCode].OldGameVersionWarningText = "EID, oyunun en yeni Steam sürümüne göre hazırlandı#Senin sürümün desteklenmiyor, bazı bilgiler yanlış olabilir#(Bu uyarıyı EID ayarlarından kapatabilirsin)"
 EID.descriptions[languageCode].PandorasBoxStrangeKeyEffect = "Bunun yerine anahtarın gider, rastgele havuzlardan 6 eşya çıkar"
+EID.descriptions[languageCode].PurityBoosts = {"↑ {{Tears}} +2 Atış Hızı", "↑ {{Speed}} +0.5 Hız", "↑ {{Range}} +3 Menzil", [0] = "↑ {{Damage}} +4 Hasar"}
 EID.descriptions[languageCode].ResultsWithX = "({1} varken)"
-EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} TEK KULLANIMLIK {{Warning}}"
 EID.descriptions[languageCode].TaintedCainPedestalBase = "Dokununca 3-8 rastgele ganimete dönüşür"
 EID.descriptions[languageCode].TaintedCainPedestalBaseBirthright = "Dokununca {{BlinkBirthright}}6-16{{CR}} rastgele ganimete dönüşür"
 EID.descriptions[languageCode].TaintedCainPedestalBonus = "%33 ihtimalle fazladan {1}"
@@ -2358,16 +2358,13 @@ EID.descriptions[languageCode].TaintedCainPedestalGuaranteed = "Kesin çıkar: {
 EID.descriptions[languageCode].TaintedCainPedestalLuckyToe = "%66 ihtimalle fazladan 1 ganimet"
 EID.descriptions[languageCode].TaintedCainPedestalLuckyToeBirthright = "%66 ihtimalle fazladan {{BlinkBirthright}}2{{CR}} ganimet"
 EID.descriptions[languageCode].VariableCharge = "{1} şarj:"
+EID.descriptions[languageCode].VoidNames = {"{1} Hız", "{1} Atış Hızı", "{1} Hasar", "{1} Menzil", "{1} Gözyaşı Hızı", "{1} Şans"}
 EID.descriptions[languageCode].VoidOptionText = " yutulur, bu kalır"
 EID.descriptions[languageCode].VoidShopText = "Alıp hemen yutarsan kazanacakların:"
-EID.descriptions[languageCode].diceHeader = "[Zar Odası]"
 EID.descriptions[languageCode].goldenTrinket = "Etkisi iki katına çıktı!"
 EID.descriptions[languageCode].itemPoolFor = "Eşya havuzu:"
 EID.descriptions[languageCode].itemPoolNames = {"Dükkan", "Boss", "Şeytan", "Melek", "Gizli Oda", "Kütüphane", "Bul Karayı Al Parayı", "Altın Sandık", "Kırmızı Sandık", "Dilenci", "Şeytan Dilenci", "Lanet Odası", "Anahtar Dilencisi", "Şarjlı Otlakçı", "Annemin Sandığı", "Açgözlü Hazine", "Açgözlü Boss", "Açgözlü Dükkan", "Açgözlü Şeytan", "Açgözlü Melek", "Açgözlü Lanet", "Açgözlü Gizli Oda", "Kanca Makinesi", "Ultra Gizli Oda", "Bomba Otlakçısı", "Planetaryum", "Eski Sandık", "Bebek Dükkanı", "Ahşap Sandık", "Çürük Dilenci", [0] = "Hazine"}
-EID.descriptions[languageCode].languageName = "Turkish"
 EID.descriptions[languageCode].quadrupledTrinket = "Etkisi dört katına çıktı!"
-EID.descriptions[languageCode].sacrificeHeader = "[Sonraki kurban]"
 EID.descriptions[languageCode].spindownError = "Eşya yok olur"
 EID.descriptions[languageCode].transformations = {"", "Guppy", "Mantar Adam", "Beelzebub", "Yapışık", "Kafası Güzel", "Evet anne?!", "Boku Yedik", "Bob", "Leviathan", "Serafim", "Süper Otlakçı", "Kitap Kurdu", "Örümcek Bebek", "Yetişkin", "Ezici", "Ruh Çağıran"}
 EID.descriptions[languageCode].tripledTrinket = "Etkisi üç katına çıktı!"
-EID.descriptions[languageCode].unidentifiedPill = "Tanımlanmamış Hap"
