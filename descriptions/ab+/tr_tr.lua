@@ -869,3 +869,85 @@ EID.descriptions[languageCode].transformations={
 }
 
 EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} TEK KULLANIM {{Warning}}"
+
+---------- Added 28.12.2026 by wicazreyiz: interface texts ----------
+EID.descriptions[languageCode].BlackFeatherInformation = "Sende {{ColorLime}}{1}{{CR}} tane var (+{2} Hasar)"
+EID.descriptions[languageCode].CollectionPageInfo = "Eşyalar sayfanda bu yok, al!"
+EID.descriptions[languageCode].CrookedPennyHeads = "Yazı"
+EID.descriptions[languageCode].CrookedPennyTails = "Tura"
+EID.descriptions[languageCode].ItemReminder = {CategoryNames = {Actives = "Aktif eşyaların", Character = "Karakter bilgisi", Overview = "Üstündekiler", Passives = "Pasif eşyaların", Pockets = "Cebindekiler", Special = "Özel", Trinkets = "Ziynetlerin", Wisps = "Lemegeton ruh alevleri"}, InventoryEmpty = "(Üstünde eşya yok)", ResultHeader = "{1} sonucu"}
+EID.descriptions[languageCode].LuckModifier = "{2} şansla %{1} ihtimal"
+EID.descriptions[languageCode].MCM = {DemoObjectName = "Örnek Nesne", DemoObjectText = "Bu bir Türkçe örnek metin#EID kutusunun genişliğine göre satırların nasıl bölündüğünü göstermek için yazılmış uzun ve güzel bir açıklama!#{{Collectible4}} Bu da güzel bir satır#{{Heart}} Bu satır seni seviyor#{{AngelDevilChance}} Bu satır senin meleğin de olabilir şeytanın da#↑ {{Damage}} +1 Hasar", DemoObjectTransformation = "Örnek Dönüşüm"}
+EID.descriptions[languageCode].PurityBoosts = {"↑ {{Tears}} +2 Atış Hızı", "↑ {{Speed}} +0.5 Hız", "↑ {{Range}} +3 Menzil", [0] = "↑ {{Damage}} +4 Hasar"}
+EID.descriptions[languageCode].RoomTypeNames = {"Normal Oda", "Dükkan", "BEN HATA Odası", "Hazine Odası", "Boss Odası", "Mini Boss Odası", "Gizli Oda", "Süper Gizli Oda", "Oyun Salonu", "Lanet Odası", "Meydan Okuma Odası", "Kütüphane", "Kurban Odası", "Şeytan Odası", "Melek Odası", "Gizli Geçit", "Boss Rush Odası", "Isaac'in Odası", "Boş Yatak Odası", "Mahzen", "Zar Odası", "Karaborsa", "Çıkış Odası", "Planetaryum", "Işınlayıcı Girişi", "Işınlayıcı Çıkışı", "Yol Ayrımı Kapağı", "Mavi Anahtar Odası", "Ultra Gizli Oda", [666] = "Şeytan/Melek Odası", [1024] = "Kırmızı Oda", [1025] = "Özel Kırmızı Oda"}
+EID.descriptions[languageCode].VoidNames = {"{1} Hız", "{1} Atış Hızı", "{1} Hasar", "{1} Menzil", "{1} Gözyaşı Hızı", "{1} Şans"}
+EID.descriptions[languageCode].VoidText = "Yutarsan kazanacakların:"
+EID.descriptions[languageCode].PickupNames = {
+	["5.0"] = "Hiçbiri",
+	["5.10"] = "{{Heart}} Kalp",
+	["5.10.1"] = "{{Heart}} Kalp",
+	["5.10.2"] = "{{HalfHeart}} Yarım Kalp",
+	["5.10.3"] = "{{SoulHeart}} Ruh Kalbi",
+	["5.10.4"] = "{{EternalHeart}} Ebedi Kalp",
+	["5.10.5"] = "{{Heart}} Çift Kalp",
+	["5.10.6"] = "{{BlackHeart}} Siyah Kalp",
+	["5.10.7"] = "{{GoldHeart}} Altın Kalp",
+	["5.10.8"] = "{{HalfSoulHeart}} Yarım Ruh Kalbi",
+	["5.10.9"] = "{{Heart}} Korkak Kalp",
+	["5.10.10"] = "{{BlendedHeart}} Karışık Kalp",
+	["5.10.11"] = "{{EmptyBoneHeart}} Kemik Kalp",
+	["5.10.12"] = "{{RottenHeart}} Çürük Kalp",
+	["5.20"] = "{{Coin}} Para",
+	["5.20.1"] = "{{Crafting8}} Kuruş",
+	["5.20.2"] = "{{Crafting9}} Beşlik",
+	["5.20.3"] = "{{Crafting10}} Onluk",
+	["5.20.4"] = "{{Crafting8}} Çift Kuruş",
+	["5.20.5"] = "{{Crafting11}} Şanslı Kuruş",
+	["5.20.6"] = "{{Crafting9}} Yapışkan Beşlik",
+	["5.20.7"] = "{{Crafting26}} Altın Kuruş",
+	["5.30"] = "{{Key}} Anahtar",
+	["5.30.1"] = "{{Crafting12}} Anahtar",
+	["5.30.2"] = "{{Crafting13}} Altın Anahtar",
+	["5.30.3"] = "{{Crafting12}} Anahtar Destesi",
+	["5.30.4"] = "{{Crafting14}} Şarjlı Anahtar",
+	["5.40"] = "{{Bomb}} Bomba",
+	["5.40.1"] = "{{Crafting15}} Bomba",
+	["5.40.2"] = "{{Crafting15}} Çift Bomba",
+	["5.40.3"] = "{{Crafting15}} Trol Bomba",
+	["5.40.4"] = "{{Crafting16}} Altın Bomba",
+	["5.40.5"] = "{{Crafting15}} Mega Trol Bomba",
+	["5.40.7"] = "{{Crafting17}} Dev Bomba",
+	["5.42"] = "{{Crafting29}} Kaka",
+	["5.42.1"] = "{{Crafting29}} Büyük Kaka",
+	["5.50"] = "{{Chest}} Sandık",
+	["5.51"] = "{{BombChest}} Taş Sandık",
+	["5.52"] = "{{SpikedChest}} Dikenli Sandık",
+	["5.53"] = "{{EternalChest}} Ebedi Sandık",
+	["5.54"] = "{{MimicChest}} Sahte Sandık",
+	["5.55"] = "{{OldChest}} Eski Sandık",
+	["5.56"] = "{{WoodenChest}} Ahşap Sandık",
+	["5.57"] = "{{MegaChest}} Mega Sandık",
+	["5.58"] = "{{HauntedChest}} Perili Sandık",
+	["5.60"] = "{{GoldenChest}} Altın Sandık",
+	["5.69"] = "{{GrabBag}} Kese",
+	["5.69.1"] = "{{GrabBag}} Kese",
+	["5.69.2"] = "{{BlackSack}} Siyah Kese",
+	["5.70"] = "{{Pill}} Hap",
+	["5.90"] = "{{Battery}} Pil",
+	["5.90.0"] = "{{Crafting19}} Küçük Pil",
+	["5.90.1"] = "{{Crafting19}} Küçük Pil",
+	["5.90.2"] = "{{Crafting18}} Mikro Pil",
+	["5.90.3"] = "{{Crafting20}} Mega Pil",
+	["5.90.4"] = "{{Crafting28}} Altın Pil",
+	["5.300"] = "{{Card}} Kart",
+	["5.301"] = "{{Rune}} Rün",
+	["5.350"] = "{{Trinket}} Ziynet",
+	["5.360"] = "{{RedChest}} Kırmızı Sandık",
+}
+EID.descriptions[languageCode].RedToX = {
+	["Red to Black"] = {"↑ {{Heart}} +{1} Can", "{{BlackHeart}} +{1} Siyah Kalp", "↑ {{EmptyHeart}} +{1} Boş kalp haznesi", "{{BlackHeart}} +{1} Siyah Kalp", "↓ {{EmptyHeart}} {1} Can", "↓ {{BlackHeart}} {1} Siyah Kalp"},
+	["Red to Bone"] = {"↑ {{Heart}} +{1} Can", "{{BoneHeart}} +{1} Kemik Kalp", "↑ {{EmptyHeart}} +{1} Boş kalp haznesi", "{{EmptyBoneHeart}} +{1} Boş Kemik Kalp", "{{HealingRed}}", "{{HealingBone}}", "↓ {{EmptyHeart}} {1} Can", "↓ {{EmptyBoneHeart}} {1} Boş Kemik Kalp"},
+	["Red to Coin"] = {"↑ {{Heart}} +{1} Can", "{{CoinHeart}} +{1} Para Kalbi", "↑ {{EmptyHeart}} +{1} Boş kalp haznesi", "{{EmptyCoinHeart}} +{1} Boş Para Kalbi", "{{HealingRed}}", "{{HealingCoin}}", "↓ {{EmptyHeart}} {1} Can", "↓ {{EmptyCoinHeart}} {1} Boş Para Kalbi"},
+	["Red to None"] = {"↑ {{Heart}} +{1} Can", "", "↑ {{EmptyHeart}} +{1} Boş kalp haznesi", "", "↓ {{EmptyHeart}} {1} Can", ""},
+	["Red to Soul"] = {"↑ {{Heart}} +{1} Can", "{{SoulHeart}} +{1} Ruh Kalbi", "↑ {{EmptyHeart}} +{1} Boş kalp haznesi", "{{SoulHeart}} +{1} Ruh Kalbi", "↓ {{EmptyHeart}} {1} Can", "↓ {{SoulHeart}} {1} Ruh Kalbi"},
+}

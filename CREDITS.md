@@ -20,7 +20,7 @@ If you enjoy this mod and want to help on it, check it out on GitHub: https://gi
 - **Russian**: by hell2Pay, fly_6, Dezzelshipc and Sekaz
 - **Spanish**: by Lidia Arroyo Purroy, MartinFierro, maintained by AutisticGoat (Kotry)
 - **Brazilian Portuguese**: by LuanRoger and NotZin02
-- **Turkish**: by Cagdas Salur, Mert Dutal
+- **Turkish**: by Cagdas Salur, Mert Dutal, wicazreyiz
 - **Ukrainian**: by x3xto
 - **Vietnamese**: by Hanzo
 
