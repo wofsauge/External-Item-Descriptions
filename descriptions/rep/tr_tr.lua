@@ -1,11 +1,11 @@
 -------------------------------------------------
------  		Basic Turkish descriptions		-----
------ Translated to Turkish by Çağdaş Salur -----
+-----        Turkish descriptions (Repentance)
 -------------------------------------------------
+-- Translated to Turkish by wicazreyiz
+-- Based on the earlier Turkish language pack by Çağdaş Salur and Mert Dutal
+-- Last Sync with English: 28.12.2026 (EID commit 1fe85ac)
 
--- Last Sync with English: 03.07.2021
-
--- FORMAT: Item ID | Name| Description
+-- FORMAT: Item ID | Name | Description
 -- '#' = starts new line of text
 
 -- Special character markup:
@@ -13,671 +13,2361 @@
 
 local languageCode = "tr_tr"
 
-local repCollectibles={
-	[5] = {"5", "Yansımam", "Bumerang efekti verır#↑ +1.5 Menzil#↑ +60% ekstra Menzil#↑ +0.6 Gözyaşı hızı#↑ +1 Gözyaşı yüksekliği"}, -- My Reflection
-	[6] = {"6", "Bir Numara", "↑ +1.5 Gözyaşı#↓ -1.5 Menzil eksilir#↓ -20% ekstra Menzil eksilir#↑ +0.76 Gözyaşı yüksekliği"}, -- Number One
-	[12] = {"12", "Sihirli Mantar", "↑ +1 HP#↑ +0.3 Hasar#↑ +50% Hasar çarpanı#↑ +1.5 Menzil#↑ +0.3 Hız#↑ +0.5 Gözyaşı yüksekliği#Full can!"},
-	[13] = {"13", "Virüs", "Zehir dokunuşu#↑ +0.2 Hız"}, -- The Virus
-	[14] = {"14", "Yol Kızgınlığı", "↑ +0.3 Hız#↑ +1.5 Menzil#↑ +0.5 Gözyaşı yüksekliği"}, -- Roid Rage
-	[18] = {"18", "Dolar", "+100 Altın"}, -- A Dollar
-	[22] = {"22", "Öğle Yemeği", "↑ +1 HP#Bir kalp iyileştirir"}, -- Lunch
-	[23] = {"23", "Akşam Yemeği", "↑ +1 HP#Bir kalp iyileştirir"}, -- Dinner
-	[24] = {"24", "Tatlı", "↑ +1 HP#Bir kalp iyileştirir"}, -- Dessert
-	[25] = {"25", "Kahvaltı", "↑ +1 HP#Bir kalp iyileştirir"}, -- Breakfast
-	[26] = {"26", "Çürük Et", "↑ +1 HP#Bir kalp iyileştirir"}, -- Rotten Meat
-	[29] = {"29", "Annenin Donu", "↑ +1.5 Menzil#↑ +0.5 Gözyaşı yüksekliği#3-6 Mavi sinek"}, -- Moms Underwear
-	[30] = {"30", "Annenin Topukluları", "↑ +1.5 Menzil#↑ +0.5 Gözyaşı yüksekliği#Dokunulan düşmanlar 12 hasar alır"}, -- Mom's Heels
-	[31] = {"31", "Annenin Ruju", "↑ +2.25 Menzil#↑ +0.5 Gözyaşı yüksekliği#1 Rastgele kalp oluşturur"}, -- Mom's Lipstick
-	[40] = {"40", "Kamikaze!", "Oyuncunun bulunduğu yerde büyük bir patlamaya neden olur#185 hasar verır"}, -- Kamikaze!
-	[42] = {"42", "Amca Beyin Çürük Kafası", "Atılabilir zehir bombası#185 + senin hasarını verir#Zehir bulutu oluşturur"}, -- Bob's Rotten Head
-	[44] = {"44", "Işınlanma", "I AM ERROR odası dışında bır odaya ışınlar#İstenilen yonde hareket ederek biraz yön verilebilir"}, -- Teleport
-	[45] = {"45", "Yum Kalp", "1 kırmızı kalp iyileştirir#Diğer oyuncuları da yarım kalp iyileştirir"}, -- Yum Heart
-	[46] = {"46", "Şanslı Ayak", "↑ +1.0 Şans#Kumarda daha çok kazanma şansı#Oda ödülünü arttırır#Bazı kötü hapları iyiye çevirir"}, -- Lucky Foot
-	[53] = {"53", "Magneto", "Pick-upları kendine çeker#Kasaları uzaktan açabilir, dikenli kasaları hasarsız açar"}, -- Magneto
-	[55] = {"55", "Annenin Gözü", "Arkaya gözyaşı atma şansı"}, -- Mom's Eye
-	[62] = {"62", "Vampirin Çekiciğiği", "↑ +0.3 Hasar#Öldürülen her 13 düşman için yarım kalp iyileştirir"}, -- Charm of the Vampire
-	[64] = {"64", "Steam İndirimi", "Dükkan itemlerinde -50%#Bu item tekrar alındığında fiyatlar daha da düşer"}, -- Steam Sale
-	[67] = {"67", "Kader Kardeş", "Normal gözyaşı arkadaşı#Gözyaşı başına 6 hasar verir"}, -- Sister Maggy
-	[70] = {"70", "Büyüme Hormonları", "↑ +1.0 Hasar#↑ +0.2 Hız"}, -- Growth Hormones
-	[71] = {"71", "Mini Mantar", "↑ +0.3 Hız#↑ +1.5 Menzil#↑ Küçülme"}, -- Mini Mush
-	[72] = {"72", "Tespih", "+3 Ruh Kalbi#↑ 0.5 Gözyaşı#İncil daha yaygın"}, -- Rosary
-	[77] = {"77", "Benim Küçük Unicornum", "Dokunulmazlık#20 dokunma hasarı"}, -- My Little Unicorn
-	[79] = {"79", "İsaret", "↑ +1.0 Hasar#↑ +0.2 Hız#+1 Siyah kalp"}, -- The Mark
-	[80] = {"80", "Antlaşma", "↑ +0.5 Hasar#↑ +0.7 Gözyaşı#+2 Siyah kalp"}, -- The Pact
-	[83] = {"83", "Çivi", "+ Yarım Siyah kalp#↑ +2.0 Hasar#↓ -0.18 Hız eksilir#Dokunma hasarı#Taşları ezer"}, -- The Nail
-	[98] = {"98", "Kalıntı", "Her 7-8 odada Ruh kalbi yaratır"}, -- The Relic
-	[101] = {"101", "Hale", "↑ +1 HP#↑ +0.3 Hasar#↑ +0.2 Gözyaşı#↑ +0.38 Menzil#↑ +0.3 Hız#↑ +0.5 Gözyaşı yüksekliği"}, -- The Halo
-	[106] = {"106", "Bay Mega", "↑ Bomba hasarı x1.85#+5 Bomba"}, -- Mr. Mega
-	[110] = {"110", "Annenin Lensleri", "Donduran gözyaşı atma şansı#↑ +0.38 Menzil#↑ +0.5 Gözyaşı yüksekliği"}, -- Mom's Contacts
-	[121] = {"121", "Garip Mantar (Large)", "↑ +1 Boş kalp konteynırı#↑ +1.0 Hasar#↑ +0.38 Menzil#↓ -0.2 Hız eksilir#↑ +0.5 Gözyaşı yüksekliği"}, -- Odd Mushroom (Large)
-	[123] = {"123", "Canavar El Kitabi", "Rastgele bir arkadaş verir#Kat boyunca sürer"}, -- Monster Manual
-	[129] = {"129", "Domuz Yağı Kovası", "↑ +2 kalp konteynırı#↓ -0.2 Hız eksilir#Yarım kalp iyileştirir"}, -- Bucket of Lard
-	[138] = {"138", "Stigmata", "↑ +1 HP#↑ +0.3 Hasar#1 Kalp iyileştirir"}, -- Stigmata
-	[139] = {"139", "Annenin Çantası", "Artık 2 trinket tutabilirsin#1 rastgele trinket oluşturur"}, -- Mom's Purse
-	[140] = {"140", "Amca Beyin Laneti", "Zehir bombası#+5 bomba#bombalar zehir bulutu bırakır"}, -- Bob's Curse
-	[147] = {"147", "Hanonun Baltası", "Taşları kırar ve kullanıldığında düşmana hasar verir#Baltayı kullandıkça sarjı azalır#Şarjı kat inerken tekrar dolar"}, -- Notched Axe
-	[148] = {"148", "Enfeksiyon", "Hasar aldığında 2-6 sinek yaratır"}, -- Infestation
-	[149] = {"149", "Ipecac", "Patlayan zehir gözyaşları#↑ +40 Hasar#↓ -0.2 Gözyaşı hızı eksilir#↓ Gözyaşı azalır"}, -- Ipecac
-	[152] = {"152", "Teknoloji 2", "Permanent laser attack!#Laser deals 13% of your hasar#↓ Gözyaşı azalır 33%"}, -- Technology 2
-	[158] = {"158", "Kristal Top", "Haritanın tamamını açar#Rastgele kart veya ruh kalbi yaratır#Elde iken:#↑ +15% Planetorium şansı#100% hazine odası atlanırsa"}, -- Crystal Ball
-	[171] = {"171", "Örümcek Götü", "4 saniyeliğine düşmanlkarı yavaşlatır#Tüm düşmanlara 10 hasar#Bununla öldürülen düşmanlar mavi örümcek yaratır"}, -- Spider Butt
-	[176] = {"176", "Kök Hücreleri", "↑ +1 HP#↑ +0.16 Gözyaşı hızı#1 Kalp iyileştirir"}, -- Stem Cells
-	[178] = {"178", "Kutsal Su", "{{Throwable}} {{ColorOrange}}Atılabilir{{CR}}#Atılan yerde havuz oluşturur"}, -- Holy Water
-	[182] = {"182", "Kutsal Kalp", "Balistik gözyaşı#↑ +1 HP#↑ 230% + 1 Hasar#↓ -0.4 Gözyaşı azalır#↓ -0.25 Atış hızı eksilir#↑ +0.5 Menzil"}, -- Sackırmızı kalp
-	[184] = {"184", "Kutsal Kase", "Uçuş sağlar#↑ +1 HP#1 Kalp iyileştirir"}, -- Holy Grail
-	[188] = {"188", "Abel", "Hareketini aynalar#Oyuncuya doğru ateş eder#Gözyaşı başına 3.5 hasar #7.5 Hasar Cain ile oynarken"}, -- Abel
-	[192] = {"192", "Aptallar İçin Telepati", "Balistik gözyaşı oda için#↑ +3 Menzil"}, -- Telepathy for Dummies
-	[193] = {"193", "ET!", "↑ +1 HP#↑ +0.3 Hasar#1 Kalp iyileştirir"}, -- MEAT!
-	[194] = {"194", "Sihirli Top", "↑ +0.16 Gözyaşı hızı#+1 kart#+15% Planetarium şansı"}, -- Magic 8 Ball
-	[197] = {"197", "İsa Suyu", "↑ +0.5 Hasar#↑ +0.38 Menzil.#↑ +0.5 Gözyaşı yüksekliği"}, -- Jesus Juice
-	[203] = {"203", "Erzak Pakedi", "pickupların çift olan versiyonunu düşürme şansı"}, -- Humbling Bundle
-	[205] = {"205", "Keskin Priz", "- yarım kalp = kullanıldığında itemin sarjını 1 doldurur"}, -- Sharp Plug
-	[206] = {"206", "Giyotin", "↑ +1 Hasar#↑ +0.33 Gözyaşı#Kafan artık etrafında döner#Kafadan ateş edersin#Kafa 105 dokunma hasarı verir"}, -- Guillotine
-	[211] = {"211", "Örümcek Bebek", "Hasar alınca 3-5 mavi örümcek yaratır"}, -- Spider Baby
-	[214] = {"214", "Anemic", "↑ +1.5 Menzil#Can azaldığında yerde havuz bırakır"}, -- Anemic
-	[218] = {"218", "Plasenta", "↑ +1 HP#1 Kalp iyileştirir#Zamanla kalplerini doldurur"}, -- Placenta
-	[224] = {"224", "Mesut'un Vücudu", "↓ -20% Menzil eksilir#Gözyaşları temasta 4e ayrılır#Ayrılan gözyaşları yarım hasar verir#↑ -1 gözyaşı gecikmesi maksimum limiti geçebilir"}, -- Cricket's Body
-	[228] = {"228", "Annenin Parfümü", "Korku gözyaşları atma şansı#↑ -1 gözyaşı gecikmesi maksimum limiti geçebilir"}, -- Moms Perfume
-	[230] = {"230", "Abaddon", "↑ +1.5 Hasar#↑ +0.2 Hız#Korku gözyaşları#Bütün kalp konteynırlarını siyah kalbe çevirir#+2 Siyah kalp"}, -- Abaddon
-	[232] = {"232", "Kronometre", "Düşmanlar için kalıcı yavaşlatma efekti#↑ +0.3 Hız"}, -- Stop Watch
-	[240] = {"240", "Deneysel Tedavi", "↑ 4 Rastgele özellik artışı ve ↓2 düşüşü"}, -- Experimental Treatment
-	[245] = {"245", "20/20", "Gözyaşlarını ikiye katlar#↓ -25% Hasar"}, -- 20/20
-	[248] = {"248", "Sürü Psikolojisi", "Mavi örümcekler/sinekler iki katı hasar verir#Örümcek/Sinek bazlı arkadaşlar güçlenir"}, -- Hive Mind
-	[253] = {"253", "Sihirli Yara Kabuğu", "↑ +1 Şans#↑ +1 HP#1 Kalp iyileştirir"}, -- Magic Scab
-	[254] = {"254", "Kan Pıhtısı", "↑ +1 Hasar#↑ +1.5 Menzil#!!! Sadece sol gözü etkiler"}, -- Blood Clot
-	[256] = {"256", "Sıcak Bomba", "Yanan bomba#+5 bomba##Ateşten artık hasar almazsın#bomba dokunma hasarı verir"}, -- Hot Bomb
-	[261] = {"261", "Proptosis", "↑ +0.5 Hasar#↓ Hasar gözyaşı havada kaldıkça artar#Sıfır mesafede 300% Hasar"}, -- Proptosis
-	[262] = {"262", "Kayıp Sayfa 2", "+1 Siyah kalp#1 kalbe düştüğünde odadaki canavarlara hasar verır#Siyah kalp ve Necronomicon efekti iki katı hasar verir"}, -- Missing Page 2
-	[263] = {"263", "Boş Rune", "Eldeki rune ve ruh taşı efektini kopyalar#Alındığında 1 rune düşürür"}, -- Clear Rune   (REPENTANCE ITEM)
-	[273] = {"273", "Amca Beyin Beyni", "Atılabilir bomba arkadaşı#Patlama 100 hasar verir#Hasar kalkanı görmezden gelir"}, -- Bob's Brain
-	[274] = {"274", "En İyi Arkadaş", "Hasar alındığında, orta menzil yörünge arkadaşı verir#Yörünge arkadaşı saniyede 150 hasar verir"}, -- Best Bud
-	[275] = {"275", "Minik Brimstone", "Brimstone lazeri atar#Tik başına 2 hasar verir, toplamda 20 hasar"}, -- Lil Brimston
-	[276] = {"276", "Isaac'in Kalbi", "Dokunulmaz vücut kazan#!!! Kalp arkadaşı hasar aldığında sen hasar alırsın#Arkadaş ateş ederken sarjı dolar ve gözyaşı grubu atar"}, -- Isaac's Heart
-	[278] = {"278", "Kara Evsiz", "!!! Çevir:#1,5 kırmızı kalbı 1 Ruh/Siyah kalp, örümcek, hap, kart veya rune"}, -- Dark Bum
-	[280] = {"280", "Kardeş Uzun Bacak Örümcek", "Düşmanlı odalarda rastgele mavi örümcek yaratır#Temas ettiği düşmanları aşık eder"}, -- Sissy Longlegs
-	[283] = {"283", "D100", "Bütün itemleri, statları, pickupları ve eldeki pasif itemleri değiştirir.#Odadaki rastgele 1 pickupı çift yapar#Odayı tekrar başlatır, düşmanları değiştirip tekrar yaratır.#Odadaki taşları değiştirir"}, -- D100
-	[285] = {"285", "D10", "Odadaki düşmanları değiştirir#Benzer HP sahibi düşmanlarla değiştirmeye çalışır"}, -- D10
-	[287] = {"287", "Sırlar Kitabı", "Kullanıldığında kat için {{Collectible54}}Hazine harıtası, {{Collectible21}}Pusula or {{Collectible246}}Mavi harita efekti verir#Sadece elde olmayan harita efeklerini verir#Bütün efektler aktif ise, {{Collectible76}}X-Ray vizyonu verir"}, -- Book of Secrets
-	[288] = {"288", "Örümcekler Kitabı", "4-8 mavi örümcek verir"}, -- Box of Spiders
-	[289] = {"289", "Kırmızı Mum", "Kırmızı ateş atar#Ateş 5 defa 23 hasara verene veya 10 saniye sonra söner"}, -- Red Candle
-	[291] = {"291", "Sifon!", "!!! Bok düşmanlarını ve bosslarını anında öldürür!#Düşmanları boka çevirir#Ateşleri söndürür#Lava çukurlarını yürünebilen zemine çevirir"}, -- Flush!
-	[292] = {"292", "Şeytanın İncili", "+1 Siyah kalp#Boss savaşından önce kullanıldığında, boss itemini şeytan anlaşmasına çevirir"}, -- Satanic Bible
-	[294] = {"294", "Margarin Kuru Fasülyesi", "Yakın düşman ve gözyaşlarını ittirir#Engele ittirilen düşmanlara 10 hasar verir"}, -- Butter Bean
-	[295] = {"295", "Sihirli Parmaklar", "Bütün odaya oyuncu hasarı x 2 + 10 hasar verir. #Fiyat: 1 altın"}, -- Magic Fingers
-	[296] = {"296", "Çevirici", "!!! Çevir:#1 Ruh/Siyah kalp -> 1 kırmızı kalp"}, -- Converter
-	[297] = {"297", "Pandora'nın Kutusu", "Bulunan kata gore farklı şeyler düşürür:#B1: 2 Ruh Kalbi#B2: 2 anahtar ve bomba#C1: 1 Boss itemi#C2: B1+C1#D1: 4 Ruh Kalbi#D2: 20 Altın#W1: 2 Boss itemi#W2: İncil#Sheol: 1 Şeytan itemi + Siyah kalp#Cat: 1 Melek itemi + Ruh kalbi#Chest: 1 Altın#Home: Kırmızı anahtar"}, -- Pandora's box
-	[300] = {"300", "Koç", "↑ +0.25 Hız#Dokunulan düşmanlar hasar görür#Yeterince hızlı koşmak dokunma hasarından korur"}, -- Aries
-	[307] = {"307", "Oğlak", "↑ +1 Kalp / Anahtar / Bomba / Altın#↑ +0.5 Hasar#↑ +0.1 Hız#↑ +0.75 Menzil#↑ -1 gözyaşı gecikmesi maksimum limiti geçebilir"}, -- Capricorn
-	[308] = {"308", "Kova", "Arkada akıntı bırakır#Akıntı saniyede hasarının 666%sını verir #Akıntı gözyaşı efekleri ile sinerji olur"}, -- Aquarius
-	[314] = {"314", "Sütun Bacaklar", "↑ +1 HP#↓ -0.4 Hız eksilir#1 Kalp iyileştirir#Üzerinden yürürken taşları yok eder"}, -- Thunder Thighs
-	[315] = {"315", "Garip Çekici", "Manyetik gözyaşları#Düşmanları, pickupları ve trinketleri etkiler#İtemler gözyaşının düştüğü yere çekilir"}, -- Strange Attractor
-	[320] = {"320", "???'nin Tek Arkadaşı", "Kontrol edilebilen sinek#tik başına 3.5 dokunma hasarı verir"}, -- ???'s Only Friend
-	[326] = {"326", "Yaşam Nefesi", "Dokunulmazlık için şarj barı bitene kadar boşluğa bas#Dokunulmaz iken dokunan düşmanlara ışık hüzmeleri iner#!!! Uzun süre basılı tutma!"}, -- Breath of Life
-	[328] = {"328", "Negatif", "↑ +1.0 Hasar#:Yarım veya sıfır kırmızı kalp ile hasar alındığında odadaki bütün düşmanlara hasar verir"}, -- The Negative
-	[330] = {"330", "Soya Sütü", "↑ Çok fazla gözyaşı: (atış sıklığı x 5.5)#↓ -80% Hasar düşürür#Gözyaşı ittirmesini çok düşürür"}, -- Soy Milk
-	[331] = {"331", "TanrıKafası", "Balistik gözyaşı#↑ +0.5 Hasar#↑ +0.5 Menzil#↓ -0.3 Gözyaşı azalır#↓ -0.3 Atış hızı eksilir#↑ +0.8 Gözyaşı yüksekliği#Göz yaşları hasar veren auraya sahip olur"}, -- Godhead
-	[336] = {"336", "Ölü Soğan", "Delici + hayalet gözyaşları#↓ -1.5 Menzil eksilir#↓ -0.4 Atış hızı eksilir#↑ +50% Gözyaşı boyu"}, -- Dead Onion
-	[339] = {"339", "Çengelli İğne", "↑ +1.5 Menzil#↑ +0.16 Gözyaşı hızı#+1 Siyah kalp#↑ +0.5 Gözyaşı yüksekliği"}, -- Safety Pin
-	[342] = {"342", "Mavi Şapka", "↑ +1 HP#↑ +0.7 Gözyaşı#↓ -16% Atış hızı eksilir#2 kırmızı kalp iyileştirir"}, -- Blue Cap
-	[344] = {"344", "Kibrit Kutusu", "+1 Siyah kalp#2-3 Bomba pickupı yaratır#Kibrit {{Trinket41}} trinketi yaratır"}, -- Match Book
-	[345] = {"345", "Synthoil", "↑ +1.0 Hasar#↑ +1.5 Menzil#↑ +0.5 Gözyaşı yüksekliği"}, -- Synthoil
-	[346] = {"346", "Yiyecek", "↑ +1 HP#1 Kalp iyileştirir"}, -- A Snack
-	[350] = {"350", "Zehir Şoku", "Her odaya girildiğinde düşmanlar zehir efekti alır#Zehir bulutuna bağışıklık"}, -- Toxic Shock
-	[352] = {"352", "Cam Topu", "Büyük bir delici gözyaşı atar. ((HASAR+1) X 10)#Hasar aldığında:#↓Alınan her hasar 2 tam kalğ götürür#↑+ 1.5 Menzil"}, -- Glass Canon
-	[355] = {"355", "Annenin İncisi", "↑ +0.38 Menzil#↑ +1 Şans#+1 Ruh kalbi#↑ +0.5 Gözyaşı yüksekliği"}, -- Mom's Pearl
-	[360] = {"360", "Incubus", "Özellik ve efekt olarak isaacin gözyaşlarının aynısını atar.#Lilith ile oynarken hasarının 100%ünü verir#Başka karakterle hasarının 75%ini verir"}, -- Incubus
-	[366] = {"366", "Dağılan Bomba", "+5 bomba#Bombanın 4-5 küçük bombaya ayrılmasını sağlar"}, -- Scatter bomba
-	[369] = {"369", "Sürekiliik", "↑ +3.0 Menzil#↑ +1.5 Gözyaşı yüksekliği#Gözyaşları duvardan geçer ve karşı duvardan çıkar."}, -- Continuum
-	[370] = {"370", "Bay Dolly", "↑ +0.7 Gözyaşı#↑ +1.5 Menzil#↑ +0.5 Gözyaşı yüksekliği#Alındığında rastgele 3 kalp yaratır"}, -- Mr. Dolly
-	[372] = {"372", "Şarjlı Baby", "Mikro batarya düşürme ya da odadaki tüm düşmanları dondurma şansı#Aktif itemine 1 sarj ekleme şansı"}, -- Charged Baby
-	[374] = {"374", "Kutsal Işık", "Kutsal gözyaşı atma şansı, vurduğunda ışık hüzmesi oluşturur#Hüzme hasarının 3 katını verir"}, -- Holy Light
-	[375] = {"375", "Host şapkası", "20% şansla gözyaşı bloklama#Patlama bağışıklığı verir"}, -- Host hat
-	[376] = {"376", "Tekrar Stok", "Dükkanlar alınan itemlerin stoğunu yeniler#İtemler tekrar geldiğinde fiyatları artar"}, -- Restock
-	[382] = {"382", "Arkadaş Topu", "Düşmanları yakalamak için düşmanlara atılabilir#Sonraki kullanım yakalanan düşmanı dost olarak verir#Kullanıldıktan sonra topun üstüne yürümek itemin anında şarj olmasını sağlarW"}, -- Friendly Ball
-	[384] = {"384", "Minik Gurdy", "Fırlar ve odada kayar#Dokunma başına şarj süresine bağlı olarak 5-20 dokunma hasarı verir"}, -- Lil Gurdy
-	[389] = {"389", "Rune Kesesi", "Her 7-8 odada bir rastgele rune düşürür.#Ruh kalbi de düşürebilir"}, -- Rune Bag
-	[393] = {"393", "Serpent`in öpücüğü", "Zehir gözyaşı atma şansı#Dokunulan düşmanları zehirler#Dokunma zehiri ile öldürülen düşmanlar 20% şans ile siyah kalp düşürür"}, -- Serpent`s Kiss
-	[394] = {"394", "İşaretli", "Oyuncu tarafından kontrol edilen kırmızı hedefe doğru gözyaşları atar#↑ +0.7 Gözyaşı#↑ +3.0 Menzil#↑ +0.3 Gözyaşı yüksekliği#Arkadaşlar da hedefe doğru ateş eder"}, -- Marked
-	[395] = {"395", "Tech X", "Şarj edip lazer halkası atma özelliği verir#Hasar şarj miktarina göre değişir#Full şarjda 100% hasar"}, -- Tech X
-	[397] = {"397", "Traktör Işığı", "Isaac'in gözyaşları tam karşısında oluşan ışık hüzmesinde hareket eder#↑ +0.5 Gözyaşı#↑ +1.5 Menzil#↑ +0.16 Gözyaşı hızı#↑ +0.5 Gözyaşı yüksekliği"},
-	[399] = {"399", "Maw of the Void", "3 saniye boyunca gözyaşı attıktan sonra Isaac'in kafasında kırmızı çarpı oluşur. Ateş butonu bırakıldığında, siyah brimstone halkaı oluşturur"}, -- Maw of the Void
-	[401] = {"401", "Patlamaks", "Yapışkan bomba gözyaşları atma şansı#Yapışkan gözyaşları periyodik olarak hasar verir"}, -- Explosivo
-	[404] = {"404", "Osuran Bebek", "Gözyaşlarını bloke eder#Vurulursa osurur, düşmanları aşık eder, zehirler veya ittirir#Osuruklar 5-6 hasar verir"}, -- Farting Baby
-	[405] = {"405", "GB Hatası", "{{Throwable}} {{ColorOrange}}Atılabilir{{CR}} (ateş tuşuna çift bas)#Temas ettiği düşmanları ve pickupları değiştirir.değiştirir"}, -- GB Bug
-	[407] = {"407", "Sadelik", "↑ Etrafındaki auranın rengine göre bir özelliğini yükseltir#Hasar aldığında yeni aura gelir#{{ColorRed}}Kırmızı{{CR}} = +4.0 Hasar#{{ColorBlue}}Mavi{{CR}} = -4 Gözyaşı gecikmesi#{{ColorYellow}}Sarı{{CR}} = +0.5 Hız#{{ColorOrange}}Turuncu{{CR}} = +3.0 Menzil, +1 Gözyaşı yüksekliği"},
-	[408] = {"408", "Athame", "Hasar aldığında etrafında siyah brimstone halkası oluşur."}, -- Athame
-	[416] = {"416", "Derin Cepler", "Eğer oda ödül vermediyse 1-3 altın oluşturur.#Altın limitini 999a çıkartır"}, -- Deep Pockets
-	[417] = {"417", "Succubus", "Hasar veren aura ile oda etrafında dolaşır, her saniye 7.5-10 hasar verir#↑ auranın içinde iken +50% hasar"}, -- Succubus
-	[421] = {"421", "Böbrek Fasülyesi", "Yakındaki düşmanları aşık eder"}, -- Kidney Bean
-	[426] = {"426", "Takıntılı Hayran", "Hareketlerini 0.66 saniye gecikme ile takip eder#Saniyede 30 dokunma hasarı verir"}, -- Obsessed Fan
-	[430] = {"430", "Papa Sinek", "Hareketlerini 0.66 saniye gecikme ile takip eder#Yakındaki düşmanlara senin hasarına eşit güçte gözyaşı atar"}, -- papa Fly
-	[431] = {"431", "Boyutlararası Bebek", "Hareketlerini 0.66 saniye gecikme ile takip eder#İçinden geçen gözyaşları parçalara ayrılıp hızlanır"},
-	[437] = {"437", "D7", "Odadaki tüm düşmanları değiştir#Oda sonu ödüllerini tekrar tekrar almanı sağlayabilir"}, -- D7
-	[440] = {"440", "Böbrek Taşı", "Ateş ederken rastgele olarak atmayı bırakıp gözyaşlarını grup halinde atar ve böbrek taşı atar."}, -- Kidney Stone
-	[442] = {"442", "Kara Prenses Tacı", "!!! 1 full kırmızı kalpte iken:#↑ +1.5 Menzil#↑ +2.0 Gözyaşı#↑ +0.2 Gözyaşı hızı#(kırmızı kalp sahibi olamayan karakterlerde işe yaramaz)"}, -- Dark Princes Crown
-	[444] = {"444", "Kurşun Kalem", "Atılan her 15 gözyaşında grup gözyaşı atar"}, -- Lead Pencil
-	[448] = {"448", "Cam Parçası", "Kırmızı kalp hasarı alındığında, kırmızı gözyaşları tükür#Atış tuşları ile yönü kontrol et#Aktif iken, her 20 saniyede yarım kalp hasarı verir#Kanamayı durdurmak için kırmızı kalp doldur"}, -- Shard of Glass
-	[451] = {"451", "Tarot Örtüsü", "Alındığında rastgele kart veya rune düşür#Bazı kartlara iki katı güç efekti verir"}, -- Tarot Cloth
-	[453] = {"453", "Derin Çatlama", "Kemik gözyaşları#Gözyaşları vurduğunda 1-3 küçük kemik parçalarına ayrılır#↑ +0.38 Menzil#↑ +1.0 Gözyaşı yüksekliği"}, -- Compound Fracture
-	[455] = {"455", "Babanın Kayıp Bozuk Parası", "↑ +0.38 Menzil#Şanslı penny düşürür"},
-	[456] = {"456", "Gece Yarısı Abur Cuburu", "↑ +1 HP#1 Kalp iyileştirir"}, -- Midnight Snack
-	[464] = {"464", "Denge Sembolü", "+2 Ruh Kalbi#Şampiyon düşmanlar ve oda ödülleri daha yaygın olur#Düşen pickupların önceliği oyuncunun eksiklerine öncelikli olarak gelir"}, -- Glyph of Balance
-	[472] = {"472", "Kral Bebek", "Diğer arkadaşlar bunu takip eder ve otomatik olarak düşmana ateş eder.#Sen ateş ederken hareket etmeyi bırakır#Sen ateş etmeyi bıraktığında yanına ışınlanır"}, -- King Baby
-	[474] = {"474", "Kırık Cam Topu", "Kullanıldığında glass cannon itemine dönüşür"}, -- broken Glass Canon
-	[489] = {"489", "D Sonsuzluk", "Her kullanımda rastgele zar efekti#Düşürme tuşuyla zarlar arasında geçir yapar"}, -- D Infinity
-	[491] = {"491", "Asit Bebek", "Her 7 odada rastgele bir hap düşürür#Hap kullanmak odadaki tüm düşmanların zehirlenmesine neden olur"}, -- Acid Baby
-	[493] = {"493", "Adrenalin", "Her boş kalp konteynırı için:#↑ Hasar hesabı ((2 * BoşYarımKalp) ^ 1.6) * 0.1"}, -- Adrenaline
-	[494] = {"494", "Jacobun Merdiveni", "Gözyaşları çarptığında elektrik çıkartır#Elektrik hasarının yarısı kadar hasar verir#Elektrik düşmandan düşmana geçebilir"}, -- Jacobs Ladder
-	[503] = {"503", "Minik Horn", "Big Horn eli çıkartacak gözyaşı atma şansı#El düşmanları anında yok eder ve bosslara hasar verir#Düşmanların üzerine koşmak onlara 3.5 hasar verir"}, -- Little Horn
-	[504] = {"504", "Kahverengi Nugget", "Düşmanlara ateş eden bir sinek çıkartır#Her atış 3.5 hasar verir"}, -- Brown Nugget
-	[509] = {"509", "Şişmiş Göz", "Orbital that shoots a tear every 1/3rd second when enemy is nearby#Gözyaşı başına 3.5 hasar verir#Saniyede 30 dokunma hasarı"}, -- Bloodshot Eye
-	[523] = {"523", "Taşınma Kolisi", "Kullanıldığında, odada 10 pickupa kadar içinde saklayabilir#Tekrar kullanıldığında hepsini yere çıkartır#Odalar arasında eşya taşımak için kullanılabilir"}, -- Moving Box
-	[524] = {"524", "Teknoloji 00", "Gözyaşları elektrik ile bağlanır#Elektrik hasarı senin hasarının 1/3üne eşit olur"}, -- Technology Zero
-	[531] = {"531", "Kan Gözyaşı", "Gözyaşları yüksekten uçar#Gözyaşları değdiğinde küçük parçalara ayrılır#↓ Gözyaşı azalır#↑ +50% Hasar#↑ +1 ekstra Hasar"}, -- Haemolacria
-	[541] = {"541", "İlik", "+1 Kemik kalp#3 kırmızı kalp oluşturur"}, -- Marrow
-	[543] = {"543", "Çukur", "Hasar aldığında beyaz bok düşürür#(Beyaz bok ↑ Gözyaşı ve Hasar aurası, Balistik gözyaşı ve hasar bloklama)"}, -- Hallowed Ground
-	[553] = {"553", "Mukormikoz", "Yapışkan spor gözyaşları atma şansı#Sporlar 2.5 saniye sonra patlar, hasar verir, yakın düşmanları zehirler ve daha fazla spor salar"}, --  Mucormycosis
-	[554] = {"554", "Ürkütücü", "Etrafındaki küçük çaptaki düşmanları korkutur"}, --  2Spooky
-	[555] = {"555", "Altın Jilet", "Oda için 5 Altını +1.2 Hasara çevirir"}, --  Golden Razor
-	[556] = {"556", "Sülfür", "Oda için Brimstone {{Collectible118}} sağlar"}, --  Sulfur
-	[557] = {"557", "FaL Kurabiyesi", "Fal, Ruh kalbi, Tarot veya trinket verir"}, --  Fortune Cookie
-	[558] = {"558", "Göz Ağrısı", "Rastgele yönlerde 1-2 ekstra gözyaşı atma şansı"}, --  Eye Sore
-	[559] = {"559", "120 Volt", "Yakın düşmanları sürekli çarpar#Elektrik hasarının 75%ini verir"}, --  120 Volt
-	[560] = {"560", "Acıtıyor", "Hasar alınğında 10 gözyaşından bir çember oluşturur#↑ İlk hasar için +1.2 Gözyaşı#↑ Her ekstra hasar için +0.4 gözyaşı"}, --  It Hurts
-	[561] = {"561", "Badem Sütü", "↑ Atış sıklığı x 4#↓ hasar x 0.3#Gözyaşları rastgele solucan efektine sahip olur"}, --  Almond Milk
-	[562] = {"562", "Dibin Dibi", "Oyun boyunca özelliklerin azalmasına engel olur"}, --  Rock Bottom
-	[563] = {"563", "Nalan Bomba", "+5 bomba#bomba rastgele bomba efektiyle patlar"}, --  Nancy Bomb
-	[564] = {"564", "Kalıp Sabun", "↑ +0.5 Gözyaşı#↑ +0.2 Gözyaşı hızı"}, --  A Bar of Soap
-	[565] = {"565", "Kan Köpeği", "Düşmanları kovalayan arkadaş#Yeterince düşman öldürdüğünde daha güçlenir fakat sana da zarar vermeye çalışır#Ona saldırmak normale dönmesine sebep olur"}, --  Blood Puppy
-	[566] = {"566", "Düş Kapanı", "Kata girerken +1 yarım ruh kalbi#İlerideki İtem odası ve boss itemini kat değişim kabusunda gösterir"}, --  Dream Catcher
-	[567] = {"567", "Paskal Mumu", "Hasar almadan temizlenen her oda için ↑ +0.4 Gözyaşı#5 defaya kadar üst üste biner"}, --  Paschal Candle
-	[568] = {"568", "İlahi Müdahale", "Ateş tuşuna çift basmak kalkan yaratır#Kalkan 1 saniye dayanır, düşmanları uzağa iter, gözyaşlarını ve lazerleri  yansıtır"}, --  Divine Intervention
-	[569] = {"569", "Kan Yemini", "Her kat başlangıcında seni bıçaklar, yarım kırmızı kalp dışında bütün kırmızı kalpleri götürür#Kat için şu özellikleri arttırır:#↑ hasar + 0.15 * GidenKalp^2#↑ Speed + 0.05*GidenKalp"}, --  Blood Oath
-	[570] = {"570", "Oyun Hamuru Kurabiyesi", "Farklı efektlerle çeşitli renklerde gözyaşı sağlar"}, --  Playdough Cookie
-	[571] = {"571", "Yetim Çorapları", "Yer sıvısı ve dikenlerinden koruma sağlar#↑ +0.3 Hız#↑ +2 Ruh Kalbi"}, --  Orphan Socks
-	[572] = {"572", "Esrarın Gözü", "Kontrol edilebilen gözyaşlar#↑ +1 Hasar#↑ +7.5 Menzil#↓ -0.16 Atış hızı eksilir"}, --  Eye of the Occult
-	[573] = {"573", "Pirüpak Kalp", "+1 kırmızı kalp konteynırı#↑ +20% Hasar#Full can#Hayalet yörünge gözyaşları atma şansı"}, --  Immaculate Heart
-	[574] = {"574", "Kutsal Ekmek Kabı", "Düşmanlara hasar veren 2 dairsel aura verir#İç aura daha fazla hasar verir"}, --  Monstrance
-	[575] = {"575", "Davetsiz Misafir", "Kafanın içine gömülmüş bir arkadaş, 4 yavaşlatma gözyaşı atar#Hasar aldığında, kafandan dışarı çıkar"}, --  The Intruder
-	[576] = {"576", "Pis Akıl", "Bok parçalamak 1-4 minik bok oluşturur"}, --  Dirty Mind
-	[577] = {"577", "Demokles", "Kafanın üstünde bir kılıç oluşturur, İtem ve dilenci ödüllerini iki katına çıkartır#Hasar alınan rastgele bir zamanda seni öldürür"}, --  Damocles
-	[578] = {"578", "Ücretsiz Limonata", "Büyük bir sarı havuz oluşturur"}, --  Free Lemonade
-	[579] = {"579", "Ruh Kılıcı", "Isaac gözyaşı atmak yerine kılıç sallar#Hasar 3x#Dönme atağı yapar + şarj olunca ateş eder#Can full ise her sallamada ateş de eder"}, --  Spirit Sword
-	[580] = {"580", "Kırmızı Anahtar", "Uygun bir duvarda yeni bir oda yaratır, kırmızı kapı çerçevesinden anlaşılabilir#Odalar özel oda olabilir# 13x13 kat haritası dışında yaratılan oda seni I AM ERROR odasına ışınlar"}, --  Red Key
-	[581] = {"581", "Psişik Sinek", "Sinek yörünge arkadaşı#Düşman gözyaşlarını kovalar ve geri gönderir#Dokunma hasarı verir"}, --  Psy Fly
-	[582] = {"582", "Dalgalı Şapka", "↑ +0.75 Atış sıklığı#↓ -0.03 Hız eksilir# Gözyaşları rastgele solucan efektine sahip olur. Üstüse alınabilir"}, --  Wavy Cap
-	[583] = {"583", "Kavanozda Roket", "+5 bomba#Yürürken bırakılan bombalar yürüme yönünde atılan bir füzeye dönüşür"}, --  Rocket in a Jar
-	[584] = {"584", "Erdem Kitabı", "Hayalet gözyaşları atan ama yok edilebilen yörüngede dolaşan Wisp çıkartır#İkinci bir aktif item ile birleştiripi temalı wispler çıkartılabilir#İlk şeytan odasını melek odasına çevirir"}, --  Book of Virtues
-	[585] = {"585", "Mermer Sandık", "3 ruh kalbi ve 2 melek itemi çıartır# Ruh Kalpleri toplayarak şarj edilmelidir"}, --  Alabaster Box
-	[586] = {"586", "Merdiven", "Her katın başlangıcında bir merdiven çıkartır, Merdiven melek odası dükkanına götürür"}, --  The Stairway
-	[587] = {"587", "Menorah (Unused but skripted)", "<Item does not exist>"}, -- Menorah (Unused but skripted)
-	[588] = {"588", "Güneş", "Boss odasının {{BossRoom}} yerini gösterir#Boss yenildiğinde XIX - The Sun {{Card20}} kartını aktive eder#Bunun yanında aktif itemi tamamen şarj eder, kat boyunca +3 hasar ve +1 şans verir"}, --  Sol
-	[589] = {"589", "Ay", "Her kata ekstra bir Gizli Oda{{SecretRoom}} ve Süper Gizli Oda{{SuperSecretRoom}} ekler#Gizli odalar dokununca kat boyu gözyaşı arttıran ve mavi kalp veren bir ışık hüzmesine sahip olur"}, --  Luna
-	[590] = {"590", "Merkür", "↑ +0.4 Hız#Odaya girildiğinde kapılar açık kalır"}, --  Mercurius
-	[591] = {"591", "Venüş", "+1 kırmızı kalp konteynırı#Full can#Yakın düşmanları aşık eder"}, --  Venus
-	[592] = {"592", "Dünya", "↑ +1.0 Hasar#Gözyaşlarını taşlar ile değiştirir#Değişken hasar verirler#Engelleri yok edebilir#Arttırılmış ittirme"}, --  Terra
-	[593] = {"593", "Mars", "Hareket tuşuna çift basarak hızlı kaçma#Kaçarken dokunulmaz olup hasarının 4x katını verir#3 saniye içinde tekrar kullanılamaz"}, --  Mars
-	[594] = {"594", "Jüpiter", "+2 kırmızı kalp konteynırı#↓ -0.3 Hız#Sabit dururken şarjı dolar#Tekrar hareket edildiğinde zehir bulutu bırakır"}, --  Jupiter
-	[595] = {"595", "Satürn", "Etrafında bir çember oluşur#Odaya girildiğinde 7 gözyaşı çemberin etrafinda yörünge alır#Düşman gözyaşlarını yakalama şansı"}, --  Saturnus
-	[596] = {"596", "Uranüs", "Buz gözyaşları atar, düşmanları dondurup yavaşlatır#Düşmanlara dokunulduğunda düşmanlar kayar ve 6 buz parçalarına patla#Seherin"}, --  Uranus
-	[597] = {"597", "Neptün", "Ateş etmezken 3 saniye boyunca biriken büyük bir gözyaşı bonusu verir##Tekrar ateş etmek biriktirilen gözyaşlarını bırakır#Ateş ettikçe gözyaşi bonusu düşer"}, --  Neptunus
-	[598] = {"598", "Plüto", "↑ +0.7 Gözyaşı#Isaaci çok fazla küçültür, objelerin arasından geçmesine izin verir#Düşman gözyaşları onun üstünden geçebilir"}, --  Pluto
-	[599] = {"599", "Voodoo Kafası", "Her katta ekstra bir lanet odası {{CursedRoom}} oluşturur"}, --  Voodoo Head
-	[600] = {"600", "Göz Damlası", "↑ Sol gözdeki gözyaşı gecikmesini 28% azaltır"}, --  Eye Drops
-	[601] = {"601", "Tövbe Etmek", "↑ 0.7 Gözyaşı#+1 Ebedi kalp#Şeytan teklifi alındıysa bile melek odalarının açılmasına izin verir"}, --  Act of Contrition
-	[602] = {"602", "Üye Kartı", "Her dükkana yeni ürünlerden oluşan ikinci dükkana açılan bir kapı ekler"}, --  Member Card
-	[603] = {"603", "Pil Pakedi", "2-4 pil çıkartır#Aktif itemini tamamen şarj eder"}, --  Battery Pack
-	[604] = {"604", "Annenin Bileziği", "Taş, TNT, bok, host ve diğer engellerin kaldırılıp atılmasına imkan sağlar#Odalar arasında taşınmasına izin verir"}, --  Mom's Bracelet
-	[605] = {"605", "Kaşıklayıcı", "Oda için arkasında kırmızı havuz bırakan Peeper arkadaşı verir"}, --  The Scooper
-	[606] = {"606", "Göz Yarığı", "Düştüğü yerde yarık açan gözyaşları atma şansı#Yakındaki düşmanları, pickupları ve düşman gözyaşlarını içine çeker"}, --  Ocular Rift
-	[607] = {"607", "Kaynamış Bebek", "Her yönde kaotik gözyaşı grupları atan arkadaş# 3.5 ya da 5.3 hasar verir"}, --  Boiled Baby
-	[608] = {"608", "Buzluk Bebeği", "Buz gözyaşları atan arkadaş#Öldürdüğü düşmanları buz yapar"}, --  Freezer Baby
-	[609] = {"609", "Ebedi D6", "Odadaki her itemi değiştirir#Itemlerin yok olma şansı vardır"}, --  Eternal D6
-	[610] = {"610", "Kuş Kafesi", "Odadaki ilk hasarda düşmana atlayan arkadaş#45 hasar verir ve taş dalgaları çıkartır#Ardından düşmanları kovalar"}, --  Bird Cage
-	[611] = {"611", "Gırtlak", "Bağırmanı sağlar, yakındaki düşmanlara hasar verip ittirirsin#İtemin şarjına göre bağırma güçlenir"}, --  Larynx
-	[612] = {"612", "Kayıp Ruh", "Tek hasarda ölen ruh arkadaşı, yeni katta tekrar doğar#Bütün kat boyunca canlı kalırsa 3 Ruh kalbi, 2 Ebedi kalp veya itemler düşürür"}, --  Lost Ruh
+---------- Collectibles ----------
+local collectibles = {
+	[1] = {"1", "Üzgün Soğan", "↑ {{Tears}} +0.7 Atış Hızı"}, -- The Sad Onion
+	[2] = {"2", "İç Göz", "↓ {{Tears}} x0.51 Atış Hızı çarpanı#Üçlü atış kazanırsın"}, -- The Inner Eye
+	[3] = {"3", "Kaşık Bükücü", "Güdümlü gözyaşları kazanırsın"}, -- Spoon Bender
+	[4] = {"4", "Cricket'ın Kafası", "↑ {{Damage}} +0.5 Hasar#↑ {{Damage}} x1.5 Hasar çarpanı"}, -- Cricket's Head
+	[5] = {"5", "Yansımam", "↑ {{Damage}} +1.5 Hasar#↑ {{Range}} +1.5 Menzil#↑ {{Range}} x2 Menzil çarpanı#↑ {{Shotspeed}} x1.6 Gözyaşı Hızı çarpanı#↓ {{Luck}} -1 Şans#Bumerang gözyaşları kazanırsın"}, -- My Reflection
+	[6] = {"6", "Küçük Tuvalet", "↑ {{Tears}} +1.5 Atış Hızı#↓ {{Range}} -1.5 Menzil#↓ {{Range}} x0.8 Menzil çarpanı#Gözyaşların sararır ve daha aşağıdan çıkar"}, -- Number One
+	[7] = {"7", "Şehit Kanı", "↑ {{Damage}} +1 Hasar"}, -- Blood of the Martyr
+	[8] = {"8", "Kardeş Bobby", "Gözyaşı atan bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Brother Bobby
+	[9] = {"9", "Skatol", "Sineklerin çoğu sana saldırmaz"}, -- Skatole
+	[10] = {"10", "Sinek Halesi", "Etrafında dönüp mermileri engelleyen 2 Şirin Sinek verir"}, -- Halo of Flies
+	[11] = {"11", "1up!", "1 ekstra can verir"}, -- 1up!
+	[12] = {"12", "Büyülü Mantar", "↑ {{Heart}} +1 Can#↑ {{Speed}} +0.3 Hız#↑ {{Damage}} +0.3 Hasar#↑ {{Damage}} x1.5 Hasar çarpanı#↑ {{Range}} +2.5 Menzil#Büyürsün#{{HealingRed}} Canın tamamen dolar"}, -- Magic Mushroom
+	[13] = {"13", "Virüs", "↑ {{Speed}} +0.2 Hız#{{Poison}} Dokunduğun düşmanları zehirlersin#{{Damage}} Temas hasarı: saniyede 48"}, -- The Virus
+	[14] = {"14", "Steroid Öfkesi", "↑ {{Speed}} +0.3 Hız#↑ {{Range}} +2.5 Menzil"}, -- Roid Rage
+	[15] = {"15", "<3", "↑ {{Heart}} +1 Can#{{HealingRed}} Canın tamamen dolar"}, -- <3
+	[16] = {"16", "Çiğ Ciğer", "↑ {{Heart}} +2 Can#{{HealingRed}} Canın tamamen dolar"}, -- Raw Liver
+	[17] = {"17", "Maymuncuk", "{{Key}} +99 Anahtar"}, -- Skeleton Key
+	[18] = {"18", "Bir Dolar", "{{Coin}} +100 Para"}, -- A Dollar
+	[19] = {"19", "Bum!", "{{Bomb}} +10 Bomba"}, -- Boom!
+	[20] = {"20", "Aşkınlık", "Uçarsın"}, -- Transcendence
+	[21] = {"21", "Pusula", "Özel odaları haritada gösterir"}, -- The Compass
+	[22] = {"22", "Öğle Yemeği", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Lunch
+	[23] = {"23", "Akşam Yemeği", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Dinner
+	[24] = {"24", "Tatlı", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Dessert
+	[25] = {"25", "Kahvaltı", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Breakfast
+	[26] = {"26", "Çürük Et", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Rotten Meat
+	[27] = {"27", "Tahta Kaşık", "↑ {{Speed}} +0.3 Hız"}, -- Wooden Spoon
+	[28] = {"28", "Kemer", "↑ {{Speed}} +0.3 Hız"}, -- The Belt
+	[29] = {"29", "Annemin İç Çamaşırı", "↑ {{Range}} +2.5 Menzil#3-6 mavi sinek verir"}, -- Mom's Underwear
+	[30] = {"30", "Annemin Topukluları", "↑ {{Range}} +2.5 Menzil#{{Damage}} Dokunduğun düşmanlara hasar verirsin#{{Damage}} Temas hasarı: saniyede 24"}, -- Mom's Heels
+	[31] = {"31", "Annemin Ruju", "↑ {{Range}} +3.75 Menzil#{{Heart}} 1 kırmızı kalp verir"}, -- Mom's Lipstick
+	[32] = {"32", "Tel Askı", "↑ {{Tears}} +0.7 Atış Hızı"}, -- Wire Coat Hanger
+	[33] = {"33", "İncil", "Oda boyunca uçarsın"}, -- The Bible
+	[34] = {"34", "Belial'ın Kitabı", "↑ {{Damage}} +2 Hasar#Oda boyunca hasarını artırır#{{DevilRoom}} Şeytan/Melek odası şansı +%12.5 (üstündeyken)"}, -- The Book of Belial
+	[35] = {"35", "Necronomicon", "{{Damage}} Odadaki tüm düşmanlara 40 hasar verir"}, -- The Necronomicon
+	[36] = {"36", "Kaka", "Bir kaka bırakır"}, -- The Poop
+	[37] = {"37", "Bay Bum", "{{Bomb}} 185 hasar veren büyük bir bomba bırakır"}, -- Mr. Boom
+	[38] = {"38", "Tammy'nin Kafası", "Etrafa 10 gözyaşı saçar"}, -- Tammy's Head
+	[39] = {"39", "Annemin Sütyeni", "{{Petrify}} Tüm düşmanları 4 saniye taşlaştırır"}, -- Mom's Bra
+	[40] = {"40", "Kamikaze!", "Olduğun yerde patlarsın#{{Damage}} Dikkat: patlama sana da hasar verir#{{Damage}} Hasar: 185"}, -- Kamikaze!
+	[41] = {"41", "Annemin Pedi", "{{Fear}} Tüm düşmanları 4 saniye korkutur#1 mavi sinek verir"}, -- Mom's Pad
+	[42] = {"42", "Bob'un Çürük Kafası", "{{Poison}} Zehirli bir bomba fırlatırsın#{{Damage}} Hasarın + 185 verir"}, -- Bob's Rotten Head
+	[43] = {"43", "", "<item does not exist>"},
+	[44] = {"44", "Işınlan!", "Rastgele bir odaya ışınlar"}, -- Teleport!
+	[45] = {"45", "Nefis Kalp", "1 kırmızı kalbini doldurur"}, -- Yum Heart
+	[46] = {"46", "Şanslı Ayak", "↑ {{Luck}} +1 Şans#Oda ödülü çıkma ihtimali artar#Kumarda ve dilencilerde kazanma şansın artar#{{Pill}} Kötü haplar iyiye döner"}, -- Lucky Foot
+	[47] = {"47", "Doktorun Kumandası", "Seçtiğin noktaya füze düşürür#{{Damage}} Hasarının 20 katı kadar hasar"}, -- Doctor's Remote
+	[48] = {"48", "Aşk Tanrısının Oku", "Delici gözyaşları kazanırsın"}, -- Cupid's Arrow
+	[49] = {"49", "Shoop da Whoop!", "Hasarının 24 katını veren bir lazer atarsın#{{Damage}} 0.83 saniyede hasarının 24 katı kadar hasar"}, -- Shoop da Whoop!
+	[50] = {"50", "Steven", "↑ {{Damage}} +1 Hasar"}, -- Steven
+	[51] = {"51", "Pentagram", "↑ {{Damage}} +1 Hasar#{{DevilRoom}} Şeytan/Melek odası şansı +%10"}, -- Pentagram
+	[52] = {"52", "Dr. Fetus", "↓ {{Tears}} x0.4 Atış Hızı çarpanı#{{Bomb}} Gözyaşı yerine bomba atarsın#{{Damage}} Hasarının 10 katı kadar hasar"}, -- Dr. Fetus
+	[53] = {"53", "Magneto", "Ganimetleri kendine çekersin#{{Chest}} Yakınındaki sandıklar kendiliğinden açılır (kilitli ve taş sandıklar hariç)"}, -- Magneto
+	[54] = {"54", "Hazine Haritası", "Katın haritasını gösterir"}, -- Treasure Map
+	[55] = {"55", "Annemin Gözü", "Bazen arkana doğru da gözyaşı atarsın#{{Luck}} %50 ihtimal, 5 şansta %100"}, -- Mom's Eye
+	[56] = {"56", "Limon Kazası", "Yere düşmanlara hasar veren bir birikinti bırakır#{{Damage}} Saniyede 24 hasar"}, -- Lemon Mishap
+	[57] = {"57", "Uzaktan Hayran", "{{Damage}} Uzağında döner ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 75"}, -- Distant Admiration
+	[58] = {"58", "Gölgeler Kitabı", "10 saniyelik kalkan verir"}, -- Book of Shadows
+	[59] = {"59", "Belial'ın Kitabı", "↑ {{Damage}} +2 Hasar#Oda boyunca hasarını artırır#{{DevilRoom}} Şeytan/Melek odası şansı +%12.5 (üstündeyken)"}, -- The Book of Belial
+	[60] = {"60", "Merdiven", "Tek karelik boşluklardan geçebilirsin"}, -- The Ladder
+	[62] = {"62", "Vampirin Tılsımı", "↑ {{Damage}} +0.3 Hasar#Her 13 düşmanda yarım kırmızı kalbin dolar"}, -- Charm of the Vampire
+	[63] = {"63", "Pil", "{{Battery}} Aktif eşyan iki kat şarj tutar"}, -- The Battery
+	[64] = {"64", "Steam İndirimi", "{{Shop}} Dükkandaki her şey yarı fiyatına"}, -- Steam Sale
+	[65] = {"65", "Anarşistin Yemek Kitabı", "{{Bomb}} Odaya 6 trol bomba saçar"}, -- Anarchist Cookbook
+	[66] = {"66", "Kum Saati", "{{Slow}} Tüm düşmanları 8 saniye yavaşlatır"}, -- The Hourglass
+	[67] = {"67", "Abla Maggy", "Gözyaşı atan bir dost#{{Damage}} Gözyaşı hasarı: 6"}, -- Sister Maggy
+	[68] = {"68", "Teknoloji", "Gözyaşı yerine sınırsız menzilli, delici bir lazer atarsın"}, -- Technology
+	[69] = {"69", "Çikolatalı Süt", "{{Battery}} Şarjlı atış kazanırsın#{{Battery}} Şarj arttıkça hasarın da artar"}, -- Chocolate Milk
+	[70] = {"70", "Büyüme Hormonları", "↑ {{Speed}} +0.2 Hız#↑ {{Damage}} +1 Hasar"}, -- Growth Hormones
+	[71] = {"71", "Mini Mantar", "↑ {{Speed}} +0.3 Hız#↑ {{Range}} +2.5 Menzil#Küçülürsün"}, -- Mini Mush
+	[72] = {"72", "Tespih", "↑ {{Tears}} +0.5 Atış Hızı#İncil çıkma ihtimali artar#{{SoulHeart}} +3 Ruh Kalbi"}, -- Rosary
+	[73] = {"73", "Et Küpü", "{{Damage}} Etrafında döner, mermileri engeller ve düşmanlara hasar verir#Tekrar alırsan gelişir: 2. ateş eder, 3. düşmanları kovalar, 4. büyür"}, -- Cube of Meat
+	[74] = {"74", "Çeyreklik", "{{Coin}} +25 Para"}, -- A Quarter
+	[75] = {"75", "Doktora Diploması", "{{Pill}} Kötü haplar iyiye döner#{{Pill}} Tüm hapları tanırsın#{{Pill}} 1 hap verir ve kan bağışı kazancını artırır#{{HealingRed}} 2 kalp doldurur"}, -- PHD
+	[76] = {"76", "Röntgen Gözü", "{{SecretRoom}} Tüm gizli odaların kapısını gösterir ve açar"}, -- X-Ray Vision
+	[77] = {"77", "Minik Tek Boynuzlu Atım", "↑ {{Speed}} +0.28 Hız#6 saniye boyunca hasar almaz ve hızlanırsın#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin#{{Damage}} Temas hasarı: saniyede 40"}, -- My Little Unicorn
+	[78] = {"78", "Vahiy Kitabı", "{{SoulHeart}} 1 ruh kalbi verir#Kat bossunu bir Atlı'ya çevirir#{{SoulHeart}} +1 Ruh Kalbi#{{DevilRoom}} Şeytan/Melek odası şansı +%17.5 (üstündeyken)"}, -- Book of Revelations
+	[79] = {"79", "İşaret", "↑ {{Damage}} +1 Hasar#↑ {{Speed}} +0.2 Hız#{{BlackHeart}} +1 Siyah Kalp"}, -- The Mark
+	[80] = {"80", "Anlaşma", "↑ {{Tears}} +0.7 Atış Hızı#↑ {{Damage}} +0.5 Hasar#{{BlackHeart}} +2 Siyah Kalp"}, -- The Pact
+	[81] = {"81", "Ölü Kedi", "9 can verir#{{Heart}} Kırmızı kalp haznen 1'e düşer"}, -- Dead Cat
+	[82] = {"82", "Çukurun Efendisi", "↑ {{Speed}} +0.3 Hız#Uçarsın"}, -- Lord of the Pit
+	[83] = {"83", "Çivi", "↑ {{Damage}} +2 Hasar#↓ {{Speed}} -0.18 Hız#Oda boyunca hasarın artar, hızın azalır#{{Damage}} Kayaları kırar ve düşmanlara dokunarak hasar verirsin#{{BlackHeart}} Yarım siyah kalp verir#{{Damage}} Temas hasarı: saniyede 40"}, -- The Nail
+	[84] = {"84", "Daha Derine İnmeliyiz!", "Sonraki kata ya da gizli geçide inen bir kapak açar"}, -- We Need To Go Deeper!
+	[85] = {"85", "Kart Destesi", "{{Card}} Rastgele bir kart verir"}, -- Deck of Cards
+	[86] = {"86", "Monstro'nun Dişi", "{{Damage}} Monstro bir düşmanın üstüne atlayıp 120 hasar verir#Dikkat: düşman yoksa senin üstüne atlar"}, -- Monstro's Tooth
+	[87] = {"87", "Loki'nin Boynuzları", "Bazen dört yöne birden gözyaşı atarsın#{{Luck}} %25 ihtimal, 15 şansta %100"}, -- Loki's Horns
+	[88] = {"88", "Minik Chubby", "Ateş ettiğin yöne atılıp düşmanlara hasar veren bir dost#{{Damage}} Temas hasarı: saniyede 52.5"}, -- Little Chubby
+	[89] = {"89", "Örümcek Isırığı", "{{Slow}} Bazen yavaşlatan gözyaşları atarsın#{{Luck}} %25 ihtimal, 15 şansta %100"}, -- Spider Bite
+	[90] = {"90", "Ufak Taş", "↑ {{Tears}} +0.2 Atış Hızı#↑ {{Damage}} +1 Hasar#↓ {{Speed}} -0.2 Hız"}, -- The Small Rock
+	[91] = {"91", "Mağaracı Şapkası", "2 oda ötesine kadar haritayı gösterir#Yukarıdan düşen mermilerden hasar almazsın"}, -- Spelunker Hat
+	[92] = {"92", "Süper Bandaj", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur#{{SoulHeart}} +2 Ruh Kalbi"}, -- Super Bandage
+	[93] = {"93", "Gamekid", "6 saniye boyunca hasar almazsın, düşmanlar senden kaçar#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin#Her 2 düşmanda yarım kırmızı kalbin dolar#{{Damage}} Temas hasarı: saniyede 40"}, -- The Gamekid
+	[94] = {"94", "Kuruş Kesesi", "{{Coin}} Her 2 odada 1 para veren bir dost"}, -- Sack of Pennies
+	[95] = {"95", "Robo-Bebek", "Lazer atan bir dost#{{Damage}} Atış hasarı: 3.5"}, -- Robo-Baby
+	[96] = {"96", "Minik C.H.A.D.", "{{Heart}} Her 3 odada yarım kırmızı kalp veren bir dost"}, -- Little C.H.A.D.
+	[97] = {"97", "Günah Kitabı", "Rastgele bir ganimet verir"}, -- The Book of Sin
+	[98] = {"98", "Kutsal Emanet", "{{SoulHeart}} Her 7-8 odada 1 ruh kalbi veren bir dost"}, -- The Relic
+	[99] = {"99", "Minik Gish", "{{Slow}} Yavaşlatan gözyaşları atan bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Little Gish
+	[100] = {"100", "Minik Steven", "Güdümlü gözyaşları atan bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Little Steven
+	[101] = {"101", "Hale", "↑ {{Heart}} +1 Can#↑ {{Speed}} +0.3 Hız#↑ {{Tears}} +0.2 Atış Hızı#↑ {{Damage}} +0.3 Hasar#↑ {{Range}} +1.5 Menzil#{{HealingRed}} 1 kalp doldurur"}, -- The Halo
+	[102] = {"102", "Annemin Hap Şişesi", "{{Pill}} Rastgele bir hap verir"}, -- Mom's Bottle of Pills
+	[103] = {"103", "Nezle", "{{Poison}} Bazen zehirli gözyaşları atarsın#{{Luck}} %25 ihtimal, 12 şansta %100"}, -- The Common Cold
+	[104] = {"104", "Parazit", "Gözyaşların çarpınca ikiye bölünür"}, -- The Parasite
+	[105] = {"105", "D6", "Odadaki kaide eşyaları yeniden zarlar"}, -- The D6
+	[106] = {"106", "Bay Mega", "↑ {{Bomb}} x1.85 Bomba hasarı#{{Bomb}} Bombaların daha geniş alana patlar ve %85 daha çok hasar verir#{{Bomb}} +5 Bomba"}, -- Mr. Mega
+	[107] = {"107", "Zikzak Makas", "Oda boyunca kafan uçar, bedenin düşmanları kovalar#{{Damage}} Temas hasarı: saniyede 23.5"}, -- The Pinking Shears
+	[108] = {"108", "Ayin Ekmeği", "Hiçbir darbe yarım kalpten fazla götürmez"}, -- The Wafer
+	[109] = {"109", "Para = Güç", "{{Coin}} Taşıdığın her para hasarını 0.04 artırır"}, -- Money = Power
+	[110] = {"110", "Annemin Lensleri", "↑ {{Range}} +1.5 Menzil#{{Petrify}} Bazen taşlaştıran gözyaşları atarsın#{{Luck}} %20 ihtimal, 20 şansta %50"}, -- Mom's Contacts
+	[111] = {"111", "Fasulye", "{{Poison}} Osurup yakındaki düşmanları zehirler, mermileri geri itersin#{{Damage}} Hasar: 5"}, -- The Bean
+	[112] = {"112", "Koruyucu Melek", "{{Damage}} Etrafında döner, mermileri engeller ve düşmanlara hasar verir#Etrafında dönen diğer dostları hızlandırır#{{Damage}} Temas hasarı: saniyede 105"}, -- Guardian Angel
+	[113] = {"113", "İblis Bebek", "Yakındaki düşmanlara kendisi ateş eden bir dost#{{Damage}} Gözyaşı hasarı: 3"}, -- Demon Baby
+	[114] = {"114", "Annemin Bıçağı", "Gözyaşı yerine bıçak kullanırsın#{{Battery}} Yakından saplanır, şarj edince fırlar#{{Damage}} Elindeyken: hasarının 2 katı#{{Damage}} Fırlatınca: hasarının en fazla 6 katı"}, -- Mom's Knife
+	[115] = {"115", "Ruh Çağırma Tahtası", "↑ {{Tears}} +0.5 Atış Hızı#Hayalet gözyaşları kazanırsın"}, -- Ouija Board
+	[116] = {"116", "9 Volt", "{{Battery}} Aktif eşyanı kullandığında 1 şarjı geri dolar#{{Battery}} Tek şarjlık eşyalar kendiliğinden dolar#Alındığında aktif eşyanı doldurur"}, -- 9 Volt
+	[117] = {"117", "Ölü Kuş", "Hasar aldığında ortaya çıkar ve oda boyunca düşmanları kovalar#{{Damage}} Temas hasarı: saniyede 4.3"}, -- Dead Bird
+	[118] = {"118", "Brimstone", "↓ {{Tears}} x0.33 Atış Hızı çarpanı#{{Battery}} Gözyaşı yerine şarjlı bir kan lazeri atarsın#{{Damage}} 0.63 saniyede hasarının 9 katı kadar hasar"}, -- Brimstone
+	[119] = {"119", "Kan Torbası", "↑ {{Heart}} +1 Can#↑ {{Speed}} +0.3 Hız#{{HealingRed}} 4 kalp doldurur"}, -- Blood Bag
+	[120] = {"120", "Tuhaf Mantar", "↑ {{Speed}} +0.3 Hız#↑ {{Tears}} +1.7 Atış Hızı#↓ {{Damage}} x0.9 Hasar çarpanı#↓ {{Damage}} -0.4 Hasar"}, -- Odd Mushroom (Thin)
+	[121] = {"121", "Tuhaf Mantar", "↑ {{Heart}} +1 Can#↑ {{Damage}} +1 Hasar#↑ {{Range}} +1.5 Menzil#↓ {{Speed}} -0.2 Hız"}, -- Odd Mushroom (Large)
+	[122] = {"122", "Babil Fahişesi", "↑ {{Speed}} +0.3 Hız#↑ {{Damage}} +1.5 Hasar#Yarım kalp ya da daha az kırmızı kalbin varken hasarın ve hızın artar"}, -- Whore of Babylon
+	[123] = {"123", "Canavar El Kitabı", "Kat boyunca yanında kalan rastgele bir dost verir"}, -- Monster Manual
+	[124] = {"124", "Ölü Deniz Parşömenleri", "Rastgele bir aktif eşyanın etkisini verir"}, -- Dead Sea Scrolls
+	[125] = {"125", "Bobby-Bomba", "{{Bomb}} Güdümlü bombalar kazanırsın#{{Bomb}} +5 Bomba"}, -- Bobby-Bomb
+	[126] = {"126", "Jilet", "↑ {{Damage}} +1.2 Hasar (oda boyunca)#Canından harcayıp oda boyunca hasarını artırır#Aynı odada tekrar kullanılabilir#{{Heart}} Önce kırmızı kalpler gider"}, -- Razor Blade
+	[127] = {"127", "Unut Beni", "Bulunduğun katı baştan oluşturur#Tek kullanımlık"}, -- Forget Me Now
+	[128] = {"128", "Sonsuza Dek Yalnız", "{{Damage}} Uzağında döner ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 30"}, -- Forever Alone
+	[129] = {"129", "Domuz Yağı Kovası", "↑ {{Heart}} +2 Can#↓ {{Speed}} -0.2 Hız"}, -- Bucket of Lard
+	[130] = {"130", "Midilli", "Taşırken uçarsın ve hızın en az 1.5 olur#{{Damage}} Kullandığında ileri atılırsın: hasar almaz, düşmanlara çarpıp hasar verirsin"}, -- A Pony
+	[131] = {"131", "Bomba Çantası", "{{Bomb}} Her 3 odada 1 bomba veren bir dost"}, -- Bomb Bag
+	[132] = {"132", "Kömür Parçası", "Gözyaşların uzağa gittikçe büyür ve hasarı artar"}, -- A Lump of Coal
+	[133] = {"133", "Guppy'nin Patisi", "{{Heart}} 1 kırmızı kalp hazneni 3 ruh kalbiyle değiştirir"}, -- Guppy's Paw
+	[134] = {"134", "Guppy'nin Kuyruğu", "{{Chest}} Oda ödülü olarak daha sık sandık çıkar#Ödül çıkmama ihtimali de artar"}, -- Guppy's Tail
+	[135] = {"135", "Serum Torbası", "{{Coin}} Yarım kalp karşılığında 1-3 para verir#{{Heart}} Önce kırmızı kalpler gider"}, -- IV Bag
+	[136] = {"136", "En İyi Dost", "Düşmanları üstüne çekip sonra patlayan bir kukla bırakır"}, -- Best Friend
+	[137] = {"137", "Uzaktan Ateşleyici", "{{Bomb}} Bombalarını istediğin an patlatırsın#{{Bomb}} Taşırken bombalar kendiliğinden patlamaz#{{Bomb}} +5 Bomba"}, -- Remote Detonator
+	[138] = {"138", "Stigmata", "↑ {{Heart}} +1 Can#↑ {{Damage}} +0.3 Hasar#{{HealingRed}} 1 kalp doldurur"}, -- Stigmata
+	[139] = {"139", "Annemin Çantası", "{{Trinket}} 2 ziynet taşıyabilirsin#{{Trinket}} Rastgele 1 ziynet verir"}, -- Mom's Purse
+	[140] = {"140", "Bob'un Laneti", "{{Poison}} Zehirli bombalar kazanırsın#{{Poison}} Zehirden hasar almazsın#{{Bomb}} +5 Bomba"}, -- Bob's Curse
+	[141] = {"141", "Yarışma Çocuğu", "{{Coin}} Rastgele 7 para verir"}, -- Pageant Boy
+	[142] = {"142", "Skapular", "{{SoulHeart}} Canın yarım kalbe düştüğünde 1 ruh kalbi verir#Her odada bir kez çalışır"}, -- Scapular
+	[143] = {"143", "Hız Topu", "↑ {{Speed}} +0.3 Hız#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı"}, -- Speed Ball
+	[144] = {"144", "Otlakçı Dost", "{{Trinket}} Paraları toplar, karşılığında ganimet, ziynet ya da eşya verir"}, -- Bum Friend
+	[145] = {"145", "Guppy'nin Kafası", "2-4 mavi sinek verir"}, -- Guppy's Head
+	[146] = {"146", "Dua Kartı", "1 ebedi kalp verir"}, -- Prayer Card
+	[147] = {"147", "Notch'lu Kazma", "Ateş ederek salladığın bir kazma verir#{{Damage}} Kayaları kırar ve düşmanlara hasar verir#Her katta kullanım hakkı sınırlıdır"}, -- Notched Axe
+	[148] = {"148", "İstila", "Hasar aldığında 2-6 mavi sinek verir"}, -- Infestation
+	[149] = {"149", "İpeka", "↑ {{Damage}} +40 Hasar#↓ {{Tears}} x0.33 Atış Hızı çarpanı#↓ {{Range}} x0.8 Menzil çarpanı#↓ {{Shotspeed}} x0.8 Gözyaşı Hızı çarpanı#{{Poison}} Gözyaşı yerine zehirli ve patlayan kusmuklar atarsın#{{Damage}} Dikkat: patlama sana da hasar verir"}, -- Ipecac
+	[150] = {"150", "Zorla Güzellik", "Bazen 3.2 kat hasar veren bir diş atarsın#{{Luck}} %10 ihtimal, 9 şansta %100"}, -- Tough Love
+	[151] = {"151", "Mulligan", "Gözyaşların düşmana çarpınca bazen mavi sinek çıkar"}, -- The Mulligan
+	[152] = {"152", "Teknoloji 2", "↓ {{Tears}} x0.67 Atış Hızı çarpanı#Sol gözün gözyaşı yerine kesintisiz lazer atar#{{Damage}} Saniyede hasarının 2 katı kadar hasar"}, -- Technology 2
+	[153] = {"153", "Mutant Örümcek", "↓ {{Tears}} x0.42 Atış Hızı çarpanı#Dörtlü atış kazanırsın"}, -- Mutant Spider
+	[154] = {"154", "Kimyasal Peeling", "↑ {{Damage}} +2 Hasar (sol göz)#{{Damage}} Sol gözün 2 fazla hasar verir"}, -- Chemical Peel
+	[155] = {"155", "Dikizci", "↑ {{Damage}} x1.35 Hasar çarpanı (sol göz)#{{Damage}} Odada sekerek gezer ve düşmanlara hasar verir#{{Damage}} Sol gözün %35 daha çok hasar verir#{{Damage}} Temas hasarı: saniyede 17.1"}, -- The Peeper
+	[156] = {"156", "Rahibe Kıyafeti", "{{Battery}} Hasar aldığında aktif eşyan 1 şarj dolar"}, -- Habit
+	[157] = {"157", "Kan Hırsı", "Hasar aldıkça hasarın artar (en fazla 6 kez)#Yeni katta sıfırlanır"}, -- Bloody Lust
+	[158] = {"158", "Kristal Küre", "Haritayı gösterir#{{Card}} Bir kart, rün ya da ruh kalbi verir#{{Planetarium}} Planetaryum şansı +%15"}, -- Crystal Ball
+	[159] = {"159", "Gecenin Ruhu", "Uçarsın#Hayalet gözyaşları kazanırsın"}, -- Spirit of the Night
+	[160] = {"160", "Göğü Yar", "Düşmanların üstüne 5 ışık huzmesi indirir#{{Damage}} 0.8 saniyede hasarının 8 katı + 160 verir"}, -- Crack the Sky
+	[161] = {"161", "Ankh", "Öldüğünde ??? olarak dirilirsin"}, -- Ankh
+	[162] = {"162", "Kelt Haçı", "Hasar aldığında bazen 7 saniyelik kalkan kazanırsın#{{Luck}} %20 ihtimal, 27 şansta %100"}, -- Celtic Cross
+	[163] = {"163", "Hayalet Bebek", "Hayalet gözyaşları atan bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Ghost Baby
+	[164] = {"164", "Mum", "Mavi bir alev atarsın#{{Burning}} Düşmanları yakar ve mermileri yok eder"}, -- The Candle
+	[165] = {"165", "Dokuz Kuyruklu Kırbaç", "↑ {{Damage}} +1 Hasar#↑ {{Shotspeed}} +0.23 Gözyaşı Hızı"}, -- Cat-o-nine-tails
+	[166] = {"166", "D20", "{{Trinket}} Odadaki ganimet, ziynet ve sandıkları yeniden zarlar"}, -- D20
+	[167] = {"167", "Harlequin Bebek", "Çift gözyaşı atan bir dost#{{Damage}} Gözyaşı hasarı: 4"}, -- Harlequin Baby
+	[168] = {"168", "Epik Fetus", "Gözyaşı yerine işaretlediğin yere füze düşürürsün#{{Damage}} Hasarının 20 katı kadar hasar"}, -- Epic Fetus
+	[169] = {"169", "Polyphemus", "↑ {{Damage}} +4 Hasar#↑ {{Damage}} x2 Hasar çarpanı#↓ {{Tears}} x0.42 Atış Hızı çarpanı#Dev gözyaşları atarsın#Öldürdüğü düşmandan artan hasarla yoluna devam eder"}, -- Polyphemus
+	[170] = {"170", "Örümcek Baba", "Ara sıra gökten inip düşmanları ezer#{{Damage}} Saniyede 40 hasar"}, -- Daddy Longlegs
+	[171] = {"171", "Örümcek Poposu", "{{Damage}} Tüm düşmanlara 10 hasar verir ve 4 saniye yavaşlatır#Bu hasarla ölen düşmanlardan mavi örümcek çıkar"}, -- Spider Butt
+	[172] = {"172", "Kurban Hançeri", "Etrafında dönen bir bıçak#{{Damage}} Mermileri engeller ve düşmanlara yüksek hasar verir#{{Damage}} Temas hasarı: saniyede 112.5"}, -- Sacrificial Dagger
+	[173] = {"173", "Piskopos Tacı", "{{Heart}} Kırmızı kalpler %33 ihtimalle ruh kalbine dönüşür"}, -- Mitre
+	[174] = {"174", "Gökkuşağı Bebek", "Her atışta gözyaşı türü değişen bir dost#{{Damage}} Atış hasarı: 5"}, -- Rainbow Baby
+	[175] = {"175", "Babamın Anahtarı", "Odadaki tüm kapıları açar"}, -- Dad's Key
+	[176] = {"176", "Kök Hücreler", "↑ {{Heart}} +1 Can#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı#{{HealingRed}} 1 kalp doldurur"}, -- Stem Cells
+	[177] = {"177", "Taşınabilir Kumar Makinesi", "{{Coin}} 1 para karşılığında kumar oynarsın"}, -- Portable Slot
+	[178] = {"178", "Kutsal Su", "Ateş ettiğin yöne atılan bir dost#{{Petrify}} Düşmana çarpınca kırılır ve taşlaştıran bir birikinti bırakır#{{Damage}} Hasar: 7"}, -- Holy Water
+	[179] = {"179", "Alın Yazısı", "Uçarsın#{{EternalHeart}} +1 Ebedi Kalp"}, -- Fate
+	[180] = {"180", "Kara Fasulye", "{{Poison}} Hasar aldığında osurup düşmanları iter ve zehirlersin"}, -- The Black Bean
+	[181] = {"181", "Beyaz Midilli", "Taşırken uçarsın ve hızın en az 1.5 olur#Kullandığında ileri atılırsın: hasar almazsın, arkanda ışık huzmeleri bırakırsın"}, -- White Pony
+	[182] = {"182", "Kutsal Kalp", "↑ {{Heart}} +1 Can#↑ {{Damage}} x2.3 Hasar çarpanı#↑ {{Damage}} +1 Hasar#↓ {{Tears}} -0.4 Atış Hızı#↓ {{Shotspeed}} -0.25 Gözyaşı Hızı#Güdümlü gözyaşları kazanırsın#{{HealingRed}} Canın tamamen dolar"}, -- Sacred Heart
+	[183] = {"183", "Kürdanlar", "↑ {{Tears}} +0.7 Atış Hızı#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı"}, -- Tooth Picks
+	[184] = {"184", "Kutsal Kase", "↑ {{Heart}} +1 Can#Uçarsın#{{HealingRed}} 1 kalp doldurur"}, -- Holy Grail
+	[185] = {"185", "Ölü Güvercin", "Uçarsın#Hayalet gözyaşları kazanırsın"}, -- Dead Dove
+	[186] = {"186", "Kan Hakkı", "{{Damage}} 1 kalp karşılığında odadaki tüm düşmanlara 40 hasar verir#Aynı odada tekrar kullanırsan yarım kalp harcar#{{Heart}} Önce kırmızı kalplerin gider"}, -- Blood Rights
+	[187] = {"187", "Guppy'nin Tüy Yumağı", "Peşinden sürüklenir, savurup düşmanlara çarptırırsın#Mermileri engeller, düşman öldürdükçe büyür"}, -- Guppy's Hairball
+	[188] = {"188", "Abel", "Senin tersine yürüyen ve sana doğru ateş eden bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Abel
+	[189] = {"189", "SMB Süper Hayranı", "↑ {{Tears}} +0.2 Atış Hızı#↑ {{Damage}} +0.3 Hasar#↑ {{Speed}} +0.2 Hız#↑ {{Range}} +2.5 Menzil#↑ {{Heart}} +1 Can#{{HealingRed}} Canın tamamen dolar"}, -- SMB Super Fan
+	[190] = {"190", "Piromani", "{{Bomb}} +99 Bomba"}, -- Pyro
+	[191] = {"191", "3 Dolarlık Banknot", "Gözyaşlarının etkisi birkaç saniyede bir değişir"}, -- 3 Dollar Bill
+	[192] = {"192", "Yeni Başlayanlar İçin Telepati", "↑ {{Range}} +3 Menzil#Oda boyunca güdümlü gözyaşları kazanırsın"}, -- Telepathy for Dummies
+	[193] = {"193", "ET!", "↑ {{Damage}} +0.3 Hasar#↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- MEAT!
+	[194] = {"194", "Sihirli 8 Topu", "↑ {{Shotspeed}} +0.16 Gözyaşı Hızı#{{Card}} Rastgele bir kart verir"}, -- Magic 8 Ball
+	[195] = {"195", "Annemin Bozuk Para Cüzdanı", "{{Pill}} Rastgele 4 hap verir"}, -- Mom's Coin Purse
+	[196] = {"196", "Pörtlek", "↑ {{Tears}} +0.4 Atış Hızı"}, -- Squeezy
+	[197] = {"197", "İsa Suyu", "↑ {{Damage}} +0.5 Hasar#↑ {{Range}} +1.5 Menzil"}, -- Jesus Juice
+	[198] = {"198", "Kutu", "{{Rune}} Her ganimet türünden birer tane verir"}, -- Box
+	[199] = {"199", "Annemin Anahtarı", "{{Chest}} Sandıklardan daha çok ganimet çıkar#{{Key}} +2 Anahtar"}, -- Mom's Key
+	[200] = {"200", "Annemin Göz Farı", "{{Charm}} Bazen ayartan gözyaşları atarsın#{{Luck}} %10 ihtimal, 28 şansta %100"}, -- Mom's Eyeshadow
+	[201] = {"201", "Demir Çubuk", "↑ {{Damage}} +0.3 Hasar#{{Confusion}} Bazen sersemletici gözyaşları atarsın#{{Luck}} %10 ihtimal, 28 şansta %100"}, -- Iron Bar
+	[202] = {"202", "Midas'ın Dokunuşu", "Dokunduğun düşmanları altına çevirirsin#{{Coin}} Altına dönen düşmanlar ölünce para düşürür"}, -- Midas' Touch
+	[203] = {"203", "Humble'cı Bundle", "Ganimetler %50 ihtimalle çift çıkar"}, -- Humbleing Bundle
+	[204] = {"204", "Bel Çantası", "Hasar aldığında %50 ihtimalle ganimet düşer"}, -- Fanny Pack
+	[205] = {"205", "Sivri Fiş", "{{Battery}} Aktif eşyanı şarjı dolmadan da kullanabilirsin#{{Battery}} Eksik her şarj yarım kalp harcar"}, -- Sharp Plug
+	[206] = {"206", "Giyotin", "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Damage}} +1 Hasar#{{Damage}} Kafan etrafında döner, mermileri engeller ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 56"}, -- Guillotine
+	[207] = {"207", "Bandaj Topu", "{{Damage}} Etrafında döner, mermileri engeller ve düşmanlara hasar verir#{{Charm}} Tekrar alırsan gelişir: 2. ayartan gözyaşı atar, 3. düşmanları kovalar, 4. büyür"}, -- Ball of Bandages
+	[208] = {"208", "Şampiyonluk Kemeri", "↑ {{Damage}} +1 Hasar#Şampiyon düşmanlar daha sık çıkar"}, -- Champion Belt
+	[209] = {"209", "Popo Bombaları", "{{Bomb}} Bombaların odadaki tüm düşmanlara hasar verir ve onları sersemletir#{{Bomb}} +5 Bomba"}, -- Butt Bombs
+	[210] = {"210", "Kemirilmiş Yaprak", "1 saniye boyunca hareketsiz kaldığında heykele dönüşür ve hasar almazsın"}, -- Gnawed Leaf
+	[211] = {"211", "Örümcek Bebek", "Hasar aldığında 3-5 mavi örümcek verir"}, -- Spiderbaby
+	[212] = {"212", "Guppy'nin Tasması", "Öldüğünde %50 ihtimalle yarım kalple dirilirsin"}, -- Guppy's Collar
+	[213] = {"213", "Kayıp Lens", "↓ {{Shotspeed}} -0.15 Gözyaşı Hızı#Gözyaşların düşman mermilerini yok eder"}, -- Lost Contact
+	[214] = {"214", "Anemik", "↑ {{Range}} +1.5 Menzil#Hasar aldığında oda boyunca arkanda zararlı bir kan izi bırakırsın#{{Damage}} Saniyede 20 hasar"}, -- Anemic
+	[215] = {"215", "Keçi Kafası", "{{DevilRoom}} Her bosstan sonra şeytan ya da melek odası kesin açılır"}, -- Goat Head
+	[216] = {"216", "Tören Cübbesi", "↑ {{Damage}} +1 Hasar#{{BlackHeart}} +3 Siyah Kalp"}, -- Ceremonial Robes
+	[217] = {"217", "Annemin Peruğu", "Ateş ederken bazen mavi örümcek çıkar#{{Luck}} %5 ihtimal, 10 şansta %100#{{HealingRed}} 1 kalp doldurur"}, -- Mom's Wig
+	[218] = {"218", "Plasenta", "↑ {{Heart}} +1 Can#Her dakika %50 ihtimalle yarım kırmızı kalbin dolar#{{HealingRed}} 1 kalp doldurur"}, -- Placenta
+	[219] = {"219", "Eski Bandaj", "↑ {{EmptyHeart}} +1 Boş kalp haznesi#{{Heart}} Hasar aldığında %20 ihtimalle kırmızı kalp düşer#Şansın arttıkça ihtimal artar"}, -- Old Bandage
+	[220] = {"220", "Üzgün Bombalar", "{{Bomb}} Bombaların patlayınca etrafa 10 gözyaşı saçar#{{Bomb}} +5 Bomba"}, -- Sad Bombs
+	[221] = {"221", "Kauçuk Yapıştırıcı", "Seken gözyaşları kazanırsın"}, -- Rubber Cement
+	[222] = {"222", "Yerçekimsizlik", "↑ {{Tears}} +1 Atış Hızı#Ateş ederken gözyaşların havada asılı kalır#Tuşu bırakınca hepsi fırlar"}, -- Anti-Gravity
+	[223] = {"223", "Piroman", "Patlama ve ateşten hasar almazsın#Patlamalar yarım kırmızı kalbini doldurur#{{Bomb}} +5 Bomba"}, -- Pyromaniac
+	[224] = {"224", "Cricket'ın Gövdesi", "↑ {{Tears}} +0.5 Atış Hızı#↓ {{Range}} x0.8 Menzil çarpanı#Gözyaşların çarpınca 4'e bölünür"}, -- Cricket's Body
+	[225] = {"225", "Gimpy", "{{SoulHeart}} Hasar aldığında bazen ruh kalbi düşer#{{Heart}} Düşmanlardan bazen yarım kırmızı kalp düşer#{{Luck}} Ruh kalbi: %8 ihtimal, 46 şansta %100"}, -- Gimpy
+	[226] = {"226", "Kara Lotus", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur#{{SoulHeart}} +1 Ruh Kalbi#{{BlackHeart}} +1 Siyah Kalp"}, -- Black Lotus
+	[227] = {"227", "Domuz Kumbara", "{{Coin}} Hasar aldığında 1-2 para düşer#{{Coin}} +3 Para"}, -- Piggy Bank
+	[228] = {"228", "Annemin Parfümü", "↑ {{Tears}} +0.5 Atış Hızı (sınırı aşar)#{{Fear}} %15 ihtimalle korku gözyaşları atarsın#Şansın arttıkça ihtimal artar"}, -- Mom's Perfume
+	[229] = {"229", "Monstro'nun Akciğeri", "↓ {{Tears}} x0.23 Atış Hızı çarpanı#{{Battery}} Şarjlı atış kazanırsın#Tuşu bırakınca bir sürü gözyaşı püskürtürsün"}, -- Monstro's Lung
+	[230] = {"230", "Abaddon", "↑ {{Speed}} +0.2 Hız#↑ {{Damage}} +1.5 Hasar#{{Heart}} Kırmızı kalp haznelerini siyah kalbe çevirir#{{Fear}} %15 ihtimalle korku gözyaşları atarsın#Şansın arttıkça ihtimal artar#{{BlackHeart}} +2 Siyah Kalp"}, -- Abaddon
+	[231] = {"231", "Katran Topu", "{{Slow}} Bazen yavaşlatan gözyaşları atarsın#{{Slow}} Arkanda yavaşlatan bir iz bırakırsın#{{Luck}} %10 ihtimal, 18 şansta %100"}, -- Ball of Tar
+	[232] = {"232", "Kronometre", "↑ {{Speed}} +0.3 Hız#Tüm düşmanlar %20 yavaşlar"}, -- Stop Watch
+	[233] = {"233", "Minik Gezegen", "↑ {{Range}} +6.5 Menzil#{{Rune}} Yörüngeli ve hayalet gözyaşları kazanırsın"}, -- Tiny Planet
+	[234] = {"234", "İstila 2", "Öldürdüğün düşmanlardan mavi örümcek çıkar"}, -- Infestation 2
+	[235] = {"235", "", "<item does not exist>"},
+	[236] = {"236", "E. Coli", "Dokunduğun düşmanları kakaya çevirirsin"}, -- E. Coli
+	[237] = {"237", "Ölüm'ün Dokunuşu", "↑ {{Damage}} +1.5 Hasar#↓ {{Tears}} -0.3 Atış Hızı#Gözyaşı yerine büyük ve delici tırpanlar atarsın"}, -- Death's Touch
+	[238] = {"238", "Anahtar Parçası 1", "İki parçası birleşince Mega Satan'ın kapısını açar#{{AngelRoom}} Melek odası şansı +%25"}, -- Key Piece 1
+	[239] = {"239", "Anahtar Parçası 2", "İki parçası birleşince Mega Satan'ın kapısını açar#{{AngelRoom}} Melek odası şansı +%25"}, -- Key Piece 2
+	[240] = {"240", "Deneysel Tedavi", "Bazı özellikler arttı, bazıları azaldı#Rastgele 4 özelliğin artar, 2 özelliğin azalır"}, -- Experimental Treatment
+	[241] = {"241", "Aşağıdan Gelen Sözleşme", "Oda ödülleri iki katına çıkar#Ödül çıkma ihtimali %33 azalır"}, -- Contract from Below
+	[242] = {"242", "Şenaat", "Mermileri %50 ihtimalle engeller"}, -- Infamy
+	[243] = {"243", "Teslis Kalkanı", "Ateş ettiğin yönden gelen mermileri engeller"}, -- Trinity Shield
+	[244] = {"244", "Tekno.5", "Ara sıra gözyaşlarınla birlikte lazer de atarsın"}, -- Tech.5
+	[245] = {"245", "20/20", "↓ {{Damage}} x0.8 Hasar çarpanı#Çift atış kazanırsın"}, -- 20/20
+	[246] = {"246", "Mavi Harita", "{{SecretRoom}} Gizli odaları haritada gösterir"}, -- Blue Map
+	[247] = {"247", "En İyi Dostlar!", "{{Damage}} Dostların büyür ve iki kat hasar verir"}, -- BFFS!
+	[248] = {"248", "Kovan Zihni", "{{Damage}} Mavi sinek ve örümceklerin iki kat hasar verir#Sinek ve örümcek dostların güçlenir"}, -- Hive Mind
+	[249] = {"249", "Seçenekler", "Bosslardan 2 eşya çıkar, birini seçersin"}, -- There's Options
+	[250] = {"250", "1 Alana 1 Bedava Bombalar", "{{Bomb}} Bulduğun bombalar çift çıkar"}, -- Bogo Bombs
+	[251] = {"251", "Başlangıç Destesi", "{{Card}} 2 kart taşıyabilirsin#{{Pill}} Haplar yerine kart çıkar#{{Card}} Rastgele 1 kart verir"}, -- Starter Deck
+	[252] = {"252", "Minik Poşet", "{{Pill}} 2 hap taşıyabilirsin#{{Card}} Kartlar yerine hap çıkar#{{Pill}} Rastgele 1 hap verir"}, -- Little Baggy
+	[253] = {"253", "Yara Kabuğu", "↑ {{Heart}} +1 Can#↑ {{Luck}} +1 Şans#{{HealingRed}} 1 kalp doldurur"}, -- Magic Scab
+	[254] = {"254", "Kan Pıhtısı", "↑ {{Damage}} +1 Hasar (sol göz)#↑ {{Range}} +2.75 Menzil (sol göz)"}, -- Blood Clot
+	[255] = {"255", "Vida", "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı"}, -- Screw
+	[256] = {"256", "Sıcak Bombalar", "{{Bomb}} Yakıcı bombalar kazanırsın#Patlayınca yerde ateş bırakırlar#Yerdeki ateşlerden hasar almazsın#{{Bomb}} +5 Bomba"}, -- Hot Bombs
+	[257] = {"257", "Ateşli Zihin", "Alevli gözyaşları kazanırsın#Bazen çarpınca patlarlar#{{Luck}} Patlama: %10 ihtimal, 13 şansta %100"}, -- Fire Mind
+	[258] = {"258", "Missing No.", "Tüm eşyalarını rastgele değiştirir#Her yeni katta tekrarlanır"}, -- Missing No.
+	[259] = {"259", "Karanlık Madde", "↑ {{Damage}} +1 Hasar#{{Fear}} Bazen korku gözyaşları atarsın#{{Luck}} %33.3 ihtimal, 20 şansta %100"}, -- Dark Matter
+	[260] = {"260", "Kara Mum", "Lanetlerden etkilenmezsin#{{BlackHeart}} +1 Siyah Kalp#{{DevilRoom}} Şeytan/Melek odası şansı +%15"}, -- Black Candle
+	[261] = {"261", "Göz Fırlaması", "↑ {{Damage}} +0.5 Hasar#Gözyaşların yakında çok güçlüdür, uzaklaştıkça küçülüp zayıflar"}, -- Proptosis
+	[262] = {"262", "Kayıp Sayfa 2", "{{Damage}} Canın 1 kalbe düştüğünde tüm düşmanlara hasar verirsin#{{BlackHeart}} +1 Siyah Kalp"}, -- Missing Page 2
+	[263] = {"263", "Saydam Rün", "{{Rune}} Elindeki rünü harcamadan kullanır#{{Rune}} İlk alındığında rastgele bir rün verir"}, -- Clear Rune
+	[264] = {"264", "Akıllı Sinek", "Etrafında döner ve mermileri engeller#Hasar aldığında oda boyunca düşmanları kovalar#{{Damage}} Temas hasarı: saniyede 6.5"}, -- Smart Fly
+	[265] = {"265", "Kuru Bebek", "Mermileri engeller#{{Damage}} Engellediğinde %25 ihtimalle tüm düşmanlara hasar verir"}, -- Dry Baby
+	[266] = {"266", "Sulu Kese", "{{Slow}} Yavaşlatan bir iz bırakır#Oda temizlendiğinde mavi örümcek verir"}, -- Juicy Sack
+	[267] = {"267", "Robo-Bebek 2.0", "Ateş tuşlarıyla yönettiğin bir dost#Önüne çıkan düşmana lazer atar#{{Damage}} Atış hasarı: 3.5"}, -- Robo-Baby 2.0
+	[268] = {"268", "Çürük Bebek", "Ateş ettikçe mavi sinek veren bir dost"}, -- Rotten Baby
+	[269] = {"269", "Başsız Bebek", "Arkasında zararlı bir kan izi bırakan bir dost#{{Damage}} Saniyede 6 hasar"}, -- Headless Baby
+	[270] = {"270", "Sülük", "Düşmanları kovalayan bir dost#Öldürdüğünde yarım kırmızı kalbin dolar#{{Damage}} Saniyede 3.2 hasar"}, -- Leech
+	[271] = {"271", "Gizemli Kese", "Her 5-6 odada bir ganimet veren bir dost"}, -- Mystery Sack
+	[272] = {"272", "BGS", "Odada sekerek gezer ve düşmana çarpınca patlar#{{Damage}} Hasar: 100"}, -- BBF
+	[273] = {"273", "Bob'un Beyni", "{{Poison}} Ateş ettiğin yöne atılır, düşmana çarpınca patlar ve zehirler#{{Damage}} Hasar: 100"}, -- Bob's Brain
+	[274] = {"274", "En Yakın Dost", "Hasar aldığında oda boyunca etrafında dönen güçlü bir sinek kazanırsın#{{Damage}} Temas hasarı: saniyede 150"}, -- Best Bud
+	[275] = {"275", "Mini Brimstone", "Brimstone lazeri atan bir dost#{{Damage}} 0.63 saniyede 24 hasar"}, -- Lil Brimstone
+	[276] = {"276", "Isaac'in Kalbi", "Hasarı senin yerine arkandan gelen kalbin alır#{{Battery}} Kalbin şarj olunca etrafa gözyaşı saçar"}, -- Isaac's Heart
+	[277] = {"277", "Mini Haunt", "{{Fear}} Düşmanları kovalayan ve bazen korkutan bir dost#{{Damage}} Temas hasarı: saniyede 4"}, -- Lil Haunt
+	[278] = {"278", "Karanlık Otlakçı", "{{Heart}} Kırmızı kalpleri toplar, karşılığında siyah kalp, kart, hap ya da örümcek verir"}, -- Dark Bum
+	[279] = {"279", "Büyük Hayran", "{{Damage}} Etrafında yavaşça döner, mermileri engeller ve düşmanlara hasar verir#{{Slow}} Etrafında dönen diğer dostları yavaşlatır#{{Damage}} Temas hasarı: saniyede 30"}, -- Big Fan
+	[280] = {"280", "Örümcek Abla", "Odada gezip mavi örümcek çıkarır#{{Charm}} Dokunduğu düşmanları ayartır"}, -- Sissy Longlegs
+	[281] = {"281", "Kum Torbası", "Düşmanlar bazen senin yerine ona saldırır"}, -- Punching Bag
+	[282] = {"282", "Nasıl Zıplanır", "Zıplarsın#Boşlukların, engellerin ve düşmanların üzerinden atlayabilirsin"}, -- How to Jump
+	[283] = {"283", "D100", "Eşyalarını, özelliklerini, odadaki eşya, ganimet ve düşmanları yeniden zarlar"}, -- D100
+	[284] = {"284", "D4", "Üzerindeki tüm eşyaları yeniden zarlar"}, -- D4
+	[285] = {"285", "D10", "Odadaki düşmanları daha zayıf düşmanlarla değiştirir#Bosslarda çalışmaz"}, -- D10
+	[286] = {"286", "Boş Kart", "{{Card}} Elindeki kartı harcamadan kullanır"}, -- Blank Card
+	[287] = {"287", "Sırlar Kitabı", "{{SecretRoom}} Haritanın bir kısmını açar: katı, özel odaları ya da gizli odaları"}, -- Book of Secrets
+	[288] = {"288", "Örümcek Kutusu", "4-8 mavi örümcek verir"}, -- Box of Spiders
+	[289] = {"289", "Kırmızı Mum", "{{Burning}} Düşmanları yakan kırmızı bir alev atarsın"}, -- Red Candle
+	[290] = {"290", "Kavanoz", "{{Heart}} Canın doluyken aldığın kırmızı kalpleri saklar (en fazla 4)#Kullandığında geri verir"}, -- The Jar
+	[291] = {"291", "Sifonu Çek!", "Tüm düşmanları kakaya çevirir#Çoğu bossta çalışmaz"}, -- Flush!
+	[292] = {"292", "Şeytani İncil", "{{BlackHeart}} 1 siyah kalp verir#{{DevilRoom}} Bosstan önce kullanırsan boss ödülü şeytan anlaşmasına dönüşür"}, -- Satanic Bible
+	[293] = {"293", "Krampus'un Kafası", "Dört yöne Brimstone lazeri atar#{{Damage}} 1.33 saniyede 200 hasar"}, -- Head of Krampus
+	[294] = {"294", "Tereyağlı Fasulye", "Osurup yakındaki düşmanları ve mermileri geri itersin#{{Damage}} Hasar: 10"}, -- Butter Bean
+	[295] = {"295", "Sihirli Parmaklar", "{{Coin}} 1 para karşılığında tüm düşmanlara hasar verir#Hasarı: hasarının 2 katı + 10"}, -- Magic Fingers
+	[296] = {"296", "Dönüştürücü", "{{BlackHeart}} 1 ruh ya da siyah kalbini 1 kırmızı kalp haznesine çevirir"}, -- Converter
+	[297] = {"297", "Pandora'nın Kutusu", "Bulunduğun kata göre değişen ödüller verir#Tek kullanımlık"}, -- Pandora's Box
+	[298] = {"298", "Tek Boynuzlu At Güdüğü", "↑ {{Speed}} +0.28 Hız#6 saniye boyunca hasar almaz ve hızlanırsın#Ateş edemezsin"}, -- Unicorn Stump
+	[299] = {"299", "Boğa", "↓ {{Speed}} -0.3 Hız#Savaş sırasında gittikçe hızlanırsın#{{Damage}} En yüksek hızda 5 saniye hasar almaz ve düşmanlara çarparak hasar verirsin"}, -- Taurus
+	[300] = {"300", "Koç", "↑ {{Speed}} +0.25 Hız#Hızlıyken düşmanlara çarparsan sen değil onlar hasar alır#{{Damage}} Hasar: 25"}, -- Aries
+	[301] = {"301", "Yengeç", "Hasar aldıktan sonra oda boyunca darbeler en fazla yarım kalp götürür#{{SoulHeart}} +3 Ruh Kalbi"}, -- Cancer
+	[302] = {"302", "Aslan", "Kayaları ve engelleri yürüyerek kırarsın#Büyürsün"}, -- Leo
+	[303] = {"303", "Başak", "Hasar aldığında bazen 10 saniyelik kalkan kazanırsın#{{Pill}} Kötü haplar iyiye döner#{{Luck}} %25 ihtimal, 10 şansta %100"}, -- Virgo
+	[304] = {"304", "Terazi", "Özelliklerini eşitler#Yeni kazandığın özellikler hepsine eşit dağılır"}, -- Libra
+	[305] = {"305", "Akrep", "{{Poison}} Zehirli gözyaşları kazanırsın"}, -- Scorpio
+	[306] = {"306", "Yay", "↑ {{Speed}} +0.2 Hız#Delici gözyaşları kazanırsın"}, -- Sagittarius
+	[307] = {"307", "Oğlak", "{{Coin}} +1 Para#{{Bomb}} +1 Bomba#{{Key}} +1 Anahtar"}, -- Capricorn
+	[308] = {"308", "Kova", "Arkanda zararlı bir su izi bırakırsın#İz, gözyaşı etkilerini taşır#{{Damage}} Hasarının %666'sını verir"}, -- Aquarius
+	[309] = {"309", "Balık", "↑ {{Tears}} +0.5 Atış Hızı#Gözyaşların büyür ve daha çok geri iter"}, -- Pisces
+	[310] = {"310", "Eve'in Rimeli", "↑ {{Damage}} x2 Hasar çarpanı#↓ {{Tears}} x0.66 Atış Hızı çarpanı#↓ {{Shotspeed}} -0.5 Gözyaşı Hızı"}, -- Eve's Mascara
+	[311] = {"311", "Judas'ın Gölgesi", "Öldüğünde Black Judas olarak dirilirsin#{{BlackHeart}} 2 siyah kalp ve 2 kat hasar kazanırsın"}, -- Judas' Shadow
+	[312] = {"312", "Maggy'nin Fiyongu", "↑ {{Heart}} +1 Can#{{Heart}} Kırmızı kalpler iki kat can verir#{{HealingRed}} 1 kalp doldurur"}, -- Maggy's Bow
+	[313] = {"313", "Kutsal Kalkan", "Her odada aldığın ilk darbeyi engeller"}, -- Holy Mantle
+	[314] = {"314", "Yağ Tulumu", "↑ {{Heart}} +1 Can#↓ {{Speed}} -0.4 Hız#Kayaları ve engelleri yürüyerek kırarsın#{{HealingRed}} 1 kalp doldurur"}, -- Thunder Thighs
+	[315] = {"315", "Garip Çekici", "Manyetik gözyaşları kazanırsın#Düşmanları ve ganimetleri çekerler"}, -- Strange Attractor
+	[316] = {"316", "Lanetli Göz", "{{Battery}} Şarjlı atış kazanırsın: art arda 5 gözyaşı#{{Battery}} Dikkat: şarj ederken hasar alırsan rastgele bir odaya ışınlanırsın"}, -- Cursed Eye
+	[317] = {"317", "Gizemli Sıvı", "Gözyaşların düştüğü yere zararlı bir birikinti bırakır"}, -- Mysterious Liquid
+	[318] = {"318", "İkizler", "Yakındaki düşmanlara saldıran, sana bağlı bir dost#{{Damage}} Temas hasarı: saniyede 6"}, -- Gemini
+	[319] = {"319", "Cain'in Diğer Gözü", "Senin gözyaşlarını rastgele yönlere atan bir dost#Hasarının %75'ini verir"}, -- Cain's Other Eye
+	[320] = {"320", "???'nin Tek Dostu", "Ateş tuşlarıyla yönettiğin ve düşmanlara hasar veren bir dost#{{Damage}} Temas hasarı: saniyede 15"}, -- ???'s Only Friend
+	[321] = {"321", "Samson'un Zincirleri", "Arkanda zincirli bir gülle sürüklersin#{{Damage}} Düşmanlara hasar verir, mermileri engeller ve kayaları kırar#{{Damage}} Temas hasarı: saniyede 10.7"}, -- Samson's Chains
+	[322] = {"322", "Kırkyama Bebek", "Diğer dostlarının gözyaşı etkilerini taklit eden bir dost"}, -- Mongo Baby
+	[323] = {"323", "Isaac'in Gözyaşları", "Sekiz yöne gözyaşı atar#{{Battery}} Ateş ettikçe şarj olur"}, -- Isaac's Tears
+	[324] = {"324", "Tanımsız", "{{TreasureRoom}} Hazine odasına, gizli odaya, süper gizli odaya ya da BEN HATA odasına ışınlar"}, -- Undefined
+	[325] = {"325", "Makas", "Oda boyunca kafan olduğu yerde durup ateş eder, bedenini sen yönetirsin"}, -- Scissors
+	[326] = {"326", "Yaşam Nefesi", "{{Battery}} Tuşu basılı tut: şarj bitince kısa süre hasar almazsın#Dikkat: çok uzun tutarsan hasar alırsın"}, -- Breath of Life
+	[327] = {"327", "Polaroid", "Yarım kalp ya da daha az kırmızı kalbin varken hasar alırsan 5 saniyelik kalkan kazanırsın#{{Chest}} Sandık katını ve Garip Kapı'yı açar"}, -- The Polaroid
+	[328] = {"328", "Negatif", "↑ {{Damage}} +1 Hasar#Yarım kalp ya da daha az kırmızı kalbin varken hasar alırsan tüm düşmanlar da hasar alır#Karanlık Oda'yı ve Garip Kapı'yı açar"}, -- The Negative
+	[329] = {"329", "Ludovico Tekniği", "Ateş tuşlarıyla yönettiğin tek ve büyük bir gözyaşı kazanırsın"}, -- The Ludovico Technique
+	[330] = {"330", "Soya Sütü", "↑ {{Tears}} x5.5 Atış Hızı çarpanı#↓ {{Damage}} x0.2 Hasar çarpanı#Çok hızlı ateş edersin ama gözyaşların zayıflar"}, -- Soy Milk
+	[331] = {"331", "Tanrısallık", "↑ {{Damage}} +0.5 Hasar#↓ {{Tears}} -0.3 Atış Hızı#↓ {{Shotspeed}} -0.3 Gözyaşı Hızı#Güdümlü gözyaşları kazanırsın#{{Damage}} Gözyaşlarının halesi düşmanlara hasar verir"}, -- Godhead
+	[332] = {"332", "Lazarus'un Paçavraları", "Öldüğünde Lazarus olarak dirilirsin#1 kalp hazneni kaybedersin"}, -- Lazarus' Rags
+	[333] = {"333", "Zihin", "{{SecretRoom}} Gizli odalar dahil tüm haritayı gösterir"}, -- The Mind
+	[334] = {"334", "Beden", "↑ {{Heart}} +3 Can"}, -- The Body
+	[335] = {"335", "Ruh", "Yakındaki düşmanları ve mermileri iter#{{SoulHeart}} +2 Ruh Kalbi"}, -- The Soul
+	[336] = {"336", "Ölü Soğan", "↓ {{Range}} -1.5 Menzil#↓ {{Shotspeed}} -0.4 Gözyaşı Hızı#Büyük, delici ve hayalet gözyaşları kazanırsın"}, -- Dead Onion
+	[337] = {"337", "Bozuk Saat", "Her 4. odada düşmanlar yavaşlar#Bazen de tam tersine hızlanırlar"}, -- Broken Watch
+	[338] = {"338", "Bumerang", "{{Petrify}} Düşmanları taşlaştıran ve ganimet toplayan bir bumerang atarsın"}, -- The Boomerang
+	[339] = {"339", "Çengelli İğne", "↑ {{Range}} +2.5 Menzil#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı#{{BlackHeart}} +1 Siyah Kalp"}, -- Safety Pin
+	[340] = {"340", "Kafein Hapı", "↑ {{Speed}} +0.3 Hız#Küçülürsün#{{Pill}} Rastgele 1 hap verir"}, -- Caffeine Pill
+	[341] = {"341", "Yırtık Fotoğraf", "↑ {{Tears}} +0.7 Atış Hızı#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı"}, -- Torn Photo
+	[342] = {"342", "Mavi Mantar", "↑ {{Heart}} +1 Can#↑ {{Tears}} +0.7 Atış Hızı#↓ {{Shotspeed}} -0.16 Gözyaşı Hızı#{{HealingRed}} 1 kalp doldurur"}, -- Blue Cap
+	[343] = {"343", "Ev Anahtarı", "↑ {{Luck}} +1 Şans#{{Key}} 2 anahtar verir#{{SoulHeart}} +1 Ruh Kalbi"}, -- Latch Key
+	[344] = {"344", "Kibrit Kutusu", "{{Bomb}} 3 bomba ve Kibrit Çöpü ziyneti verir#{{BlackHeart}} +1 Siyah Kalp"}, -- Match Book
+	[345] = {"345", "Kas Yağı", "↑ {{Damage}} +1 Hasar#↑ {{Range}} +2.5 Menzil"}, -- Synthoil
+	[346] = {"346", "Atıştırmalık", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- A Snack
+	[347] = {"347", "Diplopi", "Odadaki tüm eşya ve ganimetleri kopyalar#Tek kullanımlık"}, -- Diplopia
+	[348] = {"348", "Plasebo", "Elindeki hapı harcamadan kullanır"}, -- Placebo
+	[349] = {"349", "Tahta Beşlik", "{{Coin}} %59 ihtimalle para verir"}, -- Wooden Nickel
+	[350] = {"350", "Toksik Şok", "{{Poison}} Odaya girdiğinde tüm düşmanları zehirlersin#Ölen düşmanlar zararlı bir birikinti bırakır#{{Damage}} Saniyede 30 hasar"}, -- Toxic Shock
+	[351] = {"351", "Mega Fasulye", "{{Petrify}} Odadaki tüm düşmanları taşlaştırır#{{Poison}} Yakındaki düşmanlara 5 hasar verir ve zehirler#Yürüdüğün yöne bir kaya dalgası gönderir: kayaları kırar, gizli odaları açar"}, -- Mega Bean
+	[352] = {"352", "Cam Gülle", "10 kat hasar veren dev bir gözyaşı atarsın#Dikkat: taşırken hasar alırsan kırılır ve 2 kalp daha kaybedersin"}, -- Glass Cannon
+	[353] = {"353", "Bombacı Çocuk", "↓ {{Bomb}} x0.75 Bomba hasarı#{{Bomb}} Bombaların dört yöne patlar#{{Bomb}} +5 Bomba"}, -- Bomber Boy
+	[354] = {"354", "Hediyeli Atıştırmalık", "↑ {{Heart}} +1 Can#{{Trinket}} Rastgele 1 ziynet verir#{{HealingRed}} 1 kalp doldurur"}, -- Crack Jacks
+	[355] = {"355", "Annemin İncileri", "↑ {{Range}} +2.5 Menzil#↑ {{Luck}} +1 Şans#{{SoulHeart}} +1 Ruh Kalbi"}, -- Mom's Pearls
+	[356] = {"356", "Araba Aküsü", "Aktif eşya gücü arttı#Aktif eşyaların iki kez çalışır"}, -- Car Battery
+	[357] = {"357", "Dost Kutusu", "Oda boyunca tüm dostlarını ikiye katlar#Dostun yoksa İblis Bebek verir"}, -- Box of Friends
+	[358] = {"358", "Sihirbaz", "İki çapraza birden gözyaşı atarsın#Hayalet gözyaşları kazanırsın"}, -- The Wiz
+	[359] = {"359", "20'lik Çiviler", "↑ {{Damage}} +1.5 Hasar#Gözyaşı yerine düşmanları iten çiviler atarsın"}, -- 8 Inch Nails
+	[360] = {"360", "Karabasan", "Senin gözyaşlarını atan bir dost#Hasarının %75'ini verir"}, -- Incubus
+	[361] = {"361", "Alın Yazısının Ödülü", "Senin hasarınla ve gözyaşı etkilerinle ateş eden bir dost"}, -- Fate's Reward
+	[362] = {"362", "Mini Sandık", "{{Trinket}} Oda temizlendiğinde bazen ganimet ya da ziynet veren bir dost"}, -- Lil Chest
+	[363] = {"363", "Yeminli Koruyucu", "{{Damage}} Etrafında döner, mermileri kendine çeker ve düşmanlara hasar verir#Bir odada 10 mermi engellerse 1 ebedi kalp verir#{{Damage}} Temas hasarı: saniyede 105"}, -- Sworn Protector
+	[364] = {"364", "Arkadaş Kalalım", "{{Damage}} Etrafında döner ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 45"}, -- Friend Zone
+	[365] = {"365", "Kayıp Sinek", "{{Damage}} Duvarlar boyunca uçar ve düşmanlara hasar verir#Yakındaki düşmanlar sana değil ona saldırır#{{Damage}} Temas hasarı: saniyede 30"}, -- Lost Fly
+	[366] = {"366", "Saçılan Bombalar", "{{Bomb}} Bombaların patlayınca 2-4 küçük bomba saçar#{{Bomb}} +5 Bomba"}, -- Scatter Bombs
+	[367] = {"367", "Yapışkan Bombalar", "{{Bomb}} Yapışkan bombalar kazanırsın#{{Slow}} Yavaşlatan bir birikinti bırakırlar#{{Bomb}} Bombayla ölen düşmanlardan mavi örümcek çıkar#{{Bomb}} +5 Bomba"}, -- Sticky Bombs
+	[368] = {"368", "Epifora", "Aynı yöne ateş ettikçe atış hızın 2 katına kadar çıkar#Durunca ya da yön değiştirince sıfırlanır"}, -- Epiphora
+	[369] = {"369", "Süreklilik", "↑ {{Range}} +3 Menzil#Hayalet gözyaşları kazanırsın#Ekranın bir ucundan çıkan gözyaşı diğer uçtan girer"}, -- Continuum
+	[370] = {"370", "Bay Dolly", "↑ {{Tears}} +0.7 Atış Hızı#↑ {{Range}} +2.5 Menzil#Rastgele 3 kalp verir"}, -- Mr. Dolly
+	[371] = {"371", "Kule Laneti", "{{Bomb}} Hasar aldığında odaya 6 trol bomba saçılır"}, -- Curse of the Tower
+	[372] = {"372", "Şarjlı Bebek", "{{Petrify}} Ara sıra pil veren, aktif eşyanı dolduran ya da düşmanları taşlaştıran bir dost"}, -- Charged Baby
+	[373] = {"373", "Keskin Göz", "Art arda isabet ettirdikçe hasarın 2 katına kadar çıkar#Iskalarsan sıfırlanabilir"}, -- Dead Eye
+	[374] = {"374", "Kutsal Işık", "Bazen kutsal gözyaşları atarsın#Çarptığı yere hasarının 3 katını veren bir ışık iner#{{Luck}} %10 ihtimal, 9 şansta %50"}, -- Holy Light
+	[375] = {"375", "Host Şapkası", "Patlamalardan ve yukarıdan düşen mermilerden hasar almazsın#%20 ihtimalle mermiyi engeller ve karşı ateş açarsın"}, -- Host Hat
+	[376] = {"376", "Stok Yenileme", "{{Shop}} Dükkandan aldığın ürünün yerine yenisi gelir#Her alışverişte fiyatlar artar"}, -- Restock
+	[377] = {"377", "Örümcek Yuvası", "Örümceklerin çoğu sana saldırmaz"}, -- Bursting Sack
+	[378] = {"378", "Büyük Tuvalet", "{{Bomb}} Yaklaşık 3 saniye aralıksız ateş edince bir Popo Bombası bırakırsın"}, -- No. 2
+	[379] = {"379", "Çift Gözbebeği", "Dev ve hayalet gözyaşları kazanırsın"}, -- Pupula Duplex
+	[380] = {"380", "Oynamak İçin Öde", "{{Key}} Kilitleri anahtar yerine parayla açarsın#{{Coin}} +5 Para"}, -- Pay To Play
+	[381] = {"381", "Eden'in Kutsaması", "↑ {{Tears}} +0.7 Atış Hızı#Bir sonraki oyuna rastgele bir eşyayla başlarsın"}, -- Eden's Blessing
+	[382] = {"382", "Dost Topu", "Bir düşmanı yakalamak için fırlat (bosslar hariç)#Tekrar fırlattığında o düşman kalıcı dostun olur"}, -- Friendly Ball
+	[383] = {"383", "Gözyaşı Ateşleyici", "Havadaki tüm gözyaşlarını patlatır, her biri 6'ya bölünür"}, -- Tear Detonator
+	[384] = {"384", "Mini Gurdy", "{{Battery}} Ateş ettikçe şarj olur#Tuşu bırakınca odada sekerek düşmanlara çarpar"}, -- Lil Gurdy
+	[385] = {"385", "Bumbo", "Paraları toplayan bir dost#Topladıkça gelişir: düşmanlara saldırır ve ganimet verir"}, -- Bumbo
+	[386] = {"386", "D12", "Odadaki kayaları ve engelleri yeniden zarlar"}, -- D12
+	[387] = {"387", "Buhurdan", "{{Slow}} Yakınındaki düşmanları ve mermileri yavaşlatan bir dost"}, -- Censer
+	[388] = {"388", "Anahtar Otlakçısı", "{{Key}} Anahtarları toplar, karşılığında sandık verir"}, -- Key Bum
+	[389] = {"389", "Rün Çantası", "{{Rune}} Her 7-8 odada 1 rün veren bir dost"}, -- Rune Bag
+	[390] = {"390", "Serafim", "Güçlü ve güdümlü gözyaşları atan bir dost#{{Damage}} Gözyaşı hasarı: 10"}, -- Seraphim
+	[391] = {"391", "İhanet", "{{Damage}} Düşman mermileri diğer düşmanlara da hasar verir#Vurulan düşmanlar birbirine saldırır"}, -- Betrayal
+	[392] = {"392", "Zodyak", "Her katta rastgele bir burcun etkisini verir"}, -- Zodiac
+	[393] = {"393", "Yılanın Öpücüğü", "{{Poison}} Bazen zehirli gözyaşları atarsın#{{Poison}} Dokunduğun düşmanları zehirlersin#{{Poison}} Zehirlenen düşmanlardan bazen siyah kalp düşer"}, -- Serpent's Kiss
+	[394] = {"394", "İşaretli", "↑ {{Tears}} +0.7 Atış Hızı#↑ {{Range}} +3 Menzil#Ateş tuşlarıyla yerdeki nişanı yönetirsin#Gözyaşların kendiliğinden nişana gider"}, -- Marked
+	[395] = {"395", "Tekno X", "{{Battery}} Gözyaşı yerine şarjlı lazer halkaları atarsın#{{Battery}} Şarj arttıkça halka büyür ve güçlenir"}, -- Tech X
+	[396] = {"396", "Karıncık Jileti", "Birbirine bağlı 2 portal açar"}, -- Ventricle Razor
+	[397] = {"397", "Çekici Işın", "↑ {{Tears}} +1 Atış Hızı#↑ {{Range}} +2.5 Menzil#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı#Yönlendirilebilir gözyaşları kazanırsın#Gözyaşların önündeki ışını takip eder ve seninle birlikte döner"}, -- Tractor Beam
+	[398] = {"398", "Tanrıların Eti", "%10 ihtimalle küçülten gözyaşları atarsın#Küçülen düşmanları üstüne basıp ezebilirsin"}, -- God's Flesh
+	[399] = {"399", "Hiçliğin Ağzı", "{{Battery}} Ateş ettikçe şarj olursun#Tuşu bırakınca etrafında düşmanlara hasar veren siyah bir halka çıkar#{{Damage}} 2 saniyede hasarının 30 katı kadar hasar"}, -- Maw of the Void
+	[400] = {"400", "Kader Mızrağı", "Önünde bir mızrak taşırsın#{{Damage}} Düşmanlara hasar verir ve bazen korkutur"}, -- Spear of Destiny
+	[401] = {"401", "Explosivo", "%25 ihtimalle düşmana yapışıp 60 hasarla patlayan gözyaşı atarsın"}, -- Explosivo
+	[402] = {"402", "Kaos", "Eşyalar rastgele havuzlardan çıkar#1-6 ganimet verir"}, -- Chaos
+	[403] = {"403", "Örümcek Modu", "Dokunduğu düşmanlara rastgele etkiler veren bir dost#Düşmanların canını ve verdiğin hasarı gösterir#Oda temizlendiğinde bazen pil ya da mavi örümcek verir"}, -- Spider Mod
+	[404] = {"404", "Osuran Bebek", "Mermileri engeller#{{Charm}} %10 ihtimalle osurup düşmanları ayartır, zehirler ya da iter#{{Damage}} Hasar: 5-6"}, -- Farting Baby
+	[405] = {"405", "Oyun Bozan Hata", "Ateş tuşuna çift bastığında fırlar#Çarptığı düşmanı ya da ganimeti yeniden zarlar"}, -- GB Bug
+	[406] = {"406", "D8", "Tüm özelliklerini yeniden zarlar (0.5 ile 2 katı arası)"}, -- D8
+	[407] = {"407", "Saflık", "Halenin rengine göre bir özelliğin artar:#Kırmızı +4 hasar, mavi +2 atış hızı, turuncu +3 menzil, sarı +0.5 hız#Hasar aldığında biter, sonraki odada yenilenir"}, -- Purity
+	[408] = {"408", "Ayin Bıçağı", "Öldürdüğün düşmanlardan bazen düşmanlara hasar veren siyah bir halka çıkar#{{Luck}} %25 ihtimal, 30 şansta %100#{{Damage}} 2 saniyede hasarının 30 katı kadar hasar"}, -- Athame
+	[409] = {"409", "Boş Kap", "Kırmızı kalbin yokken uçarsın#40 saniyede bir 10 saniyelik kalkan kazanırsın#{{BlackHeart}} +2 Siyah Kalp"}, -- Empty Vessel
+	[410] = {"410", "Kem Göz", "Bazen seninle birlikte ateş eden bir göz atarsın#{{Luck}} %3.33 ihtimal, 20 şansta %10"}, -- Evil Eye
+	[411] = {"411", "Hırslı Kan", "Öldürdüğün her düşman oda boyunca hasarını 0.5 artırır (en fazla +5)"}, -- Lusty Blood
+	[412] = {"412", "Şeytani Gebelik", "{{DevilRoom}} 15 kez hasar aldığında kalıcı bir şeytani dost kazanırsın (en fazla 4)"}, -- Cambion Conception
+	[413] = {"413", "Günahsız Gebelik", "15 kalp topladığında kalıcı bir meleksi dost kazanırsın (en fazla 5)"}, -- Immaculate Conception
+	[414] = {"414", "Daha Çok Seçenek", "Hazine odalarından 1 fazla eşya çıkar, birini seçersin"}, -- More Options
+	[415] = {"415", "Işık Tacı", "↑ {{Damage}} x2 Hasar çarpanı#↓ {{Shotspeed}} -0.3 Gözyaşı Hızı#{{Heart}} Kırmızı kalplerin doluyken 2 kat hasar verirsin#Hasar alırsan etkisi oda sonuna kadar gider#{{SoulHeart}} +2 Ruh Kalbi"}, -- Crown Of Light
+	[416] = {"416", "Derin Cepler", "{{Coin}} 999 para taşıyabilirsin#{{Coin}} Ödül çıkmayan odalardan 1-3 para çıkar"}, -- Deep Pockets
+	[417] = {"417", "Alkarısı", "{{Damage}} Odada sekerek gezer, halesi düşmanlara hasar verir#Halenin içindeyken hasarın 1.5 katına çıkar#{{Damage}} Saniyede 10 hasar"}, -- Succubus
+	[418] = {"418", "Meyveli Kek", "Her gözyaşın farklı bir etki taşır"}, -- Fruit Cake
+	[419] = {"419", "Işınlanma 2.0", "Henüz temizlemediğin bir odaya ışınlar"}, -- Teleport 2.0
+	[420] = {"420", "Barut", "Yürürken barut izi bırakırsın#İzle daire çizersen düşmanlara hasar veren bir pentagram çıkar#{{Damage}} 4 saniyede 130 hasar"}, -- Black Powder
+	[421] = {"421", "Barbunya", "{{Charm}} Osurup yakındaki düşmanları ayartırsın"}, -- Kidney Bean
+	[422] = {"422", "Parlak Kum Saati", "Zamanı bir önceki odaya sarar#{{Slow}} Her katta 3 hakkın var, sonrasında yalnızca düşmanları yavaşlatır"}, -- Glowing Hourglass
+	[423] = {"423", "Koruma Çemberi", "{{Damage}} Halen, içindeki düşmanlara hasar verir ve bazen mermileri yansıtır"}, -- Circle of Protection
+	[424] = {"424", "Kese Kafa", "1 kese verir#Ganimetler bazen keseye dönüşür"}, -- Sack Head
+	[425] = {"425", "Gece Lambası", "{{Slow}} Önündeki ışık, düşmanları ve mermileri yavaşlatır"}, -- Night Light
+	[426] = {"426", "Takıntılı Hayran", "{{Damage}} Hareketlerini geriden taklit eder ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 30"}, -- Obsessed Fan
+	[427] = {"427", "Maden Kraft", "İtilebilen bir TNT fıçısı bırakır#Tekrar kullanınca fıçı patlar"}, -- Mine Crafter
+	[428] = {"428", "Pijama", "{{HealingRed}} Canın tamamen dolar#{{SoulHeart}} +4 Ruh Kalbi"}, -- PJs
+	[429] = {"429", "Keeper'ın Kafası", "Kuruş gözyaşları kazanırsın#{{Coin}} İsabet edince %5 ihtimalle para düşer"}, -- Head of the Keeper
+	[430] = {"430", "Papa Sinek", "Hareketlerini geriden taklit eder ve düşmanlara ateş eder"}, -- Papa Fly
+	[431] = {"431", "Çok Boyutlu Bebek", "Hareketlerini geriden taklit eder#İçinden geçen gözyaşların ikiye katlanır ve hızlanır"}, -- Multidimensional Baby
+	[432] = {"432", "Simli Bombalar", "{{Bomb}} Bombalarından %63 ihtimalle ganimet çıkar#İhtimal her ganimette %1 azalır, yeni katta sıfırlanır#{{Charm}} %15 ihtimalle düşmanları ayartırlar#{{Bomb}} +5 Bomba"}, -- Glitter Bombs
+	[433] = {"433", "Gölgem", "Gölgene dokunan düşmanlardan dost bir hücumcu çıkar#{{Damage}} Hasar: 8.7"}, -- My Shadow
+	[434] = {"434", "Sinek Kavanozu", "Öldürdüğün düşman başına 1 sinek biriktirir (en fazla 20)#Kullandığında hepsini mavi sinek olarak salar"}, -- Jar of Flies
+	[435] = {"435", "Mini Loki", "Dört yöne gözyaşı atan bir dost#{{Damage}} Gözyaşı hasarı: 3.5"}, -- Lil Loki
+	[436] = {"436", "Süt!", "{{Tears}} Hasar aldığında oda boyunca atış hızın artar"}, -- Milk!
+	[437] = {"437", "D7", "Odadaki düşmanları geri getirir#Odayı yeniden temizleyip bir ödül daha alabilirsin"}, -- D7
+	[438] = {"438", "Emzik", "↑ {{Tears}} +0.75 Atış Hızı#Küçülürsün#{{SoulHeart}} +1 Ruh Kalbi"}, -- Binky
+	[439] = {"439", "Annemin Kutusu", "↑ {{Luck}} +1 Şans#{{Trinket}} Ziynetlerinin etkisi iki katına çıkar#{{Trinket}} Kullandığında rastgele 1 ziynet verir"}, -- Mom's Box
+	[440] = {"440", "Böbrek Taşı", "Ara sıra ateşin kesilir ve kızarırsın#Ardından 10 kat hasar veren bir böbrek taşı ve bir sürü gözyaşı atarsın"}, -- Kidney Stone
+	[441] = {"441", "Mega Patlama", "15 saniye boyunca dev bir Brimstone lazeri atarsın#Etki oda değiştirsen de devam eder"}, -- Mega Blast
+	[442] = {"442", "Karanlık Prensin Tacı", "↑ {{Tears}} +2 Atış Hızı#↑ {{Range}} +1.5 Menzil#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı#Yalnızca 1 kırmızı kalbin kaldığında çalışır"}, -- Dark Prince's Crown
+	[443] = {"443", "Elma!", "↑ {{Tears}} +0.3 Atış Hızı#Bazen 4 kat hasar veren bir jilet atarsın#{{Luck}} %6.67 ihtimal, 14 şansta %100"}, -- Apple!
+	[444] = {"444", "Kurşun Kalem", "Her 15 atışta bir kanlı gözyaşları yağdırırsın"}, -- Lead Pencil
+	[445] = {"445", "Köpek Dişi", "↑ {{Speed}} +0.1 Hız#↑ {{Damage}} +0.3 Hasar#{{SecretRoom}} Yakında gizli oda varsa uluma, gizli geçit varsa havlama duyarsın"}, -- Dog Tooth
+	[446] = {"446", "Ölü Diş", "{{Poison}} Ateş ederken yakındaki düşmanları zehirlersin"}, -- Dead Tooth
+	[447] = {"447", "Savsak Fasulye", "7.5 saniye aralıksız ateş edince zararlı bir gaz bulutu çıkar#{{Damage}} Saniyede 5 kez hasarın kadar hasar verir#Bulut 15 saniye kalır, gözyaşlarınla itebilirsin"}, -- Linger Bean
+	[448] = {"448", "Cam Kırığı", "{{BleedingOut}} Hasar aldığında kanamaya başlarsın: etrafa gözyaşı saçar ama zamanla kırmızı kalp kaybedersin#{{BleedingOut}} Can kazanınca kanama durur#{{Heart}} Hasar aldığında %25 ihtimalle kırmızı kalp düşer"}, -- Shard of Glass
+	[449] = {"449", "Metal Plaka", "{{Confusion}} Mermiler %25 ihtimalle geri seker ve düşmanları sersemletir#{{SoulHeart}} +1 Ruh Kalbi"}, -- Metal Plate
+	[450] = {"450", "Açgözlü'nün Gözü", "{{Coin}} Her 20 atışta 1 para harcayıp altın gözyaşı atarsın#{{Damage}} 2 kat hasar verir ve düşmanı altına çevirir"}, -- Eye of Greed
+	[451] = {"451", "Tarot Örtüsü", "{{Card}} Tarot kartlarının etkisi iki katına çıkar#{{Card}} Rastgele 1 kart verir"}, -- Tarot Cloth
+	[452] = {"452", "Varis", "Hasar aldığında etrafa 10 güçlü gözyaşı saçarsın#%20 ihtimalle 2 saniye boyunca Anemik etkisi de kazanırsın#{{Damage}} Hasarın + 25 verir"}, -- Varicose Veins
+	[453] = {"453", "Parçalı Kırık", "↑ {{Range}} +1.5 Menzil#Gözyaşı yerine kemik atarsın#Çarpınca 1-3 parçaya ayrılırlar"}, -- Compound Fracture
+	[454] = {"454", "Çok Parmaklılık", "{{Card}} 2 kart, hap ya da rün taşıyabilirsin#{{Card}} Rastgele 1 kart, hap ya da rün verir"}, -- Polydactyly
+	[455] = {"455", "Babamın Kayıp Parası", "↑ {{Range}} +2.5 Menzil#1 şanslı kuruş verir"}, -- Dad's Lost Coin
+	[456] = {"456", "Gece Atıştırması", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Midnight Snack
+	[457] = {"457", "Koni Kafa", "%20 ihtimalle aldığın darbeyi engeller#{{SoulHeart}} +1 Ruh Kalbi"}, -- Cone Head
+	[458] = {"458", "Göbek Deliği", "{{Trinket}} 2 ziynet taşıyabilirsin#{{Trinket}} Rastgele 1 ziynet verir"}, -- Belly Button
+	[459] = {"459", "Sinüzit", "%20 ihtimalle düşmana yapışıp 10 saniye hasar veren sümük atarsın"}, -- Sinus Infection
+	[460] = {"460", "Glokom", "{{Confusion}} %5 ihtimalle düşmanları uzun süre sersemleten gözyaşları atarsın"}, -- Glaucoma
+	[461] = {"461", "Parazitoit", "{{Slow}} Bazen düşmanları yavaşlatan bir yumurta atarsın#Çarpınca mavi örümcek ya da sinek çıkar#{{Luck}} %14.3 ihtimal, 5 şansta %50"}, -- Parasitoid
+	[462] = {"462", "Belial'ın Gözü", "↑ {{Range}} +1.5 Menzil#Delici gözyaşları kazanırsın#{{Damage}} Bir düşmanı delen gözyaşı güdümlü olur ve 2 kat hasar verir"}, -- Eye of Belial
+	[463] = {"463", "Sülfürik Asit", "↑ {{Damage}} +0.3 Hasar#%25 ihtimalle kayaları eriten asit gözyaşları atarsın"}, -- Sulfuric Acid
+	[464] = {"464", "Denge Glifi", "Oda ve şampiyon ödülleri en çok ihtiyacın olan ganimetten çıkar#{{SoulHeart}} +2 Ruh Kalbi"}, -- Glyph of Balance
+	[465] = {"465", "Analog Çubuk", "↑ {{Tears}} +0.3 Atış Hızı#Çaprazlar dahil her yöne ateş edebilirsin"}, -- Analog Stick
+	[466] = {"466", "Bulaşıcı Hastalık", "{{Poison}} Her odada öldürdüğün ilk düşman patlayıp yakındakileri zehirler#{{Poison}} Zehirle ölen düşmanlar da patlar"}, -- Contagion
+	[467] = {"467", "Parmak!", "{{Damage}} Gösterdiği yöndeki tüm düşmanlara hasar verir#Hasarının %10'unu verir"}, -- Finger!
+	[468] = {"468", "Gölge", "{{Damage}} Seni takip eder ve düşmanlara hasar verir#666 hasar verince seninle birleşir ve dost hücumcular çıkarır#{{Damage}} Temas hasarı: saniyede 75"}, -- Shade
+	[469] = {"469", "Depresyon", "Arkasında zararlı bir iz bırakır#Dokunduğu düşmanların üstüne bazen ışık iner#{{Damage}} Saniyede 6 hasar"}, -- Depression
+	[470] = {"470", "Hushy", "{{Damage}} Odada sekerek gezer ve düşmanlara hasar verir#Ateş ettiğinde durup mermileri engeller#{{Damage}} Temas hasarı: saniyede 30"}, -- Hushy
+	[471] = {"471", "Mini Monstro", "{{Battery}} Şarj olup bir sürü gözyaşı püskürten bir dost#{{Damage}} Hasar: 3.5"}, -- Lil Monstro
+	[472] = {"472", "Kral Bebek", "Diğer dostların onu takip eder#Ateş ettiğinde durur ve kendileri nişan alırlar"}, -- King Baby
+	[473] = {"473", "Büyük Chubby", "{{Damage}} Ateş ettiğin yöne ağır ağır atılır ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 40.5"}, -- Big Chubby
+	[474] = {"474", "Kırık Cam Gülle", "Kırıkken kullanılamaz#{{Battery}} Şarjı dolunca Cam Gülle'ye dönüşür"}, -- Broken Glass Cannon
+	[475] = {"475", "C Planı", "Odadaki tüm düşmanları öldürür#{{Warning}} Dikkat: 3 saniye sonra sen de ölürsün#Tek kullanımlık"}, -- Plan C
+	[476] = {"476", "D1", "Odadaki rastgele bir ganimeti kopyalar"}, -- D1
+	[477] = {"477", "Hiçlik", "Odadaki kaide eşyaları yutar#Pasif eşya: rastgele bir özelliğin kalıcı olarak artar#Aktif eşya: etkisi Hiçlik'e eklenir"}, -- Void
+	[478] = {"478", "Duraklat", "Tüm düşmanları 30 saniye dondurur#Ateş edersen etkisi biter"}, -- Pause
+	[479] = {"479", "Eritme Ocağı", "{{Trinket}} Taşıdığın ziyneti yutarsın ve etkisi kalıcı olur#{{Trinket}} Oda ödülü olarak daha sık ziynet çıkar"}, -- Smelter
+	[480] = {"480", "Gübre", "Mavi sinek ve örümceklerini ikiye katlar#İlk alındığında yerdeki ganimetleri mavi sinek ve örümceğe çevirir"}, -- Compost
+	[481] = {"481", "Veri Madencisi", "Bir özelliğin artar, bir özelliğin azalır#Oda boyunca gözyaşların rastgele etkiler kazanır#Odadaki görüntü ve müzik bozulur"}, -- Dataminer
+	[482] = {"482", "Kumanda", "Rastgele başka bir karaktere dönüşürsün#Son aldığın eşyayı kaybedersin"}, -- Clicker
+	[483] = {"483", "Mama Mega!", "{{Damage}} Dev bir patlama: 200 hasar verir ve odadaki her şeyi kırar#Etki tüm kat boyunca her odada tekrar eder#Tek kullanımlık"}, -- Mama Mega!
+	[484] = {"484", "Dur, Ne?", "Osurup düşmanları ve mermileri itersin#Etrafından düşmanlara hasar veren taş dikenler çıkar"}, -- Wait What?
+	[485] = {"485", "Bükük Kuruş", "%50 ihtimalle odadaki her şeyi ikiye katlar#%50 ihtimalle hepsini yok eder ve 1 kuruş bırakır"}, -- Crooked Penny
+	[486] = {"486", "Kör Jilet", "Can kaybetmeden hasar almış sayılırsın#Hasar aldığında çalışan eşyalarını tetikler"}, -- Dull Razor
+	[487] = {"487", "Patates Soyacağı", "↑ {{Damage}} +0.2 Hasar#↑ {{Range}} +1.5 Menzil#{{Heart}} 1 kırmızı kalp haznesi karşılığında bir Et Küpü ve kalıcı hasar verir#Oda boyunca arkanda zararlı bir kan izi bırakırsın"}, -- Potato Peeler
+	[488] = {"488", "Metronom", "Oda boyunca rastgele bir eşyanın etkisini verir"}, -- Metronome
+	[489] = {"489", "D Sonsuz", "Tüm zarları tek eşyada toplar#Bırakma tuşuyla zar değiştirirsin: D1, D4, D6, D7, D8, D10, D12, D20, D100"}, -- D Infinity
+	[490] = {"490", "Eden'in Ruhu", "Bulunduğun odanın havuzundan 2 eşya verir#{{Battery}} Şarjı boş gelir#Tek kullanımlık"}, -- Eden's Soul
+	[491] = {"491", "Asit Bebek", "{{Pill}} Her 7 odada 1 hap veren bir dost#{{Pill}} Hap kullandığında tüm düşmanları zehirlersin"}, -- Acid Baby
+	[492] = {"492", "HEY, DİNLE!", "↑ {{Luck}} +1 Şans#{{SecretRoom}} İşaretli kayaları, gizli geçitleri ve gizli odaları gösterir"}, -- YO LISTEN!
+	[493] = {"493", "Adrenalin", "{{Heart}} Her boş kırmızı kalp haznesi hasarını artırır"}, -- Adrenaline
+	[494] = {"494", "Jacob'ın Merdiveni", "Elektrikli gözyaşları kazanırsın#Çarpınca düşmandan düşmana sıçrayan kıvılcımlar saçarlar"}, -- Jacob's Ladder
+	[495] = {"495", "Hayalet Biber", "Bazen mermileri engelleyen bir alev atarsın#{{Luck}} %8.33 ihtimal, 10 şansta %50"}, -- Ghost Pepper
+	[496] = {"496", "Ötanazi", "Bazen 3 kat hasar veren bir iğne atarsın#Normal düşmanları anında öldürür ve etrafa 10 iğne saçar#{{Luck}} %3.33 ihtimal, 13 şansta %25"}, -- Euthanasia
+	[497] = {"497", "Kamuflaj Külot", "Odalara gizlenerek girersin, düşmanlar seni görmez (bosslar hariç)#Ateş edince ortaya çıkarsın: hasarın ve atış hızın kısa süre artar"}, -- Camo Undies
+	[498] = {"498", "İkilik", "{{DevilRoom}} Şeytan ve melek odası birlikte açılır#Birine girince diğeri kapanır"}, -- Duality
+	[499] = {"499", "Efkaristiya", "{{AngelRoom}} Her bosstan sonra melek odası kesin açılır#{{DevilRoom}} Şeytan odası artık açılmaz"}, -- Eucharist
+	[500] = {"500", "Kese Kesesi", "Her 7-8 odada 1 kese veren bir dost"}, -- Sack of Sacks
+	[501] = {"501", "Açgözlü'nün Gırtlağı", "{{Coin}} Her 25 paran 1 kalp haznesi verir (en fazla 4)#Para harcarsan bu kalpleri kaybedersin"}, -- Greed's Gullet
+	[502] = {"502", "Büyük Sivilce", "{{Slow}} Bazen 2 kat hasar veren ve yavaşlatan bir birikinti bırakan sivilce atarsın#Hasar aldığında da bir sivilce atarsın"}, -- Large Zit
+	[503] = {"503", "Little Horn", "Bazen vurduğun düşmanı Big Horn'un eli yakalar#{{Damage}} Normal düşmanları öldürür, bosslara 36 hasar verir#{{Luck}} %5 ihtimal, 15 şansta %20#{{Damage}} Temas hasarı: saniyede 7"}, -- Little Horn
+	[504] = {"504", "Kahverengi Külçe", "Oda boyunca düşmanlara ateş eden bir sinek taret kurar#{{Damage}} Hasar: 3.5"}, -- Brown Nugget
+	[505] = {"505", "Poke Go", "Odaya girdiğinde %20 ihtimalle yanında savaşan bir düşman çıkar"}, -- Poke Go
+	[506] = {"506", "Arkadan Vuran", "{{Damage}} Düşmanları arkadan vurunca 2 kat hasar verir ve kanatırsın"}, -- Backstabber
+	[507] = {"507", "Sivri Pipet", "{{Damage}} Tüm düşmanlara hasarın + canlarının %10'u kadar hasar verir#{{Heart}} Yakındaki düşmanlardan %15 ihtimalle yarım kırmızı kalp düşer"}, -- Sharp Straw
+	[508] = {"508", "Annemin Usturası", "Etrafında döner, mermileri engeller ve düşmanları kanatır#Kanayan düşmanlar hareket ettikçe hasar alır#{{Damage}} Saniyede hasarının 1.5 katı kadar hasar"}, -- Mom's Razor
+	[509] = {"509", "Kanlı Göz", "Etrafında döner, mermileri engeller ve düşmanlara ateş eder#{{Damage}} Gözyaşı hasarı: 3.5#{{Damage}} Temas hasarı: saniyede 20"}, -- Bloodshot Eye
+	[510] = {"510", "Çılgınlık", "{{Friendly}} Oda boyunca senin için savaşacak Delirium formunda bir boss çağırır"}, -- Delirious
+	[511] = {"511", "Kızgın Sinek", "{{Damage}} Rastgele bir düşmanın etrafında döner ve diğer düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 30"}, -- Angry Fly
+	[512] = {"512", "Kara Delik", "Düşmanları çekip hasar veren bir kara delik fırlatırsın#6 saniye sürer ve yakındaki engelleri kırar"}, -- Black Hole
+	[513] = {"513", "Bozo", "↑ {{Damage}} +0.1 Hasar#{{Charm}} Ara sıra rastgele bir düşman korkar ya da ayartılır#Hasar aldığında %5 ihtimalle gökkuşağı kakası çıkar#{{SoulHeart}} +1 Ruh Kalbi"}, -- Bozo
+	[514] = {"514", "Bozuk Modem", "Düşmanlar ve mermiler ara sıra donar#Oda ödülleri %25 ihtimalle iki katına çıkar"}, -- Broken Modem
+	[515] = {"515", "Gizemli Hediye", "Bulunduğun odanın havuzundan 1 eşya verir#Bazen Kaka ya da Kömür Parçası çıkar#Tek kullanımlık"}, -- Mystery Gift
+	[516] = {"516", "Fıskiye", "Oda boyunca etrafa gözyaşı saçan bir fıskiye kurar#Gözyaşı etkilerinin çoğunu taşır"}, -- Sprinkler
+	[517] = {"517", "Hızlı Bombalar", "{{Bomb}} Bombaları art arda, beklemeden bırakabilirsin#{{Bomb}} Bombaların birbirini itmez#{{Bomb}} +7 Bomba"}, -- Fast Bombs
+	[518] = {"518", "Kutudaki Dost", "{{Rune}} Her katta görünüşü ve gözyaşları değişen bir dost"}, -- Buddy in a Box
+	[519] = {"519", "Mini Delirium", "Her 10 saniyede bir başka bir dosta dönüşür"}, -- Lil Delirium
+	[520] = {"520", "Akü Takviye Kablosu", "{{Battery}} Her 15 düşmanda aktif eşyan 1 şarj dolar"}, -- Jumper Cables
+	[521] = {"521", "Kupon", "{{Shop}} Dükkandaki ya da şeytan odasındaki rastgele bir eşyayı bedava yapar#{{Shop}} Taşırken her dükkanda en az 1 eşya indirimli olur"}, -- Coupon
+	[522] = {"522", "Telekinezi", "3 saniye boyunca mermileri yakalar ve düşmanları iter#Etki bitince mermileri geri fırlatır"}, -- Telekinesis
+	[523] = {"523", "Taşıma Kolisi", "Odadaki eşya ve ganimetleri toplar (en fazla 10)#Tekrar kullandığında geri bırakır"}, -- Moving Box
+	[524] = {"524", "Tekno Sıfır", "{{Damage}} Gözyaşların arasında elektrik akar ve düşmanlara hasar verir#{{Damage}} Saniyede hasarının 4.5 katı kadar hasar"}, -- Technology Zero
+	[525] = {"525", "Cüzzam", "Hasar aldığında etrafında dönen bir et parçası kazanırsın (en fazla 3)#{{Damage}} Parçalar mermileri engeller ve düşmanlara hasar verir#{{Damage}} Temas hasarı: saniyede 30"}, -- Leprosy
+	[526] = {"526", "7 Mühür", "Her 10 saniyede bir değişen küçük bir Atlı#{{Damage}} Düşmanlara hasar verir ve çekirge çıkarır"}, -- 7 Seals
+	[527] = {"527", "Mr. ME!", "İşaretlediğin hedefe bir hayalet gönderirsin#Düşmana saldırır, eşya getirir ya da kapı açar#Satılık eşyaları %50 ihtimalle çalar"}, -- Mr. ME!
+	[528] = {"528", "Meleksi Prizma", "Etrafında döner, içinden geçen gözyaşların 4'e bölünür"}, -- Angelic Prism
+	[529] = {"529", "Pat!", "Gözyaşı yerine birbirinden seken gözler atarsın#Menzilleri sınırsızdır"}, -- Pop!
+	[530] = {"530", "Ölüm'ün Listesi", "Kafatasıyla işaretlenen düşmanları sırayla öldürürsen ödül kazanırsın#Sırayı bozarsan ödül kaybolur"}, -- Death's List
+	[531] = {"531", "Kanlı Gözyaşı", "↑ {{Damage}} +1 Hasar#↑ {{Damage}} x1.5 Hasar çarpanı#↓ {{Tears}} x0.33 Atış Hızı çarpanı#↓ {{Range}} x0.8 Menzil çarpanı#Gözyaşı yerine dev kan topları atarsın#Çarpınca küçük gözyaşlarına bölünürler"}, -- Haemolacria
+	[532] = {"532", "Lakrifaji", "Gözyaşların havada yavaşlar ve birleşerek güçlenir#Durunca ya da çarpınca 8'e bölünürler"}, -- Lachryphagy
+	[533] = {"533", "Trisagion", "Gözyaşı yerine her şeyi delen kutsal ışıklar atarsın#{{Damage}} Aynı düşmana defalarca hasar verirler"}, -- Trisagion
+	[534] = {"534", "Okul Çantası", "2 aktif eşya taşıyabilirsin#Bırakma tuşuyla aralarında geçiş yaparsın"}, -- Schoolbag
+	[535] = {"535", "Battaniye", "Boss odalarında aldığın ilk darbeyi engeller#{{HealingRed}} 1 kalp doldurur#{{SoulHeart}} +1 Ruh Kalbi"}, -- Blanket
+	[536] = {"536", "Kurban Sunağı", "{{DevilRoom}} 2 dostuna kadar kurban eder, her biri için 1 şeytan eşyası verir#{{Coin}} Mavi sinek ve örümceklerini paraya çevirir#Tek kullanımlık"}, -- Sacrificial Altar
+	[537] = {"537", "Mini Kusmukçu", "Yere zararlı bir birikinti kusan bir dost#{{Pill}} Hap kullandıkça kusmuğunun etkisi değişir#{{Pill}} Rastgele 1 hap verir"}, -- Lil Spewer
+	[538] = {"538", "Misketler", "{{Trinket}} Rastgele 3 ziynet verir#{{Trinket}} Hasar aldığında %10 ihtimalle ziynetini yutarsın ve etkisi kalıcı olur"}, -- Marbles
+	[539] = {"539", "Gizemli Yumurta", "Hasar aldığında kırılır ve içinden yanında savaşan bir düşman çıkar#Ne kadar geç kırılırsa o kadar güçlü çıkar"}, -- Mystery Egg
+	[540] = {"540", "Yassı Taş", "{{Damage}} Gözyaşların yerde seker ve her sekişte etrafa hasar verir"}, -- Flat Stone
+	[541] = {"541", "Kemik İliği", "{{Heart}} 3 kırmızı kalp verir#{{EmptyBoneHeart}} +1 Kemik Kalp"}, -- Marrow
+	[542] = {"542", "Kaymış Kaburga", "Etrafında döner ve mermileri geri yansıtır"}, -- Slipped Rib
+	[543] = {"543", "Kutsal Toprak", "↑ {{Tears}} x2.5 Atış Hızı çarpanı#↑ {{Damage}} x1.2 Hasar çarpanı#Hasar aldığında yere kutsal kaka bırakan bir dost#Halesinde hasarın ve atış hızın artar, gözyaşların güdümlü olur ve darbeleri %50 ihtimalle engellersin"}, -- Hallowed Ground
+	[544] = {"544", "Sivri Kaburga", "Baktığın yöne saplanıp düşmanlara hasar veren bir dost#{{Damage}} Saniyede hasarının 6 katı kadar hasar"}, -- Pointy Rib
+	[545] = {"545", "Ölüler Kitabı", "Oda boyunca öldürdüğün düşmanlardan yanında savaşan Kemikliler ya da etrafında dönen kemikler çıkar"}, -- Book of the Dead
+	[546] = {"546", "Babamın Yüzüğü", "{{Petrify}} Etrafındaki altın halka dokunan düşmanları taşlaştırır"}, -- Dad's Ring
+	[547] = {"547", "Boşanma Belgeleri", "↑ {{Tears}} +0.7 Atış Hızı#{{Trinket}} Gizemli Kağıt ziyneti verir#{{EmptyBoneHeart}} +1 Kemik Kalp"}, -- Divorce Papers
+	[548] = {"548", "Çene Kemiği", "{{Damage}} Ateş ettiğin yöne fırlar, düşmanlara hasar verir ve ganimet toplar"}, -- Jaw Bone
+	[549] = {"549", "Kırılgan Kemikler", "↑ {{Tears}} +0.4 Atış Hızı#{{Heart}} Tüm kırmızı kalp haznelerini 6 boş kemik kalbe çevirir#{{EmptyBoneHeart}} Kemik kalbin kırılınca etrafa kemik saçarsın ve atış hızın kalıcı artar"}, -- Brittle Bones
+	[550] = {"550", "Kırık Kürek", "Oda boyunca Anne'nin ayağını durdurur#Dikkat: taşırken Anne'nin ayağı seni her odada ezmeye çalışır#İki parçası birleşince Annemin Küreği olur"}, -- Broken Shovel
+	[551] = {"551", "Kırık Kürek", "İki parçası birleşince Annemin Küreği olur"}, -- Broken Shovel
+	[552] = {"552", "Annemin Küreği", "Sonraki kata ya da gizli geçide inen bir kapak açar#Karanlık Oda'daki toprak yığınını kazabilir"}, -- Mom's Shovel
+	[553] = {"553", "Mukormikoz", "%25 ihtimalle düşmana yapışan bir mantar atarsın#{{Poison}} Mantar patlayınca zehirli gaz ve küçük mantarlar saçar"}, -- Mucormycosis
+	[554] = {"554", "3 Buçuk", "{{Fear}} Yakınındaki düşmanlar senden korkup kaçar"}, -- 2Spooky
+	[555] = {"555", "Altın Jilet", "↑ {{Damage}} +1.2 Hasar#{{Coin}} 5 para karşılığında oda boyunca hasarını 1.2 artırır#Etkisi üst üste birikir#{{Coin}} +5 Para"}, -- Golden Razor
+	[556] = {"556", "Kükürt", "Oda boyunca Brimstone kazanırsın"}, -- Sulfur
+	[557] = {"557", "Fal Kurabiyesi", "Fal gösterir#{{SoulHeart}} Bazen ruh kalbi, kart, rün ya da ziynet verir"}, -- Fortune Cookie
+	[558] = {"558", "Göze Batan", "Bazen rastgele yönlere 1-3 fazladan gözyaşı atarsın"}, -- Eye Sore
+	[559] = {"559", "120 Volt", "Yakınındaki düşmanları elektrikle çarparsın#Elektrik 4 düşmana kadar sıçrar#{{Damage}} Saniyede hasarının 3.75 katı kadar hasar"}, -- 120 Volt
+	[560] = {"560", "Acıyor", "Hasar aldığında etrafa 10 gözyaşı saçarsın ve oda boyunca:#↑ {{Tears}} İlk darbede +1.2 Atış Hızı#↑ {{Tears}} Sonraki her darbede +0.4 Atış Hızı"}, -- It Hurts
+	[561] = {"561", "Badem Sütü", "↑ {{Tears}} x4 Atış Hızı çarpanı#↓ {{Damage}} x0.3 Hasar çarpanı#Çok hızlı ateş edersin ama gözyaşların zayıflar#Her gözyaşı farklı bir solucan etkisi taşır"}, -- Almond Milk
+	[562] = {"562", "Dibin Dibi", "Özelliklerin bir daha asla azalmaz"}, -- Rock Bottom
+	[563] = {"563", "Yumuşak Bombalar", "{{Bomb}} Bombaların 1-4 rastgele etki taşır#{{Bomb}} +5 Bomba"}, -- Nancy Bombs
+	[564] = {"564", "Kalıp Sabun", "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı"}, -- A Bar of Soap
+	[565] = {"565", "Kanlı Enik", "Düşmanları kovalar ve öldürdükçe gelişir#Dikkat: son halinde sana da saldırabilir, ona ateş edersen eski haline döner"}, -- Blood Puppy
+	[566] = {"566", "Düş Kapanı", "{{TreasureRoom}} Kat geçişinde sonraki katın bossunu ve hazine odası eşyasını gösterir#{{SoulHeart}} Her yeni katta yarım ruh kalbi verir"}, -- Dream Catcher
+	[567] = {"567", "Paskalya Mumu", "Hasar almadan geçtiğin her oda atış hızını 0.4 artırır (en fazla +2)#Hasar aldığında sıfırlanır"}, -- Paschal Candle
+	[568] = {"568", "İlahi Müdahale", "Ateş tuşuna çift bastığında 1 saniyelik kalkan açarsın#Düşmanları iter, mermileri ve lazerleri yansıtır"}, -- Divine Intervention
+	[569] = {"569", "Kan Yemini", "{{Heart}} Her katın başında kırmızı kalplerini alır (seni öldürmez)#Aldığı kalp kadar kat boyunca hasarın ve hızın artar"}, -- Blood Oath
+	[570] = {"570", "Oyun Hamuru Kurabiyesi", "Gökkuşağı gözyaşları kazanırsın#Her rengin etkisi farklıdır"}, -- Playdough Cookie
+	[571] = {"571", "Yetim Çoraplar", "↑ {{Speed}} +0.3 Hız#Dikenlerden ve zararlı birikintilerden hasar almazsın#{{SoulHeart}} +2 Ruh Kalbi"}, -- Orphan Socks
+	[572] = {"572", "Okült Göz", "↑ {{Damage}} +1 Hasar#↑ {{Range}} +2 Menzil#↓ {{Shotspeed}} -0.16 Gözyaşı Hızı#Kontrol edilebilir gözyaşları kazanırsın"}, -- Eye of the Occult
+	[573] = {"573", "Günahsız Kalp", "↑ {{Heart}} +1 Can#↑ {{Damage}} x1.2 Hasar çarpanı#%20 ihtimalle etrafında dönen ekstra gözyaşları atarsın#{{HealingRed}} Canın tamamen dolar"}, -- Immaculate Heart
+	[574] = {"574", "Monstrans", "{{Damage}} Halen düşmanlara hasar verir#Düşman yaklaştıkça hasar artar"}, -- Monstrance
+	[575] = {"575", "Davetsiz Misafir", "{{Slow}} Kafanda yavaşlatan 4 gözyaşı atan bir örümcek taşırsın#Hasar aldığında %25 ihtimalle çıkıp düşmanlara saldırır ve mavi örümcek saçar#{{Damage}} Hasar: 1.5"}, -- The Intruder
+	[576] = {"576", "Kirli Zihin", "Kırdığın kakalardan yanında savaşan Bok Parçaları çıkar#Türleri kakaya göre değişir#Kayaların yerine %6.25 ihtimalle kaka çıkar"}, -- Dirty Mind
+	[577] = {"577", "Damokles", "Kullandığında tepene bir kılıç asılır ve tüm kaide eşyalar ikiye katlanır#Dikkat: hasar aldıktan sonra kılıç her an düşüp seni öldürebilir"}, -- Damocles
+	[578] = {"578", "Bedava Limonata", "Yere 19 saniye kalan büyük ve zararlı bir birikinti bırakır#{{Damage}} Saniyede 24 hasar"}, -- Free Lemonade
+	[579] = {"579", "Ruh Kılıcı", "Gözyaşı yerine 3 kat hasar veren bir kılıç kullanırsın#{{Battery}} Şarj edince dönerek saldırırsın#Canın doluyken kılıçtan mermi de çıkar"}, -- Spirit Sword
+	[580] = {"580", "Kırmızı Anahtar", "Uygun duvarlarda kırmızı oda açar#Taşırken bu duvarları gösterir"}, -- Red Key
+	[581] = {"581", "Medyum Sinek", "Sana gelen mermilerin önüne geçip yok eder#{{Damage}} Temas hasarı: saniyede 15"}, -- Psy Fly
+	[582] = {"582", "Dalgacı Mantar", "↑ {{Tears}} +0.75 Atış Hızı#↓ {{Speed}} -0.03 Hız#Atış hızın 0.75 artar, hızın biraz azalır ve ekran dalgalanır#Etkisi üst üste birikir, her odada biraz azalır"}, -- Wavy Cap
+	[583] = {"583", "Kavanozda Roket", "{{Bomb}} Ateş ederken bıraktığın bombalar rokete dönüşür#{{Bomb}} +5 Bomba"}, -- Rocket in a Jar
+	[584] = {"584", "Erdemler Kitabı", "Etrafında dönüp ateş eden ve mermileri engelleyen bir ruh alevi verir#Başka bir aktif eşyayla birleşir ve ona özel ruh alevi verir#{{AngelRoom}} Melek odası şansı +%12.5 (üstündeyken)"}, -- Book of Virtues
+	[585] = {"585", "Kaymaktaşı Kutu", "{{SoulHeart}} 2 melek eşyası ve 3 ruh kalbi verir#{{DevilRoom}} Şeytan anlaşması yaptıysan 1 eşya ve 2 ruh kalbi verir#{{SoulHeart}} Ruh kalbi ve siyah kalp topladıkça dolar"}, -- Alabaster Box
+	[586] = {"586", "Göğe Merdiven", "{{Shop}} Her katın ilk odasında melek dükkanına çıkan bir merdiven açılır#Odadan çıkınca kaybolur"}, -- The Stairway
+	[587] = {"587", "Menorah (Unused but skripted)", "<Item does not exist>"},
+	[588] = {"588", "Sol", "↑ {{Damage}} +3 Hasar#↑ {{Luck}} +1 Şans#{{BossRoom}} Boss odasını haritada gösterir#{{Card}} Boss ölünce Güneş kartının etkisini kazanırsın, aktif eşyan dolar ve lanetler kalkar"}, -- Sol
+	[589] = {"589", "Luna", "↑ {{Tears}} +0.5 Atış Hızı#{{SecretRoom}} Her katta 1 gizli oda ve 1 süper gizli oda daha çıkar#{{SecretRoom}} Gizli odalardaki ışık yarım ruh kalbi ve kat boyunca atış hızı verir"}, -- Luna
+	[590] = {"590", "Mercurius", "↑ {{Speed}} +0.4 Hız#Kapıların çoğu savaş sırasında da açık kalır"}, -- Mercurius
+	[591] = {"591", "Venus", "↑ {{Heart}} +1 Can#{{Charm}} Yakınındaki düşmanları ayartırsın#{{HealingRed}} 1 kalp doldurur"}, -- Venus
+	[592] = {"592", "Terra", "↑ {{Damage}} +1 Hasar#Gözyaşı yerine engelleri kıran kayalar atarsın#Her kayanın hasarı farklıdır"}, -- Terra
+	[593] = {"593", "Mars", "Yürüme tuşuna çift bastığında ileri atılırsın#{{Damage}} Atılırken hasar almazsın, çarptığın düşmanlara hasarının 4 katı + 8 hasar verirsin#{{Timer}} 3 saniyede bir kullanabilirsin"}, -- Mars
+	[594] = {"594", "Jupiter", "↑ {{EmptyHeart}} +2 Boş kalp haznesi#↓ {{Speed}} -0.3 Hız#{{HealingRed}} Yarım kalp doldurur#Hareketsiz kaldıkça hız biriktirirsin (en fazla +0.5)#{{Poison}} Yürüyünce arkanda zehirli gaz bırakırsın"}, -- Jupiter
+	[595] = {"595", "Saturnus", "Odaya girdiğinde 13 saniye boyunca etrafında 7 gözyaşı döner#Düşman mermilerini de yakalarlar#{{Damage}} Hasarının 1.5 katı kadar hasar"}, -- Saturnus
+	[596] = {"596", "Uranus", "{{Slow}} Buzul gözyaşları kazanırsın: düşmanları yavaşlatır#Öldürdüğün düşmanlar donar ve kırılınca buz saçar"}, -- Uranus
+	[597] = {"597", "Neptunus", "Ateş etmedikçe gözyaşı biriktirirsin#Ateş edince hepsini hızla atarsın"}, -- Neptunus
+	[598] = {"598", "Pluto", "↑ {{Tears}} +0.7 Atış Hızı#Minicik olursun"}, -- Pluto
+	[599] = {"599", "Vudu Kafası", "Her katta 1 lanet odası daha çıkar#Lanet odalarının ödülleri iyileşir"}, -- Voodoo Head
+	[600] = {"600", "Göz Damlası", "↑ {{Tears}} x1.4 Atış Hızı çarpanı (sol göz)"}, -- Eye Drops
+	[601] = {"601", "Pişmanlık Duası", "↑ {{Tears}} +0.7 Atış Hızı#{{DevilRoom}} Şeytan anlaşması yapsan bile melek odası çıkabilir#{{EternalHeart}} +1 Ebedi Kalp"}, -- Act of Contrition
+	[602] = {"602", "Üye Kartı", "{{Shop}} Her dükkanda gizli bir dükkana inen kapak çıkar#{{Rune}} Özel ama daha pahalı ürünler satar"}, -- Member Card
+	[603] = {"603", "Pil Paketi", "Aktif eşyanı doldurur ve 2-4 pil verir"}, -- Battery Pack
+	[604] = {"604", "Annemin Bileziği", "{{Bomb}} Kaya, bomba ve kaka gibi şeyleri kaldırıp fırlatırsın"}, -- Mom's Bracelet
+	[605] = {"605", "Kepçe", "↑ {{Damage}} x1.35 Hasar çarpanı (sağ göz)#Oda boyunca bir gözün Dikizci'ye dönüşür#O taraftan attığın gözyaşlarının hasarı artar#{{Damage}} Temas hasarı: saniyede 36"}, -- The Scooper
+	[606] = {"606", "Oküler Yarık", "Bazen düşmanları ve ganimetleri çeken bir yarık açan gözyaşı atarsın#{{Damage}} Yarık 2 saniye boyunca düşmanlara hasar verir#{{Luck}} %5 ihtimal, 15 şansta %20#{{Damage}} Saniyede hasarının 3 katı kadar hasar"}, -- Ocular Rift
+	[607] = {"607", "Haşlanmış Bebek", "Etrafa rastgele gözyaşı saçan bir dost#{{Damage}} Atış hasarı: 5.25"}, -- Boiled Baby
+	[608] = {"608", "Dondurulmuş Bebek", "Buzul gözyaşları atan bir dost#{{Damage}} Hasar: 3.5"}, -- Freezer Baby
+	[609] = {"609", "Ebedi D6", "Odadaki kaide eşyaları yeniden zarlar#Dikkat: eşyalar %25 ihtimalle yok olur"}, -- Eternal D6
+	[610] = {"610", "Kuş Kafesi", "Hasar aldığında ortaya çıkar, bir düşmanı ezer ve oda boyunca diğerlerini kovalar"}, -- Bird Cage
+	[611] = {"611", "Gırtlak", "{{Damage}} Bağırıp yakındaki düşmanlara hasar verir ve onları itersin#{{Battery}} Şarjı dolmadan da kullanılabilir, şarj arttıkça güçlenir"}, -- Larynx
+	[612] = {"612", "Kayıp Ruh", "Tek darbede ölür, sonraki katta geri gelir#{{SoulHeart}} Kat sonuna kadar yaşarsa 3 ruh kalbi, 2 ebedi kalp ya da bir melek eşyası verir"}, -- Lost Soul
 	[613] = {"613", "", "<Item does not exist>"},
-	[614] = {"614", "Kan Bombası", "+1 kırmızı kalp konteynırı#5 kalp iyileştirir#bombalar kırmızı havuz bırakır#Oyuncunun bombası kalmadığında yarım kalp karşılığında bomba bırakılabilir"}, --  Blood Bomb
-	[615] = {"615", "Minik Dumpy", "Dumpy arkadaşı#Hasar aldığında yakındaki düşmanları ittirir, afallatır veya zehirler"}, --  Lil Dumpy
-	[616] = {"616", "Kuş Gözü", "Dokunma hasarı verir, Düşman ateşlerini bloklayan gözyaşı atma şansı#Maksimum hasar senin hasarın 4x"}, --  Bird's Eye
-	[617] = {"617", "Mıknatıs Taşı", "Düşmanları magnetize eden gözyaşı atma şansı#Yakındaki pickupları, gçzyaşlarını ve düşmanları kendine çeker"}, --  Lodestone
-	[618] = {"618", "Çürük Domates", "Düşmanları işaretleyen gözyaşı atma şansı#İşaretlenen düşmana diğer düşmanlar saldırır"}, --  Rotten Tomato
-	[619] = {"619", "Kan Hakkı", "Her karakter için farklı bir efekti vardır"}, --  Birthright
+	[614] = {"614", "Kan Bombaları", "↑ {{Heart}} +1 Can#{{Bomb}} Bombaların zararlı bir kan birikintisi bırakır#{{Bomb}} Bomban yokken yarım kalp karşılığında bomba bırakabilirsin#{{HealingRed}} 4 kalp doldurur"}, -- Blood Bombs
+	[615] = {"615", "Mini Dumpy", "Yaklaşan düşmanları ve mermileri osurup iter#Ardından yere düşer, üstünden geçerek geri alırsın"}, -- Lil Dumpy
+	[616] = {"616", "Kuş Gözü Biberi", "{{Burning}} Bazen düşmanları yakan bir ateş atarsın#{{Luck}} %8.33 ihtimal, 10 şansta %50"}, -- Bird's Eye
+	[617] = {"617", "Mıknatıs Taşı", "Bazen mıknatıslayan gözyaşları atarsın#Mıknatıslanan düşman ganimetleri, düşmanları ve mermileri çeker#{{Luck}} %16.7 ihtimal, 5 şansta %100"}, -- Lodestone
+	[618] = {"618", "Çürük Domates", "Bazen düşmanları yeme çeviren bir domates atarsın#Diğer düşmanlar yeme saldırır#{{Luck}} %16.7 ihtimal, 5 şansta %100"}, -- Rotten Tomato
+	[619] = {"619", "Doğuştan Hak", "Her karaktere farklı bir özellik kazandırır#Kaide eşyalar iki seçenek arasında değişir"}, -- Birthright
 	[620] = {"620", "", "<Item does not exist>"},
-	[621] = {"621", "Kırmızı Çorba", "Full can#↑ +21.6 Hasar#3 dakika içinde hasar azalarak biter"}, --  Red Stew
-	[622] = {"622", "Yaratılış", "Isaacin bütün itemlerini ve pickuplarını siler#Seni pickupların, kasaların ve alt kapının olduğu bir yatak odasına ışınlar#Kaybedilen her item için, Hazine Odası {{TreasureRoom}} seçmek üzere 3 item sunar"}, --  Genesis
-	[623] = {"623", "Keskin Anahtar", "+5 keys#Hasar vermek, engelleri kırmak ve kapı açmak için anahtar fırlat"}, --  Sharp Key
-	[624] = {"624", "Ek Paket", "5 Rastgele kart çıkartır"}, --  Booster Pack
-	[625] = {"625", "Mega Mantar", "30 Saniyeliğine seni dev yapar#Hasarı ve menzili arttırır#Düşmanları ve engelleri ezme, dokunulmazlık verir#Odalar arasında efekt devam eder"}, --  Mega Mush
-	[626] = {"626", "Bıçak Parçası 1", "Bıçak arkadaşın ilk parçası"}, --  Knife Piece 1
-	[627] = {"627", "Bıçak Parçası 2", "Bıçak parçası 1 {{Collectible627}} ile birleştirildiğinde, bıçak arkadaşı yaratır#düşmanlara hasar verir#Et kapısını açar"}, --  Knife Piece 2
-	[628] = {"628", "Ölüm Sertifikası", "Oyundaki her itemin olduğu bir kata ışınlar#1 İtem aldıktan sonra geldiğin odaya ışınlar"}, --  Death Certificate
-	[629] = {"629", "Bot Sineği", "Yörünge sineği, kalkanlı gözyaşı atar"}, --  Bot Fly
+	[621] = {"621", "Kırmızı Yahni", "↑ {{Damage}} +21.6 Hasar#Hasarın 21.6 artar ve zamanla azalır#Düşman öldürdükçe etkisi uzar#{{HealingRed}} Canın tamamen dolar"}, -- Red Stew
+	[622] = {"622", "Yaratılış", "Özel bir odaya ışınlanırsın#Tüm eşyalarını kaybeder, her biri için 3 eşyadan birini seçersin#Tek kullanımlık"}, -- Genesis
+	[623] = {"623", "Keskin Anahtar", "{{Key}} 1 anahtarını bıçak gibi fırlatırsın#Düşmanları deler, kilitleri açar ve engelleri kırar#{{Key}} +5 Anahtar"}, -- Sharp Key
+	[624] = {"624", "Kart Paketi", "{{Card}} Rastgele 5 kart verir"}, -- Booster Pack
+	[625] = {"625", "Mega Mantar", "↑ {{Damage}} x4 Hasar çarpanı#↑ {{Range}} +2 Menzil#↓ {{Tears}} -1.9 Atış Hızı#30 saniye boyunca devleşirsin#{{Damage}} Hasar almaz, 4 kat hasar verir ve her şeyi ezersin ama daha yavaş ateş edersin"}, -- Mega Mush
+	[626] = {"626", "Bıçak Parçası 1", "İki parçası birleşince düşmanlara saplanan bir bıçak olur ve et kapıyı açar#{{Damage}} Hasar: 25"}, -- Knife Piece 1
+	[627] = {"627", "Bıçak Parçası 2", "İki parçası birleşince düşmanlara saplanan bir bıçak olur ve et kapıyı açar#{{Damage}} Hasar: 25"}, -- Knife Piece 2
+	[628] = {"628", "Ölüm Belgesi", "Tüm eşyaların bulunduğu bir kata ışınlanırsın#1 eşya alınca geri dönersin#Tek kullanımlık"}, -- Death Certificate
+	[629] = {"629", "Bot Sinek", "Etrafında döner ve gelen mermileri vurur#{{Damage}} Temas hasarı: saniyede 3"}, -- Bot Fly
 	[630] = {"630", "", "<Item does not exist>"},
-	[631] = {"631", "Et Satırı", "Odadaki düşmanları çok daha az canı olan 2 parçaya böler"}, --  Meat Cleaver
-	[632] = {"632", "Şeytani Nazar", "↑ +2 Şans#Yanma, kafa karışıklığı, korku, zehir ve zehir gazına bağışıklık"}, --  Evil Charm
-	[633] = {"633", "Dogma", "Uçuş sağlar ve bır seferlik Holy Mantle {{Collectible313}} efekti#↑ +2.0 Hasar#↑ +0.1 Hız#Oyuncu 6 kalpten az ise kırmızı ve mavi kalp kombinasyonuyla iyileştirir"}, --  Dogma
-	[634] = {"634", "Araf", "Düşmanların olduğu odadayken yerde çatlaklar oluşturur#Bu çatlakların üstüne yürümek patlayan hayaletler çıkartır"}, --  Purgatory
-	[635] = {"635", "Dikişler", "Isaacin ateş ettiği yönde hareket eden bir arkadaş çıkartır#Kullanıldığında, Isaac arkadaşın olduğu yere ışınlanır ve kısa süre dokunulmaz olur#Bir şeylerin üzerine ışınlanmak onlara hasar verebilir ya da yok edebilir."}, --  Stitches
-	[636] = {"636", "R Tuşu", "Yeni bir oyunun ilk katına ışınlar#İtemler ve pickuplar üzerinde kalır"}, --  R Key
-	[637] = {"637", "Amirim Tek Yumruk", "Çok fazla ittiren ve kafa karışıklığı yaratan yumruk gözyaşı atma şansı"}, --  Knockout Drops
-	[638] = {"638", "Silgi", "Düşmanı anında öldüren bir silgi atar#Silinen düşmanın oyun boyunca tekrar çıkmasını engeller#Bosslara 15 hasar verir#Katta sadece bir kez kullanılabilir"}, --  Eraser
-	[639] = {"639", "İğrenç Kalp", "Kullanıldığında çürük kalp verir"}, --  Yuck Heart
-	[640] = {"640", "Ruh Vazosu", "Ateş akıntısı fırlatır#Her düşman öldüğünde şarjı dolar#Maksimum şarj 20"}, --  Urn of Souls
-	[641] = {"641", "Akeldama", "Çatışmadayken arkanda gözyaşı zinciri oluşturur#Gözyaşları 3.5 hasar verir"}, --  Akeldama
-	[642] = {"642", "Sihirli Ten", "1 kalp konteynırı veya 2 Ruh Kalbi alıp o odanın itemini çıkartır#Bunun yanında doldurulamayan kırık kalp konteynırı verir#{{Warning}} The Lost için tek kullanımlık item"}, --  Magic Skin
-	[643] = {"643", "Devrim", "Uçuş sağlar ve 2 Ruh Kalbi verir#2.5 saniye ateş ettikten sonra ateş bırakıldığında kutsal lazer atar"}, --  Revelation
-	[644] = {"644", "Teselli Ödülü", "En düşük özelliğini arttırır#En az hangisinden varsa 3 Altın, 1 bomba, veya 1 anahtar düşürür"}, --  Consolation Prize
-	[645] = {"645", "Tinytoma", "Teratoma yörüngesi#Ateşleri bloklar#Dokunma hasarı verir#3 defa vurulduğunda daha küçük parçalara ayrılır#Küçük versiyonlar mavi örümceklere kırılır#Tamamen yok olduktan 5 saniye sonra tekrar doğar"}, --  Tinytoma
-	[646] = {"646", "Brimstone Bombası", "+5 bomba#bomba dikey yönlerde 4 brimstone lazeri çıkartır"}, --  Brimstone Bomb
-	[647] = {"647", "4.5 Volt", "Aktif itemler oda temizlendiğinde şarj olmaz#Düşmanlar hasar aldıkça dolar#60 hasar = 1 şarj"}, --  4.5 Volt
+	[631] = {"631", "Satır", "Tüm düşmanları ikiye böler#Her parçanın canı, düşmanın canının %40'ı kadardır#{{Damage}} Hasar: 25"}, -- Meat Cleaver
+	[632] = {"632", "Kötücül Nazarlık", "↑ {{Luck}} +2 Şans#{{Burning}} Yanmaz, {{Confusion}} sersemlemez, {{Fear}} korkmaz ve {{Poison}} zehirlenmezsin"}, -- Evil Charm
+	[633] = {"633", "Dogma", "↑ {{Speed}} +0.1 Hız#↑ {{Damage}} +2 Hasar#Uçarsın#Bir kez Kutsal Kalkan kazanırsın#Canını 6 kalbe tamamlar"}, -- Dogma
+	[634] = {"634", "Araf", "Savaş sırasında yerde çatlaklar açılır#Üstüne basınca düşmanları kovalayıp patlayan hayaletler çıkar"}, -- Purgatory
+	[635] = {"635", "Bez Bebek", "Ateş tuşlarıyla yönettiğin, düşmanlara hasar veren bir bebek verir#Kullandığında onunla yer değiştirirsin"}, -- Stitches
+	[636] = {"636", "R Tuşu", "Oyunu ilk kattan yeniden başlatır, eşyaların ve özelliklerin sende kalır#Tek kullanımlık"}, -- R Key
+	[637] = {"637", "Uyutucu Damla", "{{Confusion}} Bazen düşmanları savurup sersemleten bir yumruk atarsın#{{Luck}} %10 ihtimal, 9 şansta %100"}, -- Knockout Drops
+	[638] = {"638", "Silgi", "{{Rune}} Çarptığı düşman türünü oyunun sonuna kadar siler#{{Damage}} Bosslara 15 hasar verir#Her katta bir kez kullanılır"}, -- Eraser
+	[639] = {"639", "İğrenç Kalp", "1 çürük kalp verir"}, -- Yuck Heart
+	[640] = {"640", "Ruh Kabı", "Ateş tuşlarıyla mavi alev püskürtürsün#Ölen düşmanların ruhlarını topladıkça dolar"}, -- Urn of Souls
+	[641] = {"641", "Kan Tarlası", "Savaş sırasında arkanda kanlı bir gözyaşı zinciri sürüklersin#Düşmanlara çarpınca patlar#{{Damage}} Hasar: 3.5"}, -- Akeldama
+	[642] = {"642", "Tılsımlı Deri", "{{SoulHeart}} 1 kalp haznesi ya da 2 ruh kalbi karşılığında bir eşya verir#Her kullanımda 1 kırık kalp alırsın#Dikkat: bırakırsan karşına yeniden çıkar"}, -- Magic Skin
+	[643] = {"643", "Vahiy", "{{SoulHeart}} +2 Ruh Kalbi#Uçarsın#{{Chargeable}} Ateş ettikçe kutsal bir lazer şarj eder, tuşu bırakınca atarsın"}, -- Revelation
+	[644] = {"644", "Teselli Ödülü", "En düşük özelliğini artırır#{{Coin}} En az olanından verir: 3 para, 1 bomba ya da 1 anahtar"}, -- Consolation Prize
+	[645] = {"645", "Minitoma", "Etrafında döner ve mermileri engeller#Hasar aldıkça parçalanır ve mavi örümcek çıkarır, sonra yenilenir#{{Damage}} Temas hasarı: saniyede 3.5"}, -- Tinytoma
+	[646] = {"646", "Brimstone Bombaları", "{{Bomb}} Bombaların patlayınca dört yöne Brimstone lazeri atar#{{Bomb}} +5 Bomba"}, -- Brimstone Bombs
+	[647] = {"647", "4.5 Volt", "{{Battery}} Aktif eşyan her 60 hasarda 1 şarj dolar#Oda temizleyince artık dolmaz"}, -- 4.5 Volt
 	[648] = {"648", "", "<Item does not exist>"},
-	[649] = {"649", "Meyvalı Erik", "Minik bebek Plum arkadaşı#Odada çapraz yönde kendini atar, arkasından gözyaşı atar"}, --  Fruity Plum
-	[650] = {"650", "Erik Flütü", "Odada 10 saniyeliğine Bebek Plum çıkartır"}, --  Plum Flute
-	[651] = {"651", "Bethlehem Yıldızı", "Boss odasına doğru yavaşca giden arkadaş#+20% + 1 Hasar, Gözyaşı ve gözyaşı takibi veren bir aura verir"}, --  Star of Bethlehem
-	[652] = {"652", "Küp Bebek", "Üzerine yüründüğünde odada kayan bir arkadaş#Yavaşlatır ve dokunma hasarıverir, öldürdüğü düşmanları buz yapar"}, --  Cube Baby
-	[653] = {"653", "Vade Retro", "Elde iken, hayalet olmayan düşmanlar öldüğünde kırmızı hayalet çıkartır#Kullanıldığında, hayaletleri patlatır"}, --  Vade Retro
-	[654] = {"654", "Sahte TUS", "Bütün hapların tespit eder#+1 Siyah kalp#Güzel hapları kötü haplara çevirir#↑ Özellik düşürme hapları hasar arttırır#Diğer haplar kullanıldığında siyah kalp verir"}, --  False PHD
-	[655] = {"655", "Kazanmak İçin Çevir", "Düşman ateşlerini bloke eden topaç yörüngeci ekler#Saniyede 10.5 dokunma hasarı verir#Kullanıldığında,↑ +0.5 hız ve yörüngeçlerin dönüş hızını çok arttırır"}, --  Spin to Win
-	[656] = {"656", "Damocles", "<Item not obtainable>"}, -- Damocles
-	[657] = {"657", "Damar İltihabı", "Düşmanlar öldüğünde Isaac gözyaşlarının efeklerine sahip gözyaşlarına patlar"}, --  Vasculitis
-	[658] = {"658", "Dev Hücre", "Hasar alındığında mikro-Isaacler çıkartır#Düşmanları kovalayıp ateş ederler"}, --  Giant Cell
-	[659] = {"659", "Tropicamide", "↑ +1.5 Menzil#Gözyaşı boyunu arttırır"}, --  Tropicamide
-	[660] = {"660", "Kart Okuma", "Her katın başlangıcında 2 portal oluşturur#Odadan çıkınca portallar yokolur#{{ColorRed}}Kırmızı: {{CR}}Boss Odası#{{ColorYellow}}Sarı: {{CR}}Hazine Odası#{{ColorBlue}}Mavi: {{CR}}Gizli Oda"}, --  Card Reading
-	[661] = {"661", "Quintler", "Düşmanın öldüğü noktada duran ve ateş eden bir arkadaş çıakrtır#5 Arkadaşa kadar"}, --  Quints
-	[662] = {"662", "Pacifist (Cut item)", "<Item does not exist>"}, -- Pacifist (Cut item)
-	[663] = {"663", "Diş ve Tırnak", "6 Sanıyede bir 1 saniyeliğine dokunulmaz yapar#Geçişten hemen önce yanıp söner"}, --  Tooth and Nail
-	[664] = {"664", "Aşırı Yiyici", "+1 kırmızı kalp konteynırı#Itemler kendisi ve rastgele bir yemek itemi arasında gidip gelir, biri seçilebilir#Yemek itemi almak geçici +3.6 hasar artışı ve 2 küçük kalıcı özellik artışı verir"}, --  Binge Eater
-	[665] = {"665", "Şerbet'in Gözü", "Kasaların, keselerin ve ateşlerin içindeki itemleri gösterir"}, --  Guppy's Eye
+	[649] = {"649", "Meyveli Plum", "Odada gezip gözyaşı saçar#{{Damage}} Temas hasarı: saniyede 6#{{Damage}} Hasar: 3"}, -- Fruity Plum
+	[650] = {"650", "Plum Flütü", "10 saniye boyunca yanında savaşan bir Baby Plum çağırır"}, -- Plum Flute
+	[651] = {"651", "Beytüllahim Yıldızı", "{{BossRoom}} Boss odasına doğru ilerleyen bir yıldız çıkar#Işığındayken:#↑ {{Tears}} x2.5 Atış Hızı çarpanı#↑ {{Damage}} x1.8 Hasar çarpanı#Gözyaşların güdümlü olur#Darbeleri %50 ihtimalle engellersin"}, -- Star of Bethlehem
+	[652] = {"652", "Küp Bebek", "İterek düşmanlara çarptırdığın bir buz küpü#{{Slow}} Düşmanları yavaşlatır, öldürdüklerini dondurur"}, -- Cube Baby
+	[653] = {"653", "Vade Retro", "Taşırken öldürdüğün düşmanlar kırmızı hayalet bırakır#Kullandığında hayaletler patlar, canı yarıdan az hayalet düşmanlar anında ölür"}, -- Vade Retro
+	[654] = {"654", "Sahte Doktora Diploması", "{{Pill}} İyi haplar kötüye döner#{{Pill}} Tüm hapları tanırsın#{{Pill}} Özellik azaltan haplar hasarını kalıcı artırır, diğer kötü haplar siyah kalp verir#{{BlackHeart}} +1 Siyah Kalp"}, -- False PHD
+	[655] = {"655", "Çevir Kazan", "↑ {{Speed}} +0.5 Hız#{{Damage}} Etrafında dönen topaç mermileri engeller ve düşmanlara hasar verir#Tuşu basılı tutunca sen hızlanırsın, topaç güçlenir#{{Damage}} Temas hasarı: saniyede 10.5"}, -- Spin to Win
+	[656] = {"656", "Damokles", "Tüm kaide eşyalar ikiye katlanır#Dikkat: hasar aldıktan sonra kılıç her an düşüp seni öldürebilir"}, -- Damocles
+	[657] = {"657", "Vaskülit", "Öldürdüğün düşmanlar gözyaşı saçar#Gözyaşı etkilerini taşırlar"}, -- Vasculitis
+	[658] = {"658", "Dev Hücre", "Hasar aldığında yanında savaşan mini bir Isaac kazanırsın (en fazla 16)"}, -- Giant Cell
+	[659] = {"659", "Tropikamid", "↑ {{Range}} +2.5 Menzil#Gözyaşların büyür"}, -- Tropicamide
+	[660] = {"660", "Kart Falı", "Her katın başında özel odalara açılan 2 portal çıkar#İlk odadan çıkınca kaybolurlar#{{Blank}} {{ColorRed}}Kırmızı: {{CR}}{{BossRoom}} Boss Odası#{{Blank}} {{ColorYellow}}Sarı: {{CR}}{{TreasureRoom}} Hazine Odası#{{Blank}} {{ColorBlue}}Mavi: {{CR}}{{SecretRoom}} Gizli Oda"}, -- Card Reading
+	[661] = {"661", "Beşizler", "Her odada öldürdüğün ilk 5 düşmandan yerinde durup ateş eden bir bebek çıkar"}, -- Quints
+	[662] = {"662", "Pacifist (Cut item)", "<Item does not exist>"},
+	[663] = {"663", "Dişe Diş", "6 saniyede bir 1 saniyeliğine dikenli bir heykele dönüşürsün#{{Damage}} Bu sırada hasar almaz ve dokunduğun düşmanlara 40 hasar verirsin"}, -- Tooth and Nail
+	[664] = {"664", "Obur", "↑ {{Heart}} +1 Can#↓ {{Speed}} -0.03 Hız#Kaide eşyalar bir yiyecekle dönüşümlü çıkar#Yiyecekler 2 özelliğini kalıcı, hasarını geçici artırır ama hızını biraz azaltır#{{HealingRed}} Canın tamamen dolar#{{HealingRed}} 2 kalp doldurur"}, -- Binge Eater
+	[665] = {"665", "Guppy'nin Gözü", "{{Chest}} Sandıkların, keselerin ve bazı engellerin içini görürsün"}, -- Guppy's Eye
 	[666] = {"666", "", "<Item does not exist>"},
-	[667] = {"667", "Korkuluk", "İkinci karakter olarak Keeperı çıkartır#Ölürse mavi örümcekler çıkartır#Sonrasına item silinir"}, --  Strawman
-	[668] = {"668", "Babanın Notu", "Ev katına giden skansı başlatır#Öncesinde {{TreasureRoom}} Hazine veya {{BossRoom}} Boss odalarına bırakılan trinketlar {{Card78}} Cracked Key trinketına dönüşür"}, --  Dad's Note
-	[669] = {"669", "Sosis", "↑ +1 HP#↑ +0.5 Hasar#↑ +0.2 Hız#↑ +1.2 Gözyaşı hızı#↑ +0.16 Menzil#↑ +1 Şans"}, --  Sausage
-	[670] = {"670", "Seçenekler?", "Oda sonu ödülü verilirse, iki farklı ödül sunulur#Birini almak diğerinin kaybolmasına sebep olur"}, --  Options?
-	[671] = {"671", "Şeker Kalp", "Kırmızı kalp ile iyileşirken rastgele özellik artışı verir"}, --  Candy Heart
-	[672] = {"672", "Kilo ile Et", "Şeytan anlaşmaları artık altın ile yapılır#Dükkan itemleri artık can ile ödenir#Kullanılabilirler artık dükkanda bedava olur fakat dikenler ile çevrilir"}, --  A Pound of Flesh
-	[673] = {"673", "Kefaret", "Şeytan odasına girip item alınmadığında 1 Ruh kalbi ve +1.0 hasar verir"}, --  Redemption
-	[674] = {"674", "Ruhun Prangaları", "Ölünce Isaac'in hayaleti ölü vücuduna zincirlenir ve yarım kalp ile savaşmaya devam eder#10 Sanite sonra hayata döner#Mavi kalp alarak şarj olmalıdır"}, --  Spirit Shackles
-	[675] = {"675", "Kırık Küre ", "Hasar alındığında, katta rastgele bir odayı açığa çıkartır#Anahtar gerektiren odaları açar#Mega Satan odasını açar#Ultra gizli odayı açığa çıkartabilir"}, --  Cracked Orb
-	[676] = {"676", "Boş Kalp", "Kat başlangıcında boş kalp konteynırı var ise, yeni bir tane daha verir#kemik kalp sayılmaz"}, --  Empty Heart
-	[677] = {"677", "Astral Projeksiyon", "Hasar alındığında, 3 saniyeliğine zamanı durdurur#Isaac hayalete dönüşür ve vücudunu bırakır#Hayalet formunda uçuş, hayalet gözyaşları verir ve sıradakı hasar alımından kurtulur"}, --  Astral Projection
-	[678] = {"678", "Sezaryen", "Launch a baby attached via umbilical cord#Deals 3x dokunma hasarı#Baby shoots tears and walks when fire button is held#Returns when button is released"}, --  C Section
-	[679] = {"679", "Minik Abaddon", "Minik bir Maw of the Void {{Collectible399}} atan bir arkadaş"}, --  Lil Abaddon
-	[680] = {"680", "Montezuma'nın İntikamı", "Ateş ederken kısa menzilli bir brimstone atağı şarj eder#Arkana ateş et"}, --  Montezuma's Revenge
-	[681] = {"681", "Minik Portal", "Dokunma hasarı verir ve ileri doğru uçar#Yolundaki pickupları kullanır#Her biri boyunu, hasarını arttırır ve mavi sinek çıkartır#Her 4 pickupta, gidilmemiş bir odaya portal oluşturur"}, --  Lil Portal
-	[682] = {"682", "Solucan Arkadaş", "Yerden kol çıkmasını sağlar#Düşmanları tutup hasar verebilir"}, --  Worm Friend
-	[683] = {"683", "Kemik Çıkıntıları", "Düşmanlar ölünce uçan kemikler oluşturur#Kemikler düşman gözyaşlarını bloklar ve dokunma hasarı verir"}, --  Bone Spurs
-	[684] = {"684", "Aç Ruh", "Düşman öldürdüğünde hayalet çıkartma şansı#Hayaletler düşmanları kovalar ve dokunma hasarı verir#5 saniye sonrasında, hayalet patlar ve yakındaki düşmanlara 7 hasar verir#Bu patlamadan hasar almazsın"}, --  Hungry Ruh
-	[685] = {"685", "Wisp Kavanozu", "Çeşitli gözyaşları atan, ateşleri bloklayan ve dokunma hasarı veren rastgele wispler#Wisps sayısı kullanıldıkça artar"}, --  Jar of Wisps
-	[686] = {"686", "Ruh Kolyesi", "Ruh kalbi alındığında kalıcı özellik arttırma verir#Alındığında Ruh kalbi düşürür"}, --  Ruh Locket
-	[687] = {"687", "Arkadaş Bulucu", "Isaac'in hareketlerini ve ataklarını taklit eden rastgele bir arkadaş canlısı canavar çıkartır"}, --  Friend Finder
-	[688] = {"688", "İçindeki Çocuk", "+1 ekstra can#Bulunduğun odada yarım kalp, çok küçülme ve +0.2 hız ile tekrar doğarsın"}, --  Inner Child
-	[689] = {"689", "Hatalı Taç", "Alınacak itemler 5 rastgele item arasında döner, biri seçilebilir"}, --  Glitched Crown
-	[690] = {"690", "Göbek Jelatini", "Düşmanların Isaac üzerinden zıplamasını sağlar#Engellerin üzerinden zıplatmak hasar verir#Düşman gözyaşlarını geri gönderme şansı"}, --  Belly Jelly
-	[691] = {"691", "Kutsal Küre", "Düşük kalite itemlerin çıkmasını engeller#Çıkacak itemlerin kalitesini çok arttırır"}, --  Sacred Orb
-	[692] = {"692", "Kan Bağı", "Şeytan odasına özel bir dizi diken çıkartır#Bu dikenlerden hasar alındığında ödül verir:#35% 6 altın#15% +0.5 Hasar#5% 2 Siyah kalp#2% rastgele item#1% Leviathan transformasyonu"}, --  Sanguine Bond
-	[693] = {"693", "Sürü", "Ateş blokladıktan sonra mavi sineğe dönen 9 yörüngeç sinek verir#Her oda temizlendiğinde yeni bir sinek verir"}, --  The Swarm
-	[694] = {"694", "Kalp Kırıklığı", "3 kırık kalp verir# her kırık kalp için ↑ +0.25 hasar #Her ölümcül hasar 2 kırık kalp daha ekler#12 Kırık kalpte ölürsün"}, --  Heartbreak
-	[695] = {"695", "Kanlı Rüzgar", "Hasar alındığında, kat için hız ve gözyaşı kazan"}, --  Bloody Gust
-	[696] = {"696", "Kurtuluş", "İçindeki düşmanlara ışık hüzmeleri çıkartan bir hale verir#Hala katta daha çok hasar aldıkça daha da büyür"}, --  Salvation
-	[697] = {"697", "Kaybolan İkiz", "Booss odasına girerken bossun kopyasına dönüşen arkadaş#Öldürüldüğünde ekstra item düşürür#Klon daha yavaş ve orjinal bossun 75% canına sahip olur"}, --  Vanishing Twin
-	[698] = {"698", "Dönen İkili", "Yanında duran iki arkadaş#Atılan gözyaşların seninkine eşit olur, ama sadece 37.5% hasar ile"}, --  Twisted Pair
-	[699] = {"699", "Azazel'in Siniri", "Her oda temizlendiğinde sinir artar#4 oda sonra, yeni odaya girildiğinde büyük bir Brimstone lazeri atar"}, --  Azazel's Rage
-	[700] = {"700", "Eko Çemberi", "Isaac bir kart, hap, veya rune kullandığında,  Echo Chamber alındıktan sonra şimdiye kadar kullandığı her kart/hap/rune pickupının bir kopyasını da kullanır"}, --  Echo Chamber
-	[701] = {"701", "Isaac'in Mezarı", "Her katın başında eski bir kasa çıkartır#Kasa Ruh Kalbi, trinketler veya Melek odası itemleri veya anne/baba temalı itemler barındırabilir"}, --  Isaac's Tomb
-	[702] = {"702", "İntikam Ruhu", "Hasar alındığında, kat boyunca duran yörüngeç wisp çıkartır#Maksimum 6#Ateş ederler fakat ateş bloklayamazlar"}, --  Vengeful Spirit
-	[703] = {"703", "Esau Jr.", "O ankı karakter ile Esau Jr. arasında değişir. Esau Jr. 3 Siyah kalp, +2 hasar ve uçuşa sahiptir#Karakterler bağımsız itemlere ve canlara sahip olurlar#{{Warning}} İki karakterden biri olarak ölmek oyunun bitmesine sebep olur"}, --  Esau Jr.
-	[704] = {"704", "Çılgınlık!", "5 saniyeliğine Berserk modu:#↑ +0.4 Hız#↑ Gözyaşı#↑ +3.0 Hasar#Atakları yakın menzil silaha limitler"}, --  Berserk!
-	[705] = {"705", "Karanlık Sanatlar", "Kullanıldığında, 1 saniyeliğine ↑ +1.0 speed ve düşmanların/ateşlerin içinden geçebilme edin.#Her dokunulan düşman için hasarı 1 arttırır#Dokunulan düşmanlara senin hasarının 3x verir"}, --  Dark Arts
-	[706] = {"706", "Boşluk", "Odadaki tüm itemleri yok eder ve her biri için atak sineği çıkartır#Sineğin efekti iteme göre değişirEffects of fly depends on the items"}, --  Abyss
-	[707] = {"707", "Akşam Yemeği", "+1 kırmızı kalp konteynırı#Bir kalp iyileştirir"}, --  Supper
-	[708] = {"708", "Zımba", "↑ +1.0 hasar#Isaacin tek gözünden gözyaşı atmasını engeller"}, --  Stapler
-	[709] = {"709", "Suplex!", "Düşmanların ve bossların üzerine çok hızlı koşmanı ve onları yere yapıştırmanı sağlar#Yere yapıştırma kontrol edilebilir#50 hasar verir ve taş dalgaları çıkartır"}, --  Suplex!
-	[710] = {"710", "Elişi Çantası", "8 pickupa kadar toplar ve tutar#Item tuşunu basılı tutmak pickupların iteme dönüşmesine sebep olur#İtem kalitesi pickupların kalitesine göre depişir"}, --  Bag of Crafting
-	[711] = {"711", "Çevir", "Tainted Lazarus ile Ölü Tainted Lazarus arasında değiştirir"}, --  Flip
-	[712] = {"712", "Lemegeton", "Yok edilebilir hayalet item yörüngeci oluşturur#İtemin efekti kullanıcıya verilir#İtemler odanın bulunduğu havuzdan verilir"}, --  Lemegeton
-	[713] = {"713", "Sumptorium", "Ateş tuşuna 2 saniye basılı tutmak yarım kalbi yok edilebilir arkadaşlara çevirir#Kalp tipi arkadaş davranışını değiştirir"}, --  Sumptorium
-	[714] = {"714", "Hatırla", "Forgottenın vücudunu herhangi bir uzaklıkltan geri getirir"}, --  Recall
-	[715] = {"715", "Tut", "İçinde sonra kullanılabilmek üzere bir bok bombası taşır"}, --  Holad
-	[716] = {"716", "Keeper'ın Kesesi", "Dükkandan alışveriş yaparken menzil, hız veya hasar verir#Alındığında 3 Altın ve 1 anahtar verir"}, --  Keeper's Sack
-	[717] = {"717", "Keeper'ın akrabası", "Taşlar ve engeller yok edildiğinde 2 mavi örümcek verir"}, --  Keeper's Kin
-	[718] = {"718", "Keepers Robe (Cut item)", "<Item does not exist>"}, -- Keepers Robe (Cut item)
-	[719] = {"719", "Keeper'ın Sandığı", "Rastgele bir dükkan itemi/pickupı çıkartır"}, --  Keeper's Box
-	[720] = {"720", "Her Şey Kavanozu", "Şarj durumuna göre farklı pickuplar çıkartır#Şarj full ise, daha güçlü bir rastgele efekti olur#Şarj ödülleri: 1:Bok 2:{{Coin}} 3:{{Bomb}} 4:{{Key}} 5:{{Heart}} 6:{{Pill}} 7:{{Card}} 8:{{SoulHeart}} 9:{{GoldenHeart}} 10:{{GoldenKey}} 11:{{GoldenBomb}}"}, --  Everything Jar
-	[721] = {"721", "TMTRAINER", "Sonraki tüm itemlerin 'bozuk' olmasını sağlar#Onlara tamamen rastgele efektler verir"}, --  TMTRAINER
-	[722] = {"722", "Anima Sola", "En yakın düşmanı 5 saniye boyunca zincirler, hareketini engeller"}, --  Anima Sola
-	[723] = {"723", "AltÇevir Zarı", "Odadaki her itemi item ID numarasını bir azaltarak değiştirir"}, --  Spindown Dice
-	[724] = {"724", "Hypercoagulation", "Düşman tarafından hasar alındığında, yarım veya tam kırmızı kalp çıkartır#:Çıkan kalpler 1.5 saniye sonra yok olur"}, --  Hypercoagulation
-	[725] = {"725", "IBS", "Hasar verildiğinde, efekt başlatma şansı:#Bok at#Güçlendiren havuz oluştur#Osur#5 canlı bomba düşür"}, --  IBS
-	[726] = {"726", "Hemoptysis", "Ateş tuşuna çift basıldığında kan hapşırır#Hasarının 150%sini önündeki düşmana verir#1 saniye içinde tekrar kullanılabilir"}, --  Hemoptysis
-	[727] = {"727", "Hayalet Bomba", "+5 bomba#bomba dokunma hasarı verip 10 saniye sonra patlayan hayalet çıkartır"}, --  Ghost Bomb
-	[728] = {"728", "Gello", "Isace bağlı olan bir şeytan arkadaş çıkartır#Isaac'in gözyaşlarını, özelliklerini ve efektlerini taklit eder"}, --  Gello
-	[729] = {"729", "Kafa Koparma Atağı", "Isaac'in kafasını atar, düştüğü yere ateş edebilir#İtemi tekrar aktive etmek ya da kafanın üstüne basmak kafayı tekrar takar"}, --  Decap Attack
-
+	[667] = {"667", "Korkuluk", "Seninle birlikte ateş eden bir Keeper verir#{{Coin}} 3 para kalbi vardır, para topladıkça canı dolar#Ölürse geri gelmez#{{Bomb}} +1 Bomba"}, -- Strawman
+	[668] = {"668", "Babamın Notu", "Eve dönüş yolculuğunu başlatır"}, -- Dad's Note
+	[669] = {"669", "Sosis", "↑ {{Heart}} +1 Can#↑ {{Speed}} +0.2 Hız#↑ {{Tears}} +0.5 Atış Hızı#↑ {{Damage}} +0.5 Hasar#↑ {{Range}} +2.5 Menzil#↑ {{Shotspeed}} +0.16 Gözyaşı Hızı#↑ {{Luck}} +1 Şans#{{DevilRoom}} Şeytan odası, melek odası ve planetaryum çıkma ihtimali %6.9 artar#{{HealingRed}} Canın tamamen dolar#{{DevilRoom}} Şeytan/Melek odası şansı +%6.9#{{Planetarium}} Planetaryum şansı +%6.9"}, -- Sausage
+	[670] = {"670", "Seçenekler?", "Oda temizlendiğinde 2 ödül çıkar, birini seçersin"}, -- Options?
+	[671] = {"671", "Şeker Kalp", "{{Heart}} Topladığın kırmızı kalpler rastgele bir özelliğini kalıcı olarak biraz artırır#{{Heart}} 1 kırmızı kalp verir"}, -- Candy Heart
+	[672] = {"672", "Yarım Kilo Et", "{{DevilRoom}} Şeytan anlaşmalarını parayla, dükkan eşyalarını canınla ödersin"}, -- A Pound of Flesh
+	[673] = {"673", "Kefaret", "↑ {{Damage}} +1 Hasar#{{DevilRoom}} Şeytan odasından hiçbir şey almadan çıkarsan sonraki katta +1 hasar ve 1 ruh kalbi kazanırsın#{{SoulHeart}} +1 Ruh Kalbi"}, -- Redemption
+	[674] = {"674", "Ruh Prangaları", "Öldüğünde bedenine zincirli bir hayalete dönüşürsün#10 saniye hayatta kalırsan yarım kalple dirilirsin#{{SoulHeart}} Ruh kalbi ya da siyah kalp alınca yenilenir"}, -- Spirit Shackles
+	[675] = {"675", "Çatlak Küre", "Hasar aldığında haritadan rastgele bir oda açılır#Kilitli ve gizli kapılar da açılabilir"}, -- Cracked Orb
+	[676] = {"676", "Boş Kalp", "{{Heart}} Kata en fazla 1 kırmızı kalple girersen 1 kalp haznesi verir"}, -- Empty Heart
+	[677] = {"677", "Astral Seyahat", "Her odada ilk hasar aldığında 3 saniyeliğine hayalete dönüşürsün#Hayaletken uçar, hayalet gözyaşları atar ve bir sonraki darbeyi engellersin"}, -- Astral Projection
+	[678] = {"678", "Sezaryen", "Gözyaşı yerine düşmanları kovalayan fetüsler atarsın#{{Damage}} Saniyede hasarının 2.8 katı kadar hasar"}, -- C Section
+	[679] = {"679", "Mini Abaddon", "{{Battery}} Şarj olup etrafında zararlı siyah bir halka açan bir dost#{{Damage}} Hasar: 52.5"}, -- Lil Abaddon
+	[680] = {"680", "Turist İshali", "{{Battery}} Ateş ettikçe şarj olursun#Tuşu bırakınca arkana doğru kısa menzilli, güçlü bir kaka fışkırtırsın"}, -- Montezuma's Revenge
+	[681] = {"681", "Mini Portal", "İleri doğru uçar, dokunduğu düşmanlara hasar verir#Yuttuğu her ganimetle büyür, hasarı artar ve 1 mavi sinek verir#4 ganimet yutunca girmediğin bir odaya portal açar"}, -- Lil Portal
+	[682] = {"682", "Solucan Dost", "{{Damage}} Ara sıra yerden çıkıp bir düşmanı yakalar ve hasar verir#{{Damage}} Saniyede 8 hasar"}, -- Worm Friend
+	[683] = {"683", "Kemik Mahmuzları", "Öldürdüğün düşmanlar 1-2 kemik bırakır#{{Damage}} Kemikler mermileri engeller ve düşmanlara hasar verir"}, -- Bone Spurs
+	[684] = {"684", "Aç Ruh", "Öldürdüğün düşmanlardan %33 ihtimalle düşmanları kovalayıp patlayan bir hayalet çıkar"}, -- Hungry Soul
+	[685] = {"685", "Ruh Alevi Kavanozu", "1 ruh alevi verir#Her kullanımda sayısı 1 artar, en fazla 12 olur"}, -- Jar of Wisps
+	[686] = {"686", "Ruh Madalyonu", "{{SoulHeart}} Topladığın her ruh kalbi ya da siyah kalp rastgele bir özelliğini kalıcı olarak biraz artırır#{{SoulHeart}} 1 ruh kalbi verir"}, -- Soul Locket
+	[687] = {"687", "Arkadaş Bulucu", "Yanında savaşan rastgele bir düşman çağırır#Ölene kadar seninle kalır"}, -- Friend Finder
+	[688] = {"688", "İçindeki Çocuk", "↑ {{Speed}} +0.2 Hız#Öldüğünde aynı odada küçülüp hızlanarak dirilirsin#{{Damage}} Dirilirken yakındaki düşmanlara 35 hasar verirsin"}, -- Inner Child
+	[689] = {"689", "Hatalı Taç", "Kaide eşyalar 5 farklı eşya arasında hızla değişir"}, -- Glitched Crown
+	[690] = {"690", "Jöle Göbek", "Sana çarpan düşmanlar geri seker ve bazen hasar veremez#Mermiler de bazen seker"}, -- Belly Jelly
+	[691] = {"691", "Kutsal Küre", "Kalite 0 ve 1 eşyalar artık çıkmaz#Kalite 2 eşyalar daha az çıkar"}, -- Sacred Orb
+	[692] = {"692", "Kan Bağı", "{{DevilRoom}} Şeytan odalarında dikenler çıkar#{{Coin}} Canınla basarsan para, siyah kalp, hasar ya da şeytan eşyası kazanabilirsin"}, -- Sanguine Bond
+	[693] = {"693", "Sürü", "Etrafında dönen 8 sinek verir#Her biri 1 mermi engelleyip mavi sineğe dönüşür#Her temizlenen oda 1 sinek ekler (en fazla 16)"}, -- The Swarm
+	[694] = {"694", "Kalp Kırıklığı", "Her kırık kalp hasarını 0.25 artırır#Öleceğin anda 2 kırık kalp karşılığında hayatta kalırsın#{{BrokenHeart}} +3 Kırık Kalp"}, -- Heartbreak
+	[695] = {"695", "Kanlı Fırtına", "Hasar aldıkça hızın ve atış hızın artar (en fazla 6 kez)#Yeni katta sıfırlanır"}, -- Bloody Gust
+	[696] = {"696", "Kurtuluş", "Halendeki düşmanların üstüne ışık huzmesi iner#Hasar aldıkça hale büyür, yeni katta sıfırlanır"}, -- Salvation
+	[697] = {"697", "Kaybolan İkiz", "{{BossRoom}} Boss odasında bossun zayıf bir kopyasına dönüşür#Yenersen 1 eşya daha verir"}, -- Vanishing Twin
+	[698] = {"698", "Tuhaf İkili", "Senin hasarınla ve gözyaşı etkilerinle ateş eden 2 küçük iblis#{{Damage}} Hasarının %37.5'ini verir"}, -- Twisted Pair
+	[699] = {"699", "Azazel'in Öfkesi", "Oda temizledikçe öfken birikir#Dolunca girdiğin odada dev bir Brimstone lazeri atarsın"}, -- Azazel's Rage
+	[700] = {"700", "Yankı Odası", "{{Card}} Kart, hap ya da rün kullanınca önceki 3'ünün etkisi de tekrar eder"}, -- Echo Chamber
+	[701] = {"701", "Isaac'in Mezarı", "{{Chest}} Her katın başında bir Eski Sandık çıkar"}, -- Isaac's Tomb
+	[702] = {"702", "İntikamcı Ruh", "Hasar aldığında etrafında dönüp ateş eden kırmızı bir ruh alevi kazanırsın (en fazla 6)#Yeni katta sönerler"}, -- Vengeful Spirit
+	[703] = {"703", "Esau Jr.", "Esau Jr. ile yer değiştirirsin#{{BlackHeart}} Uçar, 2 hasar fazla verir ve 3 siyah kalbi vardır#Eşya ve canlarınız ayrıdır, biriniz ölürse oyun biter"}, -- Esau Jr.
+	[704] = {"704", "Cinnet!", "↑ {{Speed}} +0.4 Hız#↓ {{Tears}} x0.5 Atış Hızı çarpanı#↑ {{Tears}} +2 Atış Hızı#↑ {{Damage}} +3 Hasar#5 saniyeliğine cinnet geçirirsin: kemikle dövüşür, +3 hasar ve hız kazanırsın#Her öldürdüğün düşman süreyi 1 saniye uzatır#Hasar verdikçe ve aldıkça dolar"}, -- Berserk!
+	[705] = {"705", "Karanlık Sanatlar", "1 saniyeliğine gölgeye dönüşür, hızlanır ve hasar almazsın#İçinden geçtiğin düşmanlar süre bitince hasar alır"}, -- Dark Arts
+	[706] = {"706", "Uçurum", "Odadaki kaide eşyaları yutar, her biri için kalıcı bir çekirge verir#Çekirgeler ateş ettiğin yöne atılır#Bazı eşyalar özel çekirge verir"}, -- Abyss
+	[707] = {"707", "Yatsılık", "↑ {{Heart}} +1 Can#{{HealingRed}} 1 kalp doldurur"}, -- Supper
+	[708] = {"708", "Zımba", "↑ {{Damage}} +1 Hasar#Yalnızca sağ gözünden ateş edersin"}, -- Stapler
+	[709] = {"709", "Suplex!", "İleri atılıp bir düşmanı yakalarsın#{{Damage}} Sonra zıplayıp yere çakar ve etrafa hasar verirsin"}, -- Suplex!
+	[710] = {"710", "Üretim Torbası", "Tuşu basılı tutup savurarak ganimet toplarsın#8 ganimetle bir eşya üretir"}, -- Bag of Crafting
+	[711] = {"711", "Ters Yüz", "Her kaide eşyanın arkasında hayalet bir eşya gösterir#Kullandığında ikisi yer değiştirir, ikisini de alabilirsin"}, -- Flip
+	[712] = {"712", "Lemegeton", "Rastgele bir pasif eşyanın ruh alevini verir#Sönene kadar o eşyanın etkisini kazanırsın"}, -- Lemegeton
+	[713] = {"713", "Sumptorium", "Yarım kalp karşılığında yanında ateş eden bir pıhtı verir#Bırakma tuşunu basılı tutunca pıhtılar yerinde kalır"}, -- Sumptorium
+	[714] = {"714", "Geri Çağır", "Nerede olursa olsun iskeleti yanına çağırır"}, -- Recall
+	[715] = {"715", "Tut", "Sıradaki kakayı saklar, tekrar kullanınca geri verir"}, -- Hold
+	[716] = {"716", "Keeper'ın Kesesi", "↑ {{Speed}} +0.03 Hız#↑ {{Damage}} +0.5 Hasar#↑ {{Range}} +0.25 Menzil#{{Shop}} Dükkanda harcadığın her 3 para rastgele bir özelliğini biraz artırır#{{Coin}} 3 para ve 1 anahtar verir"}, -- Keeper's Sack
+	[717] = {"717", "Keeper'ın Soyu", "Savaş sırasında kaya ve engellerden bazen mavi örümcek çıkar#Kırdığın engellerden 2 tane çıkar"}, -- Keeper's Kin
+	[718] = {"718", "Keepers Robe (Cut item)", "<Item does not exist>"},
+	[719] = {"719", "Keeper'ın Kutusu", "{{Shop}} Dükkandan rastgele bir ürün getirir#{{Coin}} Almak için parasını ödersin"}, -- Keeper's Box
+	[720] = {"720", "Her Şey Kavanozu", "{{Rune}} Kavanozda görünen ganimeti verir#{{Battery}} Şarj arttıkça ganimet değerlenir, 12 şarjda özel bir etki verir"}, -- Everything Jar
+	[721] = {"721", "TMTRAINER", "Bundan sonraki tüm kaide eşyalar bozuk çıkar#Etkileri tamamen rastgeledir"}, -- TMTRAINER
+	[722] = {"722", "Anima Sola", "En yakın düşmanı 5 saniye zincirler#Tekrar kullanınca zinciri çözer"}, -- Anima Sola
+	[723] = {"723", "Geri Sayım Zarı", "Odadaki eşyaları, numarası bir küçük olan eşyaya çevirir"}, -- Spindown Dice
+	[724] = {"724", "Aşırı Pıhtılaşma", "Hasar aldığında kaybettiğin kalp yere düşer#2 saniye içinde geri alabilirsin"}, -- Hypercoagulation
+	[725] = {"725", "Huysuz Bağırsak", "Savaş sırasında ara sıra rastgele bir kaka biriktirirsin#Ateşi kesince eline alır, ateş ederek fırlatırsın"}, -- IBS
+	[726] = {"726", "Hemoptizi", "Ateş tuşuna çift bastığında kanlı bir hapşırıkla düşmanları iter ve işaretlersin#İşaretli düşmanlar Brimstone'dan daha çok hasar alır"}, -- Hemoptysis
+	[727] = {"727", "Hayalet Bombalar", "{{Bomb}} Hayalet bombalar kazanırsın#Patlayınca düşmanları kovalayıp patlayan bir hayalet çıkar#{{Bomb}} +5 Bomba#{{Damage}} Saniyede hasarının 2 katı kadar hasar"}, -- Ghost Bombs
+	[728] = {"728", "Gello", "Göbek kordonuyla bağlı bir iblis fetüs fırlatırsın#Düşmanlara çarpar ve seninle birlikte ateş eder#{{Damage}} Hasarının %75'ini verir"}, -- Gello
+	[729] = {"729", "Kafa Koparma", "Kafanı fırlatırsın, düştüğü yerden ateş etmeye devam edersin#{{Battery}} Üstünden geçince geri takılır ve şarjı dolar"}, -- Decap Attack
+	[730] = {"730", "Cam Göz", "↑ {{Damage}} +0.75 Hasar#↑ {{Luck}} +1 Şans"}, -- Glass Eye
+	[731] = {"731", "Arpacık", "↑ {{Damage}} x1.28 Hasar çarpanı (sağ göz)#↑ {{Range}} +6.5 Menzil (sağ göz)#↓ {{Shotspeed}} -0.3 Gözyaşı Hızı (sağ göz)"}, -- Stye
+	[732] = {"732", "Annemin Yüzüğü", "↑ {{Damage}} +1 Hasar#{{Rune}} Rastgele bir rün ya da ruh taşı verir"}, -- Mom's Ring
 }
-EID:updateDescriptionsViaTable(repCollectibles, EID.descriptions[languageCode].collectibles)
+EID.descriptions[languageCode].collectibles = EID.descriptions[languageCode].collectibles or {}
+EID:updateDescriptionsViaTable(collectibles, EID.descriptions[languageCode].collectibles)
 
-EID.descriptions[languageCode].birthright ={
-	{"Isaac", "", "Alınacak tüm itemler iki seçenek arasında değişir"},
-	{"Magdalene", "", "<No effect yet>"},
-	{"Cain", "", "<No effect yet>"},
-	{"Judas", "", "<No effect yet>"},
-	{"???", "", "HP artışından gelen Ruh Kalpleri iki katına çıkar"},
-	{"Eve", "", "Whore of Babylon candan bağımsız olarak aktif olur#Dead Bird hasar alınmadan aktif olur"},
-	{"Samson", "", "Bloody Lust 4 daha hasar alır aynı +0.2 aralıkla, yeni maksimum +14.0"},
-	{"Azazel", "", "Azazel'in Brimstonu lazeri çok daha fazla genişer, Mega Blast gibi#Hasara etkisi olmaz"},
-	{"Lazarus", "", "Öldüğünde Lazarus Risen olarak gel#Lazarus Risen yavaşça azalan +21.6 hasar bonusu alır"},
-	{"Eden", "", "3 rastgele item alır#Biri seçilebilir"},
-	{"The Lost", "", "Losta faydası olmayacak itemlerin çıkmasını engeller#Örnek: Can verenler, uçuş, veya hayalet gözyaşları ya da hasar olunca aktif olan itemler"},
-	{"Lazarus Risen", "", "Yavaşça azalan +21.6 hasar bonusu alır"},
-	{"Black Judas", "", "<No effect yet>"},
-	{"Lilith", "", "<No effect yet>"},
-	{"Keeper", "", "<No effect yet>"},
-	{"Apollyon", "", "<No effect yet>"},
-	{"The Forgotten", "", "The Soul zincirsiz olur ve serbest hareket edebilir"},
-	{"The Forgotten Ruh", "", "The Soul zincirsiz olur ve serbest hareket edebilir"},
-	{"Bethany", "", "Ruh şarjı ile item aktive etmek bazen ücretsiz olur"},
-	{"Jacob", "", "İtemi alan karakter diğer karakterin 3 iteminin kopyasına sahip olur"},
-	{"Esau", "", "İtemi alan karakter diğer karakterin 3 iteminin kopyasına sahip olur"},
-	{"Tainted Isaac", "", "4 ekstra pasif item slotu ekler"},
-	{"Tainted Magdalene", "", "Azalmayan 1 kırmızı kalp daha ekler"},
-	{"Tainted Cain", "", "İtem toplarken düşen pickuplar iki katına çıkar"},
-	{"Tainted Judas", "", "<No effect yet>"},
-	{"Tainted ???", "", "Maksimum taşınabilen bok sayısını 29a çıkartır"},
-	{"Tainted Eve", "", "<No effect yet>"},
-	{"Tainted Samson", "", "The berserk zamanlayıcısı düşman öldürüldüğünde 1 saniye yerine 3 saniye kazanır"},
-	{"Tainted Azazel", "", "Tainted Azazel'in Hemoptysis {{Collectible726}} hapşırma atağının boyunu iki katına çıkartır"},
-	{"Tainted Lazarus", "", "<No effect yet>"},
-	{"Tainted Eden", "", "Birthright alınmadan önce alınan pasif itemler hasar alındığında değişmez"},
-	{"Tainted Lost", "", "Tainted Lostu aynı odada canlandıran +1 ekstra can verip yakındaki düşmanlara 200 hasar verir#Aynı düşmana birden fazla çarpabilir"},
-	{"Tainted Lilith", "", ""},
-	{"Tainted Keeper", "", "Öldürülen düşmanlardan düşen altınları güçlü bir şekilde çeker#Diğer altınlara etki etmez"},
-	{"Tainted Apollyon", "", "<No effect yet>"},
-	{"Tainted Forgotten", "", "Tainted Soul Recall {{Collectible714}} abilitesine sahip olur, Tainted Forgottenı uzaktan getirebilir"},
-	{"Tainted Bethany", "", "<No effect yet>"},
-	{"Tainted Jacob", "", "<No effect yet>"},
-	{"Dead Tainted Lazarus", "", "<No effect yet>"},
-	{"Tainted Jacob 2", "", "<No effect yet>"},
-	{"Tainted Forgotten Ruh", "", "Tainted Soul Recall {{Collectible714}} abilitesine sahip olur, Tainted Forgottenı uzaktan getirebilir"},
+---------- Birthright ----------
+local birthright = {
+	[1] = {"Isaac", "", "Kaide eşyalar iki seçenek arasında değişir"},
+	[2] = {"Magdalene", "", "Kalp sınırını 18'e çıkarır ve 1 kalp haznesi verir"},
+	[3] = {"Cain", "", "+1 şans#Her katta oyun salonu çıkar ve içinde daha çok makine olur"},
+	[4] = {"Judas", "", "Belial'ın Kitabı cebine yerleşir ve diğer aktif eşyanla birlikte çalışır"},
+	[5] = {"???", "", "Can veren eşyalar 1 yerine 2 ruh kalbi verir"},
+	[6] = {"Eve", "", "Ölü Kuş ve Babil Fahişesi canın ne olursa olsun etkinleşir"},
+	[7] = {"Samson", "", "Kan Hırsı 6 yerine 10 kez birikir"},
+	[8] = {"Azazel", "", "Brimstone lazerin çok genişler"},
+	[9] = {"Lazarus", "", "Dirildiğinde zamanla azalan büyük bir hasar artışı kazanırsın"},
+	[10] = {"Eden", "", "Farklı havuzlardan 3 eşya çıkar, birini seçersin"},
+	[11] = {"The Lost", "", "The Lost'un işine yaramayan eşyalar artık çıkmaz"},
+	[12] = {"Lazarus Risen", "", "Dirildiğinde zamanla azalan büyük bir hasar artışı kazanırsın"},
+	[13] = {"Black Judas", "", "Belial'ın Kitabı cebine yerleşir ve diğer aktif eşyanla birlikte çalışır"},
+	[14] = {"Lilith", "", "Dostların önünde toplanır"},
+	[15] = {"Keeper", "", "1 para kalbi haznesi daha verir"},
+	[16] = {"Apollyon", "", "Hiçlik yuttuğu pasif eşyaları bazen geri çıkarır"},
+	[17] = {"The Forgotten", "", "The Soul bedenden sınırsız uzaklaşabilir"},
+	[18] = {"The Forgotten Soul", "", "The Soul bedenden sınırsız uzaklaşabilir"},
+	[19] = {"Bethany", "", "Ruh kalbiyle şarj ettiğinde %50 ihtimalle kalp harcamazsın"},
+	[20] = {"Jacob", "", "Alan kardeş, diğerinin son 3 eşyasının kopyasını alır"},
+	[21] = {"Esau", "", "Alan kardeş, diğerinin son 3 eşyasının kopyasını alır"},
+	[22] = {"Tainted Isaac", "", "Eşya sınırın 8'den 12'ye çıkar"},
+	[23] = {"Tainted Magdalene", "", "Azalmayan bir kırmızı kalp haznesi daha verir"},
+	[24] = {"Tainted Cain", "", "Kaide eşyalardan iki kat ganimet çıkar"},
+	[25] = {"Tainted Judas", "", "Karanlık Sanatlar'ın menzili artar"},
+	[26] = {"Tainted ???", "", "Kaka sınırın 9'dan 29'a çıkar"},
+	[27] = {"Tainted Eve", "", "Kırmızı pıhtılar öldüğünde yarım kırmızı kalp düşürür"},
+	[28] = {"Tainted Samson", "", "Cinnet sırasında her düşman süreyi 3 saniye uzatır"},
+	[29] = {"Tainted Azazel", "", "Hapşırığının boyutu iki katına çıkar"},
+	[30] = {"Tainted Lazarus", "", "Ölü Lazarus yanında gezer ve seninle birlikte ateş eder"},
+	[31] = {"Tainted Eden", "", "Şu anki eşyaların hasar aldığında artık değişmez"},
+	[32] = {"Tainted Lost", "", "Bir can daha verir"},
+	[33] = {"Tainted Lilith", "", "Sonradan aldığın dostlar da Gello'yla birlikte fırlar"},
+	[34] = {"Tainted Keeper", "", "Düşen paraları kendine çekersin"},
+	[35] = {"Tainted Apollyon", "", "Çekirgelerin ateş ettiğin sürece düşmanların üstünde kalır"},
+	[36] = {"Tainted Forgotten", "", "İskeleti yanına çağıran Geri Çağır'ı kazanırsın"},
+	[37] = {"Tainted Bethany", "", "Yüksek kaliteli eşyalardan 4 güçlü ruh alevi verir"},
+	[38] = {"Tainted Jacob", "", "Dark Esau ikiye bölünür"},
+	[39] = {"Dead Tainted Lazarus", "", "Ölü Lazarus yanında gezer ve seninle birlikte ateş eder"},
+	[40] = {"Tainted Jacob's Soul", "", "Dark Esau ikiye bölünür"},
+	[41] = {"Tainted Forgotten Soul", "", "İskeleti yanına çağıran Geri Çağır'ı kazanırsın"},
 }
+EID.descriptions[languageCode].birthright = EID.descriptions[languageCode].birthright or {}
+EID:updateDescriptionsViaTable(birthright, EID.descriptions[languageCode].birthright)
 
--- Buffs caused by Binge Eater
--- Note: "#" will be replaced with "#{{Collectible664}}" automatically, in order to add Binge eater icon infront of each buff-bulletpoint
-
-EID.descriptions[languageCode].bingeEaterBuffs = {
-	[22] = "↑+0.5 Gözyaşı#↑+1.5 Menzil", -- Lunch
-	[23] = "↑+0.5 Gözyaşı#↑+0.2 Gözyaşı hızı", -- Dinner
-	[24] = "↑+1.0 Hasar#↑+0.2 Hız", -- Dessert
-	[25] = "↑+0.2 Hız#↑+1.5 Menzil", -- Breakfast
-	[26] = "↑+1.0 Hasar#↑+1.5 Menzil", -- Rotten Meat
-	[456] = "↑+1.0 Hasar#↑+1.0 Şans", -- Midnight Snack
-	[346] = "↑+0.2 Gözyaşı hızı#↑+1.0 Şans", -- A Snack
-	[707] = "↑+0.5 Gözyaşı#↑+1.0 Şans", -- Supper
+---------- Binge Eater ----------
+local bingeEaterBuffs = {
+	[22] = "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Range}} +2.5 Menzil#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Lunch
+	[23] = "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Dinner
+	[24] = "↑ {{Damage}} +1 Hasar#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Dessert
+	[25] = "↑ {{Range}} +2.5 Menzil#↑ {{Shotspeed}} +0.2 Gözyaşı Hızı#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Breakfast
+	[26] = "↑ {{Damage}} +1 Hasar#↑ {{Range}} +2.5 Menzil#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Rotten Meat
+	[346] = "↑ {{Shotspeed}} +0.2 Gözyaşı Hızı#↑ {{Luck}} +1 Şans#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- A Snack
+	[456] = "↑ {{Damage}} +1 Hasar#↑ {{Luck}} +1 Şans#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Midnight Snack
+	[707] = "↑ {{Tears}} +0.5 Atış Hızı#↑ {{Luck}} +1 Şans#↑ {{Damage}} Geçici +3.6 Hasar#↓ {{Speed}} -0.03 Hız", -- Supper
 }
+EID.descriptions[languageCode].bingeEaterBuffs = EID.descriptions[languageCode].bingeEaterBuffs or {}
+EID:updateDescriptionsViaTable(bingeEaterBuffs, EID.descriptions[languageCode].bingeEaterBuffs)
 
-EID.descriptions[languageCode].spindownError = "Item yok olur"
-EID.descriptions[languageCode].EternalD6Rolls = "Kalan yeniden atış: {1}"
+---------- Book of Belial (Judas' Birthright) ----------
+local bookOfBelialBuffs = {
+	[40] = "{{Collectible35}} {{NameOnlyC35}} etkisi de çalışır", -- Kamikaze!
+	[126] = "{{Collectible35}} {{NameOnlyC35}} etkisi de çalışır", -- Razor Blade
+	[127] = "↑ {{Damage}} Sonraki katta +2 Hasar", -- Forget Me Now
+	[133] = "↑ {{Damage}} +0.5 Hasar", -- Guppy's Paw
+	[135] = "↑ {{Damage}} Her kullanışta geçici +0.66 Hasar", -- IV Bag
+	[147] = "Balta daha dayanıklı ve hızlı olur, daha uzağa iter#{{Burning}} Düşmanları yakar, kırdığı engellerden daha çok ganimet çıkar", -- Notched Axe
+	[186] = "{{Collectible126}} {{NameOnlyC126}} etkisi de çalışır", -- Blood Rights
+	[282] = "{{Burning}} Arkanda düşmanları yakan bir ateş izi bırakırsın", -- How to Jump
+	[290] = "1 kalbini harcar, {{Damage}} hasarını artırır ve yere kan bırakır", -- The Jar
+	[295] = "Bazen {{Collectible555}} {{NameOnlyC555}} etkisi çalışır", -- Magic Fingers
+	[297] = "Ödüllerin yanında kalıcı bir şeytani dost da verir", -- Pandora's Box
+	[323] = "8 yerine 10 gözyaşı atar#Gözyaşları delici ve hayalet olur, hasarları artar", -- Isaac's Tears
+	[326] = "Yenilmezken etrafında ışık yerine ateşten bir hale olur#Darbeyi tam zamanında engellersen {{Damage}} hasarın geçici olarak artar ve {{Collectible35}} {{NameOnlyC35}} çalışır", -- Breath of Life
+	[352] = "Kırılınca {{Collectible34}} {{NameOnlyC34}} çalışır#Gülle düzelene kadar hasarın yüksek kalır", -- Glass Cannon
+	[475] = "Ekstra canın varsa Judas, Black Judas olarak dirilir", -- Plan C
+	[482] = "Son aldığın eşya silinmez, {{Collectible51}} {{NameOnlyC51}} olur", -- Clicker
+	[487] = "↑ {{Damage}} Fazladan +0.5 Hasar", -- Potato Peeler
+	[536] = "Kurban ettiğin her dost için:#↑ {{Damage}} Zamanla azalan +10.8 Hasar", -- Sacrificial Altar
+	[555] = "Odadaki bütün düşmanlara hasar verir#Bununla ölen düşmanlar 1-2 kuruş düşürebilir", -- Golden Razor
+	[577] = "↑ {{Damage}} Kalıcı hasar artışı", -- Damocles
+	[582] = "↑ {{Damage}} Etkisi en çok kaç kez biriktiyse o kadar kalıcı hasar verir", -- Wavy Cap
+	[585] = "2 siyah kalp ve 1 şeytan eşyası verir#Şeytan anlaşması yaptıysan 3 siyah kalp ve 2 eşya", -- Alabaster Box
+	[622] = "Yanında bedava {{Collectible51}} {{NameOnlyC51}} verir", -- Genesis
+	[623] = "{{Collectible126}} {{NameOnlyC126}} etkisi de çalışır", -- Sharp Key
+	[635] = "Judas ile Stitches arasında {{Collectible705}} {{NameOnlyC705}} çizgisi oluşur", -- Stitches
+	[640] = "Onun yerine {{Collectible118}} {{NameOnlyC118}} lazeri atar", -- Urn of Souls
+	[642] = "↑ {{Damage}} x1.4 Hasar çarpanı#↑ {{Damage}} +1 Hasar", -- Magic Skin
+	[653] = "Hayaletler düşmanları kovalar", -- Vade Retro
+	[685] = "{{Collectible292}} {{NameOnlyC292}} ruh alevleri verir#{{DevilChance}} Her ruh alevi şeytan odası şansını %10 artırır", -- Jar of Wisps
+	[705] = "↑ {{Damage}} İçinden geçtiğin her düşman ve mermi hasarını geçici olarak artırır", -- Dark Arts
+	[710] = "Aldığın {{Heart}} kırmızı kalpler bazen {{BlackHeart}} siyah kalbe dönüşür", -- Bag of Crafting
+	[729] = "Kafan ayrıyken:#↑ {{Tears}} x3 Atış Hızı çarpanı#↑ {{Damage}} +2 Hasar", -- Decap Attack
+}
+EID.descriptions[languageCode].bookOfBelialBuffs = EID.descriptions[languageCode].bookOfBelialBuffs or {}
+EID:updateDescriptionsViaTable(bookOfBelialBuffs, EID.descriptions[languageCode].bookOfBelialBuffs)
+
+---------- Book of Virtues texts ----------
+local BookOfVirtuesWispTexts = {
+	["Chance"] = " (%{1} ihtimal)",
+	["Damage"] = "%{1} Hasar",
+	["NoWisps"] = "Ruh alevi çıkmaz",
+	["Shotspeed"] = "%{1} Gözyaşı Hızı",
+	["SingleRoom"] = "Ruh alevi yalnızca bu oda için",
+	["StatDescription"] = "{ringIcon}{{Wisp}} {amount}|{{Heart}} {health}|{{Damage}} {damage}",
+}
+EID.descriptions[languageCode].BookOfVirtuesWispTexts = EID.descriptions[languageCode].BookOfVirtuesWispTexts or {}
+EID:updateDescriptionsViaTable(BookOfVirtuesWispTexts, EID.descriptions[languageCode].BookOfVirtuesWispTexts)
+
+---------- Book of Virtues wisps ----------
+local bookOfVirtuesWisps = {
+	[35] = "Korku gözyaşları atar, sönünce tüm düşmanlara hasar verir", -- The Necronomicon
+	[37] = "Ölünce küçük bir güdümlü bomba bırakır", -- Mr. Boom
+	[38] = "İki kat hızlı ama isabetsiz atar", -- Tammy's Head
+	[40] = "Patlayan gözyaşları atar, sönünce kendi de patlar", -- Kamikaze!
+	[47] = "Kullanınca hedefe patlayan gözyaşları atar", -- Doctor's Remote
+	[49] = "Eşyayı kullanınca lazer atar", -- Shoop da Whoop!
+	[56] = "Arkasında zararlı bir birikinti bırakır", -- Lemon Mishap
+	[58] = "Mermilerden hasar almaz", -- Book of Shadows
+	[65] = "Sönünce bir trol bomba bırakır", -- Anarchist Cookbook
+	[66] = "Sönünce tüm düşmanlar yavaşlar", -- The Hourglass
+	[77] = "Dokunduğu düşmana 8 fazla hasar verir", -- My Little Unicorn
+	[78] = "Sönünce bu odada kalan bir Mini Atlı çıkar", -- Book of Revelations
+	[85] = "Sönünce bir kart çıkar", -- Deck of Cards
+	[97] = "8 türden rastgele bir ruh alevi verir", -- The Book of Sin
+	[102] = "6 türden rastgele bir ruh alevi verir#Sönünce bir hap çıkar", -- Mom's Bottle of Pills
+	[105] = "Yeniden zarlanan her eşya için 1 ruh alevi daha çıkar", -- The D6
+	[111] = "Oda boyunca sürer#Sönünce zehirli gaz bırakır", -- The Bean
+	[123] = "Rastgele etkili gözyaşları atar", -- Monster Manual
+	[124] = "Ruh alevi, çıkan eşyaya göre değişir", -- Dead Sea Scrolls
+	[130] = "İleri atılır ve dokunduğu düşmana hasar verir", -- A Pony
+	[137] = "Gözyaşlarını sen patlatabilirsin", -- Remote Detonator
+	[145] = "Sinek yerine ruh alevi çıkarır#Sönünce bir mavi sinek çıkar", -- Guppy's Head
+	[147] = "Kırdığın şeylerden bazen farklı ruh alevleri çıkar", -- Notched Axe
+	[160] = "Dokunduğu yere kutsal ışık iner", -- Crack the Sky
+	[166] = "Ganimetleri yok eder, bazıları ruh alevine dönüşür", -- D20
+	[175] = "Dokunduğu kilitleri açar#Anahtar Ustası'na bağışlanabilir", -- Dad's Key
+	[177] = "Ne kazandığına göre ruh alevi çıkar", -- Portable Slot
+	[263] = "Ölen düşmandan bazen rün düşer#Sönünce bir rün çıkar", -- Clear Rune
+	[283] = "Erdemler Kitabı dışındaki tüm ruh alevlerini değiştirir", -- D100
+	[284] = "Tüm ruh alevleri gider, her 2 eşyan için rastgele bir yenisi gelir#Erdemler Kitabı değişmez", -- D4
+	[285] = "Gözyaşları bazen düşmanı değiştirir", -- D10
+	[286] = "Ölen düşmandan bazen kart düşer#Sönünce bir kart çıkar", -- Blank Card
+	[287] = "Sönünce Çatlak Küre etkisi yapar", -- Book of Secrets
+	[288] = "Örümcek yerine ruh alevi çıkarır#Sönünce bir mavi örümcek çıkar", -- Box of Spiders
+	[290] = "Kavanoza giren her kalp bir ruh alevi çıkarır#Sönünce bazen yarım kalp çıkar", -- The Jar
+	[291] = "Kakaya dönen her düşman bir ruh alevi daha çıkarır", -- Flush!
+	[292] = "Bu ruh alevlerinin her biri şeytan odası şansını %10 artırır", -- Satanic Bible
+	[293] = "Sönünce dört yöne Brimstone atar", -- Head of Krampus
+	[294] = "Sönünce osurur", -- Butter Bean
+	[295] = "Sönünce bazen para çıkar", -- Magic Fingers
+	[296] = "Kırmızı kalple canı dolar", -- Converter
+	[297] = "Geçtiğin her kat için bir ruh alevi çıkar (en fazla 8)", -- Pandora's Box
+	[298] = "Dokunan düşmanlardan hasar almaz#Eşyanın etkisi sürerken hasar verir", -- Unicorn Stump
+	[323] = "Ruh alevleri 3 saniyede söner", -- Isaac's Tears
+	[324] = "Oyun Hamuru Kurabiyesi gibi renk renk atar", -- Undefined
+	[325] = "Kan püskürtür", -- Scissors
+	[326] = "Ruh alevleri yalnızca dört yöne ışın çıkınca gelir", -- Breath of Life
+	[347] = "Çift gözyaşı atar#Diğer ruh alevlerinin hepsini kopyalar", -- Diplopia
+	[348] = "Sönünce bir hap çıkar", -- Placebo
+	[349] = "Sönünce %50 ihtimalle para çıkar", -- Wooden Nickel
+	[351] = "Sönünce taşlaştıran zehirli gaz bırakır", -- Mega Bean
+	[352] = "Biri sönünce hepsi söner", -- Glass Cannon
+	[357] = "Tüm ruh alevleri bu odada ikiye katlanır", -- Box of Friends
+	[382] = "Dost bir düşman ölünce ruh alevi çıkar#Ruh alevi, düşmanın türüne göre değişir", -- Friendly Ball
+	[383] = "Eşyayı kullanınca ruh alevinin gözyaşları da patlar#Sönünce etrafına gözyaşı saçar", -- Tear Detonator
+	[386] = "Gözyaşları nadiren engelleri değiştirir", -- D12
+	[396] = "Her tünel ağzının etrafında 1 ruh alevi döner", -- Ventricle Razor
+	[406] = "Her ruh alevinin hasarı ve atış hızı rastgeledir", -- D8
+	[421] = "Sönünce ayartan gaz çıkarır#Ruh alevi oda bitince söner", -- Kidney Bean
+	[422] = "Taşlaştıran gözyaşları atar#Önceki odada sönen ruh alevleri de geri gelir", -- Glowing Hourglass
+	[427] = "Vurulunca patlar", -- Mine Crafter
+	[434] = "Sinek yerine ruh alevi çıkar#En çok 5 sinek bir ruh alevine dönüşür; sinek arttıkça hasarı da artar", -- Jar of Flies
+	[437] = "İlk hasar aldığında D7'yi kullanır", -- D7
+	[441] = "Şarj edip Brimstone atar#Eşyayı kullanınca sürekli dönen bir lazer atar", -- Mega Blast
+	[476] = "Kopyalanacak bir şey yoksa 2 ruh alevi çıkar", -- D1
+	[477] = "Yuttuğu her aktif eşyanın ruh alevini çıkarır", -- Void
+	[478] = "Sönünce düşmanlar 3 saniye donar", -- Pause
+	[479] = "Sönünce bazen ziynet çıkar", -- Smelter
+	[480] = "Dönüşen ganimetler bir ruh alevi çıkarır#Ne kadar çok ganimet dönüşürse canı o kadar artar", -- Compost
+	[481] = "Gözyaşları bazen düşmanı rastgele bir ruh alevine çevirir", -- Dataminer
+	[482] = "Rastgele bir ruh alevi verir", -- Clicker
+	[483] = "Sönünce altın trol bomba çıkar", -- Mama Mega!
+	[484] = "Sönünce aynı osuruk etkisini yapar#Ruh alevi oda bitince söner", -- Wait What?
+	[485] = "Hasar alınca bu ruh alevlerinin hepsi ya ikiye katlanır ya da söner", -- Crooked Penny
+	[486] = "Bazen kendini feda edip seni hasardan korur", -- Dull Razor
+	[487] = "Düşmanları kovalayıp ateş eder", -- Potato Peeler
+	[488] = "Hangi eşya çıktıysa onun ruh alevi gelir", -- Metronome
+	[489] = "Attığın zara göre bir ruh alevi daha çıkar", -- D Infinity
+	[490] = "Ruh alevi sönerse sonraki odada yenisi gelir", -- Eden's Soul
+	[504] = "Güdümlü gözyaşları atar#Ruh alevi oda bitince söner", -- Brown Nugget
+	[507] = "Öldürdüğün düşmandan bazen ruh alevi çıkar", -- Sharp Straw
+	[510] = "Ruh alevi Monstro'nun Akciğeri, Çürük Bebek, Loki'nin Boynuzları ya da Brimstone gibi atar", -- Delirious
+	[515] = "Ruh alevi sönerse sonraki odada yenisi gelir", -- Mystery Gift
+	[516] = "Sekiz yöne gözyaşı atar", -- Sprinkler
+	[521] = "Üçlü gözyaşı atar#Bir şey satın alınca ruh alevleri söner", -- Coupon
+	[522] = "Yakalanan mermiler ruh alevine dönüşür", -- Telekinesis
+	[523] = "Kutuyu boşaltınca ruh alevi çıkar#Sönünce bir ganimet çıkar", -- Moving Box
+	[527] = "Oda temizlenince ruh alevleri sandıkları ve kapıları açar", -- Mr. ME!
+	[536] = "Tüm ruh alevleri kurban edilir, her biri yarım kalp bırakır", -- Sacrificial Altar
+	[545] = "Sönünce dost bir Kemikli çıkar", -- Book of the Dead
+	[550] = "Gözyaşları bazen Anne'nin ayağını düşmanın tepesine indirir", -- Broken Shovel
+	[552] = "Gözyaşları bazen Anne'nin ayağını düşmanın tepesine indirir", -- Mom's Shovel
+	[556] = "Kısa menzilli Brimstone atar", -- Sulfur
+	[557] = "Bu ruh alevlerinin her biri +0.2 şans verir", -- Fortune Cookie
+	[578] = "Arkasında zararlı bir birikinti bırakır", -- Free Lemonade
+	[580] = "Bazen kırmızı oda açar", -- Red Key
+	[582] = "Aynı anda yalnızca 1 tane olur", -- Wavy Cap
+	[584] = "Birden fazlası bir şey kazandırmaz", -- Book of Virtues
+	[604] = "Ruh alevleri fırlattığın şeyin düştüğü yerde çıkar#Ruh alevi oda bitince söner", -- Mom's Bracelet
+	[609] = "%50 ihtimalle bir Ebedi ruh alevi çıkar#%50 ihtimalle tüm Ebedi ruh alevleri söner", -- Eternal D6
+	[611] = "Harcadığın her şarj ruh alevini güçlendirir", -- Larynx
+	[622] = "Tüm ruh alevleri gider, 3 sıradan ruh alevi gelir", -- Genesis
+	[631] = "Tüm ruh alevleri ikiye bölünür, hasarları yarıya iner", -- Meat Cleaver
+	[638] = "Mermilerden hasar almaz#Bir düşmana dokununca ikisi de silinir", -- Eraser
+	[639] = "Gözyaşı yerine mavi sinek atar", -- Yuck Heart
+	[640] = "Alev püskürttüğün her saniye bir ruh alevi çıkar#Ruh alevleri bazen alevli gözyaşı atar", -- Urn of Souls
+	[650] = "Baby Plum buradayken ruh alevleri hasar almaz, seker ve ateş eder", -- Plum Flute
+	[653] = "Hayaletler ateş eder", -- Vade Retro
+	[655] = "Dönerken en fazla 8 ruh alevi çıkar", -- Spin to Win
+	[685] = "Verdiği ruh alevlerini üçe katlar", -- Jar of Wisps
+	[687] = "Rastgele bir ruh alevi verir", -- Friend Finder
+	[705] = "Bununla öldürdüğün düşmandan ruh alevi çıkar#Oda bitince sönerler", -- Dark Arts
+	[709] = "Ruh alevleri indiğin yerde çıkar#Oda bitince sönerler", -- Suplex!
+	[710] = "Her eşya yapışında rastgele bir ruh alevi çıkar", -- Bag of Crafting
+	[712] = "Güdümlü gözyaşları atar", -- Lemegeton
+	[720] = "Rastgele bir ruh alevi verir", -- Everything Jar
+	[722] = "Ruh alevi zincirli düşmanın etrafında döner ve ona ateş eder#O düşman ölünce söner", -- Anima Sola
+	[723] = "Rastgele bir ruh alevi verir, diğerleri de onun türüne dönüşür", -- Spindown Dice
+	[728] = "Ruh alevleri Gello'nun etrafında döner", -- Gello
+}
+EID.descriptions[languageCode].bookOfVirtuesWisps = EID.descriptions[languageCode].bookOfVirtuesWisps or {}
+EID:updateDescriptionsViaTable(bookOfVirtuesWisps, EID.descriptions[languageCode].bookOfVirtuesWisps)
+
+---------- Abyss texts ----------
+local AbyssTexts = {
+	["Chance"] = " (%{1} ihtimal)",
+	["DamageMult"] = "hasarının {1} katı",
+	["InfoText"] = "{amount} {size}{speed}çekirge ({dmg})",
+	["SizeBig"] = "büyük ",
+	["SizeSmall"] = "küçük ",
+	["SpeedDash"] = "atılan ",
+	["SpeedFast"] = "hızlı ",
+	["SpeedSlow"] = "yavaş ",
+}
+EID.descriptions[languageCode].AbyssTexts = EID.descriptions[languageCode].AbyssTexts or {}
+EID:updateDescriptionsViaTable(AbyssTexts, EID.descriptions[languageCode].AbyssTexts)
+
+---------- Abyss locust effects ----------
+local AbyssLocustEffects = {
+	[0] = "{{Bomb}} Hasar verince patlar",
+	[1] = "{{QuestionMark}} Rastgele bir çekirge etkisi",
+	[3] = "{{Collectible284}} Vurduğu düşmanı başka bir düşmana çevirir",
+	[4] = "{{Collectible35}} Hasar verince bütün düşmanlar hasar alır",
+	[5] = "{{Collectible638}} Vurduğu düşmanı oyundan siler",
+	[6] = "{{Collectible114}} Saldırırken etrafında bir bıçak döner",
+	[7] = "{{Collectible611}} Gırtlak çığlığı atıp yakındaki düşmanlara hasar verir",
+	[8] = "{{Collectible399}} Hiçliğin Ağzı halkası çıkarır",
+	[9] = "{{Collectible522}} Atılırken mermileri iten bir halesi olur",
+	[10] = "{{Collectible447}} Hasar verince zehirli gaz çıkarır",
+	[11] = "{{Collectible447}} Hasar verince osurur",
+	[12] = "{{Collectible118}} Hasar verince havada asılı bir kan lazeri çıkarır",
+	[13] = "{{Collectible317}} Hasar verince yeşil birikinti bırakır",
+	[14] = "{{Collectible56}} Hasar verince sarı birikinti bırakır",
+	[15] = "{{Collectible214}} Hasar verince kırmızı birikinti bırakır",
+	[16] = "{{Collectible178}} Hasar verince mavi birikinti bırakır",
+	[17] = "{{Collectible420}} Arada bir pentagram çizer",
+	[18] = "{{Collectible144}} Yuttuğu her ganimet için +0.25 hasar kazanır. En fazla 25 ganimet",
+}
+EID.descriptions[languageCode].AbyssLocustEffects = EID.descriptions[languageCode].AbyssLocustEffects or {}
+EID:updateDescriptionsViaTable(AbyssLocustEffects, EID.descriptions[languageCode].AbyssLocustEffects)
+
+---------- Tear effect names (wisps, locusts) ----------
+local TearFlagNames = {
+	[0] = "hayalet",
+	[1] = "delici",
+	[2] = "güdümlü",
+	[3] = "yavaşlatan",
+	[4] = "zehirli",
+	[5] = "taşlaştıran",
+	[6] = "bölünen",
+	[7] = "uzaklaştıkça büyüyen",
+	[8] = "bumerang",
+	[9] = "kalıcı",
+	[10] = "dalgalı",
+	[11] = "vurunca sinek çıkaran",
+	[12] = "patlayan",
+	[13] = "ayartan",
+	[14] = "sersemleten",
+	[15] = "düşmandan kalp düşüren",
+	[16] = "etrafında dönen",
+	[17] = "yerçekimsiz",
+	[18] = "vurunca 4'e bölünen",
+	[19] = "düşmanlardan seken",
+	[20] = "korkutan",
+	[21] = "küçülen",
+	[22] = "yakan",
+	[23] = "düşman ve ganimetleri çeken",
+	[24] = "geri iten",
+	[25] = "büyüyüp küçülen",
+	[26] = "sarmal çizen",
+	[27] = "oval",
+	[28] = "üzgün bomba",
+	[29] = "popo bombası",
+	[30] = "köşeli yol çizen",
+	[31] = "hasar veren haleli",
+	[32] = "yavaşlatan ve düşmanı karartan",
+	[33] = "vurunca yeşil birikinti bırakan",
+	[34] = "kalkanlı",
+	[35] = "simli bomba",
+	[36] = "saçılan bomba",
+	[37] = "yapışkan",
+	[38] = "ekranın öbür yanından çıkan",
+	[39] = "vurunca ışık huzmesi indiren",
+	[40] = "vurunca para düşüren",
+	[41] = "vurunca siyah kalp düşüren",
+	[42] = "çekici ışın",
+	[43] = "düşmanları küçülten",
+	[44] = "vurunca para çıkaran",
+	[45] = "haç bomba",
+	[46] = "geniş sarmal çizen",
+	[47] = "vurunca kalıcı sersemleten",
+	[48] = "sümük",
+	[49] = "vurunca örümcek ya da sinek çıkaran",
+	[50] = "vurunca engelleri kıran",
+	[51] = "düşman ölünce 1-2 kemik parçası saçan",
+	[52] = "delip geçen, sonra 2 kat hasarlı ve güdümlü",
+	[53] = "dokununca düşmanı altına çeviren",
+	[54] = "vurunca 10 gözyaşına bölünen",
+	[55] = "vurunca elektrik saçan",
+	[56] = "vurunca Big Horn'un elini çağıran",
+	[57] = "birbirine elektrikle bağlı",
+	[58] = "birbirinden seken",
+	[59] = "birbirini yutan",
+	[60] = "lazer atış",
+	[61] = "yerde seken",
+	[62] = "patlayıp bölünen",
+	[63] = "arkasında birikinti bırakan",
+	[64] = "vurunca yumruk etkili",
+	[65] = "öldürdüğü düşmanı donduran",
+	[66] = "düşman ve ganimetleri çeken",
+	[67] = "vurunca düşmanı yeme çeviren",
+	[68] = "Okült Göz",
+	[69] = "yakın yörüngede dönen",
+	[70] = "kaya kıran",
+	[71] = "90 derece dönen",
+	[72] = "kan bombası",
+	[73] = "düşmanı kakaya çeviren",
+	[74] = "düşman ölünce para düşüren",
+	[75] = "Brimstone bombası",
+	[76] = "vurunca kara delik açan",
+	[77] = "düşmana yapışıp o ölünce çoğalan",
+	[78] = "hayalet bomba",
+	[79] = "düşman ölünce kart düşüren",
+	[80] = "düşman ölünce rün düşüren",
+	[81] = "vurunca düşmanı ışınlayan",
+	[82] = "zamanla yavaşlayan",
+	[83] = "zamanla hızlanan",
+	[104] = "yalnızca duvarlardan seken",
+	[106] = "arkadan vurunca fazla hasar veren ve kanatan",
+}
+EID.descriptions[languageCode].TearFlagNames = EID.descriptions[languageCode].TearFlagNames or {}
+EID:updateDescriptionsViaTable(TearFlagNames, EID.descriptions[languageCode].TearFlagNames)
+
+---------- TMTRAINER items ----------
+local GlitchedItemText = {
+	[0] = "{{Damage}} Hasar",
+	[1] = "{{Tears}} Atış Hızı",
+	[2] = "{{Shotspeed}} Gözyaşı Hızı",
+	[3] = "{{Range}} Menzil",
+	[4] = "{{Speed}} Hız",
+	[5] = "Gözyaşı etkileri",
+	[6] = "Gözyaşı rengi",
+	[7] = "Uçma",
+	[8] = "Saldırı türü",
+	[9] = "Dostlar",
+	[10] = "{{Luck}} Şans",
+	[11] = "Boy",
+	[12] = "Renk",
+	[13] = "Sandıktan çıkanlar",
+	[16] = "Bütün özellikler",
+	["1000.0"] = "etki",
+	["4.-1"] = "yanan bomba",
+	["5.0"] = "ganimet",
+	["5.10"] = "kalp",
+	["5.20"] = "para",
+	["5.30"] = "anahtar",
+	["5.40"] = "bomba",
+	["5.69"] = "kese",
+	["5.70"] = "hap",
+	["5.90"] = "pil",
+	["5.300"] = "kart",
+	["5.301"] = "rün",
+	["9.-1"] = "düşman mermisi",
+	["999.-1"] = "oda engeli",
+	["AddBlackHearts"] = "{{BlackHeart}} {1} Siyah Kalp",
+	["AddBombs"] = "{{Bomb}} {1} Bomba",
+	["AddCoins"] = "{{Coin}} {1} Para",
+	["AddHearts"] = "{{HealingRed}} {1} kalp doldurur",
+	["AddKeys"] = "{{Key}} {1} Anahtar",
+	["AddMaxHearts"] = "{{EmptyHeart}} {1} Kalp haznesi",
+	["AddSoulHearts"] = "{{SoulHeart}} {1} Ruh Kalbi",
+	["active"] = "Kullanınca:#",
+	["add_temporary_effect"] = "Oda boyunca {1} kazanırsın",
+	["area_damage"] = "Etrafındaki {2} kare içinde {1} hasar verir",
+	["cacheFlagStart"] = "Etkileyebileceği özellikler: ",
+	["chain"] = " Sonra:{{CR}} ",
+	["convert_entities"] = "Odadaki {1} türü {2} olur",
+	["damage_taken"] = "Hasar alınca:#",
+	["enemy_hit"] = "Düşmana isabet edince %5 ihtimalle:#",
+	["enemy_kill"] = "Düşman öldürünce %20 ihtimalle:#",
+	["entity_spawned"] = "{T1} ortaya çıkınca:#",
+	["fart"] = "Etrafındaki {1} kareye osurur",
+	["grants"] = "Kazandırır: ",
+	["pickup_collected"] = "Ganimet alınca:#",
+	["room_clear"] = "Oda temizlenince:#",
+	["spawn_entity"] = "{1} çıkarır",
+	["tear_fire"] = "Ateş edince %5 ihtimalle:#",
+	["use_active_item"] = "{1} çalışır",
+}
+EID.descriptions[languageCode].GlitchedItemText = EID.descriptions[languageCode].GlitchedItemText or {}
+EID:updateDescriptionsViaTable(GlitchedItemText, EID.descriptions[languageCode].GlitchedItemText)
+
+---------- Car Battery ----------
+local carBattery = {
+	[35] = "{{Damage}} Hasar 40 → 80", -- The Necronomicon
+	[37] = "{{Bomb}} 2 bomba bırakır", -- Mr. Boom
+	[38] = "20 gözyaşı saçar", -- Tammy's Head
+	[45] = "{{HealingRed}} 2 kalp doldurur", -- Yum Heart
+	[58] = "{{Timer}} Süre 10 → 20 saniye", -- Book of Shadows
+	[59] = "{{Damage}} Hasar artışı 2 → 3", -- The Book of Belial
+	[65] = "{{Bomb}} 12 trol bomba saçar", -- Anarchist Cookbook
+	[66] = "{{Timer}} Süre 8 → 16 saniye", -- The Hourglass
+	[77] = "{{Timer}} Süre 6 → 12 saniye", -- My Little Unicorn
+	[78] = "{{SoulHeart}} 2 ruh kalbi verir", -- Book of Revelations
+	[83] = "{{BlackHeart}} 1 siyah kalp verir", -- The Nail
+	[85] = "{{Card}} 2 kart verir", -- Deck of Cards
+	[86] = "{{Damage}} Hasar 120 → 240", -- Monstro's Tooth
+	[93] = "{{Timer}} Süre 6.5 → 13 saniye", -- The Gamekid
+	[97] = "2 ganimet verir", -- The Book of Sin
+	[102] = "{{Pill}} 2 hap verir", -- Mom's Bottle of Pills
+	[105] = "Eşyaları iki kez yeniden zarlar, havuz daha çabuk tükenir", -- The D6
+	[107] = "2 beden çıkar", -- The Pinking Shears
+	[111] = "{{Damage}} Hasar 5 → 10", -- The Bean
+	[123] = "2 dost verir", -- Monster Manual
+	[124] = "2 rastgele etki birden verir", -- Dead Sea Scrolls
+	[136] = "2 kukla bırakır", -- Best Friend
+	[145] = "4-8 mavi sinek verir", -- Guppy's Head
+	[146] = "{{EternalHeart}} 2 ebedi kalp verir", -- Prayer Card
+	[158] = "2 ruh kalbi, 2 rün ya da 2 kart verir", -- Crystal Ball
+	[160] = "10 ışık huzmesi indirir", -- Crack the Sky
+	[171] = "{{Damage}} Hasar 10 → 20", -- Spider Butt
+	[263] = "Rünü iki kez kullanır", -- Clear Rune
+	[283] = "2 ganimet kopyalar", -- D100
+	[284] = "Eşyalarını iki kez yeniden zarlar; dönüşümlere yarar ama havuzlar daha çabuk tükenir", -- D4
+	[285] = "Düşmanları iki kez zayıflatır", -- D10
+	[286] = "Kartı iki kez kullanır", -- Blank Card
+	[287] = "2 etki birden verir", -- Book of Secrets
+	[288] = "8-16 mavi örümcek verir", -- Box of Spiders
+	[292] = "{{BlackHeart}} 2 siyah kalp verir", -- Satanic Bible
+	[293] = "{{Damage}} Hasar 200 → 400", -- Head of Krampus
+	[294] = "Daha uzağa iter", -- Butter Bean
+	[296] = "2 ruh ya da siyah kalbi 2 kalp haznesine çevirir", -- Converter
+	[298] = "{{Timer}} Süre 6 → 12 saniye", -- Unicorn Stump
+	[323] = "Gözyaşları iki kat hasar verir", -- Isaac's Tears
+	[348] = "Hapı iki kez kullanır", -- Placebo
+	[349] = "Para vermeyi iki kez dener", -- Wooden Nickel
+	[351] = "{{Damage}} Yakındakilere hasar 5 → 10", -- Mega Bean
+	[357] = "Dostlarını üçe katlar", -- Box of Friends
+	[383] = "Gözyaşları 36 parçaya bölünür", -- Tear Detonator
+	[386] = "Nadir engeller daha sık çıkar", -- D12
+	[421] = "{{Damage}} Hasar 5 → 10", -- Kidney Bean
+	[427] = "2 fıçı bırakır", -- Mine Crafter
+	[439] = "{{Trinket}} 2 ziynet verir", -- Mom's Box
+	[476] = "2 ganimet kopyalar", -- D1
+	[477] = "Yuttuğu bütün aktif eşyalar iki kez çalışır", -- Void
+	[480] = "Mavi sinek ve örümceklerini dörde katlar", -- Compost
+	[481] = "2 özellik artar, 2 özellik azalır", -- Dataminer
+	[482] = "Karakterin iki kez değişir, 2 eşyanı kaybedersin", -- Clicker
+	[485] = "%25 ihtimalle dörde katlar, %75 ihtimalle yok eder", -- Crooked Penny
+	[486] = "Etkiler iki kez çalışır", -- Dull Razor
+	[488] = "İki etki verir ama sadece ikincisi kalır", -- Metronome
+	[489] = "Seçili zar iki kez çalışır", -- D Infinity
+	[504] = "2 sinek taret kurar", -- Brown Nugget
+	[507] = "İki kez çalışır", -- Sharp Straw
+	[510] = "2 boss çağırır", -- Delirious
+	[516] = "2 fıskiye kurar", -- Sprinkler
+	[521] = "2 eşya bedava olur", -- Coupon
+	[522] = "{{Timer}} Süre 3 → 6 saniye", -- Telekinesis
+	[523] = "Kutudakileri odadakilerle değiştirir", -- Moving Box
+	[545] = "En fazla 16 Kemikli çıkar", -- Book of the Dead
+	[550] = "Anne'nin ayağını iki oda (ya da Boss Rush dalgası) boyunca durdurur", -- Broken Shovel
+	[557] = "2 ödül verir", -- Fortune Cookie
+	[582] = "İki kez çalışır", -- Wavy Cap
+	[584] = "2 ruh alevi verir", -- Book of Virtues
+	[605] = "İki gözün de Dikizci'ye dönüşür", -- The Scooper
+	[609] = "Eşyanın yok olma ihtimali %25 → %44", -- Eternal D6
+	[611] = "1 şarjlık bir çığlık daha atarsın", -- Larynx
+	[625] = "{{Timer}} Süre 30 → 60 saniye", -- Mega Mush
+	[631] = "{{Damage}} Bölünemeyen düşmanlara hasar 25 → 50", -- Meat Cleaver
+	[635] = "Peş peşe iki kez yer değiştirirsin#Düşmanların içine ışınlanmaya yarar ama uzaktaki eşyaları alamazsın", -- Stitches
+	[639] = "{{RottenHeart}} 2 çürük kalp verir", -- Yuck Heart
+	[642] = "İki kez çalışır", -- Magic Skin
+	[650] = "2 Baby Plum çağırır", -- Plum Flute
+	[685] = "İki kat ruh alevi verir ama kullanım sayısı sadece 1 artar", -- Jar of Wisps
+	[687] = "Yanında savaşan 2 düşman çağırır", -- Friend Finder
+	[704] = "10 saniye sürer ama düşman öldürünce kalan süre en fazla 5 saniye olur", -- Berserk!
+	[705] = "{{Timer}} Süre 1 → 2 saniye", -- Dark Arts
+	[712] = "2 ruh alevi verir", -- Lemegeton
+	[713] = "1 kalp karşılığında 2 pıhtı verir", -- Sumptorium
+	[719] = "2 dükkan ürünü getirir", -- Keeper's Box
+	[720] = "Ganimetin yanında bir de kaka çıkar", -- Everything Jar
+	[722] = "{{Chained}} 2 düşmanı zincirler#Tek düşman varsa onu 10 saniye zincirler#Tekrar kullanınca en yakındakinin zincirini çözer", -- Anima Sola
+	[723] = "Numarası iki küçük olan eşyaya çevirir", -- Spindown Dice
+	["No Effect"] = "Bir şey değişmez",
+}
+EID.descriptions[languageCode].carBattery = EID.descriptions[languageCode].carBattery or {}
+EID:updateDescriptionsViaTable(carBattery, EID.descriptions[languageCode].carBattery)
+
+---------- BFFS! ----------
+local BFFSSynergies = {
+	["5.100.8"] = "{{Damage}} Hasar 3.5 → 7", -- Brother Bobby
+	["5.100.57"] = "{{Damage}} Hasar 75 → 150", -- Distant Admiration
+	["5.100.67"] = "{{Damage}} Hasar 6 → 12", -- Sister Maggy
+	["5.100.73"] = "Hasar iki katına çıkar", -- Cube of Meat
+	["5.100.88"] = "{{Damage}} Hasar 52.5 → 105", -- Little Chubby
+	["5.100.94"] = "2 yerine 1-2 odada bir verir", -- Sack of Pennies
+	["5.100.95"] = "{{Damage}} Hasar 3.5 → 7", -- Robo-Baby
+	["5.100.96"] = "3 yerine 2-3 odada bir verir", -- Little C.H.A.D.
+	["5.100.98"] = "7-8 yerine 6 odada bir verir", -- The Relic
+	["5.100.99"] = "{{Damage}} Hasar 3.5 → 7", -- Little Gish
+	["5.100.100"] = "{{Damage}} Hasar 3.5 → 7", -- Little Steven
+	["5.100.107"] = "{{Damage}} Hasar 23.5 → 47", -- The Pinking Shears
+	["5.100.112"] = "{{Damage}} Hasar 105 → 210", -- Guardian Angel
+	["5.100.113"] = "{{Damage}} Hasar 3 → 6", -- Demon Baby
+	["5.100.117"] = "{{Damage}} Hasar 4.3 → 8.6", -- Dead Bird
+	["5.100.128"] = "{{Damage}} Hasar 30 → 60", -- Forever Alone
+	["5.100.131"] = "3 yerine 2-3 odada bir verir", -- Bomb Bag
+	["5.100.144"] = "3-4 yerine 3 kuruşta bir ganimet verir", -- Bum Friend
+	["5.100.155"] = "{{Damage}} Hasar 17 → 34", -- The Peeper
+	["5.100.163"] = "{{Damage}} Hasar 3.5 → 7", -- Ghost Baby
+	["5.100.167"] = "{{Damage}} Hasar 4 → 8", -- Harlequin Baby
+	["5.100.170"] = "{{Damage}} Hasar 40 → 80", -- Daddy Longlegs
+	["5.100.172"] = "{{Damage}} Hasar 112.5 → 225", -- Sacrificial Dagger
+	["5.100.174"] = "{{Damage}} Hasar 3-5 → 6-10", -- Rainbow Baby
+	["5.100.178"] = "{{Damage}} Hasar 7 → 14#Kırıldığı yerde mavi alev çıkar", -- Holy Water
+	["5.100.187"] = "Hasar iki katına çıkar", -- Guppy's Hairball
+	["5.100.188"] = "Hasar iki katına çıkar", -- Abel
+	["5.100.206"] = "{{Damage}} Hasar 56 → 112", -- Guillotine
+	["5.100.207"] = "Hasar iki katına çıkar", -- Ball of Bandages
+	["5.100.264"] = "{{Damage}} Hasar 6.5 → 13", -- Smart Fly
+	["5.100.266"] = "1 mavi örümcek daha verir", -- Juicy Sack
+	["5.100.267"] = "{{Damage}} Hasar 3.5 → 7", -- Robo-Baby 2.0
+	["5.100.270"] = "{{Damage}} Hasar 3.2 → 6.4", -- Leech
+	["5.100.271"] = "5-6 yerine 4-5 odada bir verir", -- Mystery Sack
+	["5.100.272"] = "{{Damage}} Hasar 100 → 125", -- BBF
+	["5.100.273"] = "{{Damage}} Hasar 100 → 125", -- Bob's Brain
+	["5.100.274"] = "{{Damage}} Hasar 150 → 300", -- Best Bud
+	["5.100.275"] = "{{Damage}} Hasar 24 → 48", -- Lil Brimstone
+	["5.100.276"] = "Daha çok gözyaşı saçar, altındaki birikinti büyür", -- Isaac's Heart
+	["5.100.277"] = "{{Damage}} Hasar 4 → 8", -- Lil Haunt
+	["5.100.279"] = "{{Damage}} Hasar 30 → 60", -- Big Fan
+	["5.100.318"] = "{{Damage}} Hasar 6 → 12", -- Gemini
+	["5.100.319"] = "{{Damage}} Hasar %75 → %150", -- Cain's Other Eye
+	["5.100.320"] = "{{Damage}} Hasar 15 → 30", -- ???'s Only Friend
+	["5.100.321"] = "{{Damage}} Hasar 10.7 → 21.4", -- Samson's Chains
+	["5.100.322"] = "{{Damage}} Hasar 3.5 → 7", -- Mongo Baby
+	["5.100.325"] = "{{Damage}} Hasar 3.5 → 7", -- Scissors
+	["5.100.360"] = "Hasar iki katına çıkar", -- Incubus
+	["5.100.361"] = "Hasar iki katına çıkar", -- Fate's Reward
+	["5.100.362"] = "Ganimet verme ihtimali %35 → %44", -- Lil Chest
+	["5.100.363"] = "{{Damage}} Hasar 105 → 210", -- Sworn Protector
+	["5.100.364"] = "{{Damage}} Hasar 45 → 90", -- Friend Zone
+	["5.100.365"] = "{{Damage}} Hasar 30 → 60", -- Lost Fly
+	["5.100.372"] = "Daha sık pil verir", -- Charged Baby
+	["5.100.384"] = "{{Damage}} Hasar 5-20 → 10-40", -- Lil Gurdy
+	["5.100.385"] = "Hasar iki katına çıkar", -- Bumbo
+	["5.100.388"] = "Daha sık sandık verir", -- Key Bum
+	["5.100.389"] = "7-8 yerine 6 odada bir verir", -- Rune Bag
+	["5.100.390"] = "{{Damage}} Hasar 10 → 20", -- Seraphim
+	["5.100.403"] = "Daha sık pil verir", -- Spider Mod
+	["5.100.405"] = "{{Damage}} Hasar 120 → 240", -- GB Bug
+	["5.100.417"] = "Hasar veren halesi büyür, hasarını artıran halesi büyümez", -- Succubus
+	["5.100.426"] = "{{Damage}} Hasar 30 → 60", -- Obsessed Fan
+	["5.100.430"] = "{{Damage}} Hasarının iki katını verir", -- Papa Fly
+	["5.100.435"] = "{{Damage}} Hasar 3.5 → 7", -- Lil Loki
+	["5.100.467"] = "{{Damage}} Hasar %10 → %20", -- Finger!
+	["5.100.468"] = "{{Damage}} Hasar 75 → 150", -- Shade
+	["5.100.470"] = "{{Damage}} Hasar 30 → 60", -- Hushy
+	["5.100.471"] = "{{Damage}} Hasar 3.5 → 7", -- Lil Monstro
+	["5.100.473"] = "{{Damage}} Hasar 40.5 → 81", -- Big Chubby
+	["5.100.491"] = "7 yerine 6 odada bir verir", -- Acid Baby
+	["5.100.500"] = "7-8 yerine 6 odada bir verir", -- Sack of Sacks
+	["5.100.504"] = "{{Damage}} Hasar 3.5 → 7", -- Brown Nugget
+	["5.100.508"] = "{{Damage}} Hasarının 3 katını verir", -- Mom's Razor
+	["5.100.509"] = "Hasar iki katına çıkar", -- Bloodshot Eye
+	["5.100.511"] = "{{Damage}} Hasar 30 → 60", -- Angry Fly
+	["5.100.518"] = "Hasar iki katına çıkar", -- Buddy in a Box
+	["5.100.519"] = "Hasar iki katına çıkar", -- Lil Delirium
+	["5.100.525"] = "{{Damage}} Hasar 30 → 60", -- Leprosy
+	["5.100.526"] = "Atlılar dokununca iki kat hasar verir", -- 7 Seals
+	["5.100.537"] = "Birikintisi büyür ama hasarı artmaz", -- Lil Spewer
+	["5.100.539"] = "Şampiyon bir düşman çıkar", -- Mystery Egg
+	["5.100.544"] = "{{Damage}} Hasarının 12 katını verir", -- Pointy Rib
+	["5.100.545"] = "Dönen kemikler iki kat hasar verir", -- Book of the Dead
+	["5.100.548"] = "{{Damage}} Hasar 7 → 14", -- Jaw Bone
+	["5.100.565"] = "Dostunken iki kat hasar verir", -- Blood Puppy
+	["5.100.569"] = "Çalışınca biraz daha hasar ve hız verir", -- Blood Oath
+	["5.100.575"] = "{{Damage}} Hasar 1.5 → 3", -- The Intruder
+	["5.100.581"] = "{{Damage}} Hasar 15 → 30", -- Psy Fly
+	["5.100.584"] = "Ruh alevleri iki kat hasar verir", -- Book of Virtues
+	["5.100.605"] = "{{Damage}} Hasar 36 → 72", -- The Scooper
+	["5.100.607"] = "Hasar iki katına çıkar", -- Boiled Baby
+	["5.100.608"] = "{{Damage}} Hasar 3.5 → 7", -- Freezer Baby
+	["5.100.610"] = "{{Damage}} Hasar 45 → 90#4 kaya dalgası çıkarır", -- Bird Cage
+	["5.100.612"] = "Kayıp Ruh'a kalkan verir", -- Lost Soul
+	["5.100.626"] = "{{Damage}} Hasar 25 → 50", -- Knife Piece 1
+	["5.100.627"] = "{{Damage}} Hasar 25 → 50", -- Knife Piece 2
+	["5.100.629"] = "{{Damage}} Hasar 3 → 6", -- Bot Fly
+	["5.100.635"] = "Kullanınca etrafa 8 gözyaşı saçarsın", -- Stitches
+	["5.100.645"] = "{{Damage}} Hasar 3.5 → 7", -- Tinytoma
+	["5.100.649"] = "Hasar iki katına çıkar", -- Fruity Plum
+	["5.100.650"] = "Dokununca iki kat hasar verir", -- Plum Flute
+	["5.100.652"] = "{{Damage}} Hasar 17.5 → 35", -- Cube Baby
+	["5.100.655"] = "{{Damage}} Hasar 10.5 → 21#Eşyayı kullanırken dostların hasarı artmaz", -- Spin to Win
+	["5.100.679"] = "{{Damage}} Hasar 52.5 → 105", -- Lil Abaddon
+	["5.100.681"] = "Hasar iki katına çıkar", -- Lil Portal
+	["5.100.682"] = "{{Damage}} Hasar 8 → 16", -- Worm Friend
+	["5.100.685"] = "Ruh alevleri iki kat hasar verir", -- Jar of Wisps
+	["5.100.698"] = "{{Damage}} Hasar %37.5 → %75", -- Twisted Pair
+	["5.100.702"] = "Ruh alevleri iki kat hasar verir", -- Vengeful Spirit
+	["5.100.706"] = "Çekirgeler %25 fazla hasar verir", -- Abyss
+	["5.100.712"] = "Ruh alevleri dokununca iki kat hasar verir", -- Lemegeton
+	["5.100.713"] = "Pıhtılar iki kat hasar verir", -- Sumptorium
+	["5.100.728"] = "Hasar iki katına çıkar", -- Gello
+	["5.300.96"] = "Ruh alevleri iki kat hasar verir", -- Soul of Bethany
+	["5.350.54"] = "{{Damage}} Hasar 3.5 → 7", -- Isaac's Head
+	["5.350.57"] = "{{Damage}} Hasar 3.5 → 7", -- ???'s Soul
+	["5.350.142"] = "Ruh alevleri iki kat hasar verir", -- Beth's Faith
+	["5.350.176"] = "Pıhtılar iki kat hasar verir", -- Lil Clot
+	["5.350.182"] = "Ruh alevleri iki kat hasar verir", -- Beth's Essence
+	["5.350.186"] = "Çekirgeler %25 fazla hasar verir", -- Apollyon's Best Friend
+	["Lilith"] = "Karabasan iki kat hasar verir",
+	["No Effect"] = "{1} buna etki etmez",
+	["Tainted Lilith"] = "Gello'nun gözyaşları iki kat hasar verir",
+}
+EID.descriptions[languageCode].BFFSSynergies = EID.descriptions[languageCode].BFFSSynergies or {}
+EID:updateDescriptionsViaTable(BFFSSynergies, EID.descriptions[languageCode].BFFSSynergies)
 
 ---------- Trinkets ----------
-
-local repTrinkets={
-	[1] = {"1", "Yutulmuş Para", "Hasar aldığında 1 altın düşürür#Keeper ile oynarsan 0-1"}, -- Swallowed Penny
-	[10] = {"10", "Kıvrılan Solucan", "Gözyaşları dalgalar halinde ilerler#↑ +0.4 Gözyaşı#Hayalet gözyaşları verir"}, -- Wiggle Worm
-	[11] = {"11", "Yüzük Solucan", "Gözyaşları spiral halinde çok hızlı ilerler#Hayalet gözyaşları verir"}, -- Ring Worm
-	[15] = {"15", "Şanslı Taş", "33% şans ile taş kırınca altın düşürür"},-- Lucky Rock
-	[24] = {"24", "Göt Parası", "Altın toplarken osurur#Osuruklar düşmanı ittirip zehirler"}, -- Butt Penny
-	[26] = {"26", "Çengel Solucan", "Gözyaşları açısal hareketlerle ilerler#↑ +1.5 Menzil#Hayalet gözyaşları verir"}, -- Hook Worm
-	[32] = {"32", "Özgürlük Şapkası", "Her odada rastgele mantar efekti"}, -- Liberty Cap
-	[33] = {"33", "Göbek Bağı", "Odaya yarım kırmızı kalp veya daha azı ile girince, little Steven arkadaşı verir#Hasar alınca yüksek şans ile Gemini arkadaşını çıkartır"}, -- Umbilical Cord
-	[48] = {"48", "Kayıp Sagya", "Hasar alındığında, odadaki tüm düşmanlara hasar verme şansı#Siyah kalp ve {{Collectible35}} Necronomicon-benzeri efektler iki katı hasar verir"}, -- A Missing Page
-	[49] = {"49", "Kanlı Para", "25% şans ile altın toplarken yarım kalp düşürür"}, -- Bloody Penny
-	[50] = {"50", "Yanık Para", "25% şans ile altın toplarken bomba düşürür"}, -- Burnt Penny
-	[51] = {"51", "Düz Para", "25% şans ile altın toplarken anahtar düşürür"}, -- Flat Penny
-	[65] = {"65", "Bağırsak Solucanı", "↑ +3 Menzil"}, -- Tape Worm
-	[66] = {"66", "Tembel Solucan", "↓ -0.5 Atış hızı eksilir#↑ +2 Gözyaşı yüksekliği"}, -- Lazy Worm
-	[69] = {"69", "Solmuş Polaroid", "Rastgele oyuncuya kamuflaj verir#Düşmanların kafasını karıştırır#\"Home\" katına giden kapıyı açmak için kullanılabilir"}, -- Faded Polaroid
-	[80] = {"80", "Siyah Tüy", "Tutulan her şeytan itemi için ↑ +0.5 Hasar"}, -- Black Feather
-	[92] = {"92", "Çatlak Taç", "İtemlerinin ↑ Özellik artışı artık 20% daha efektif"}, -- Cracked Crown
-	[96] = {"96", "Ouroboros Solucanı", "Gözyaşları hızlıca spiral halinde ilerler#Hayalet gözyaşı#↑ +1.5 Menzil"}, -- Ouroboros Worm
-	[101] = {"101", "Sönmüş Ampül", "!!! Şarjı boş bir aktif item tutartken:#↑ +1.5 hasar#↑ +0.5 Speed#↑ +1.5 Range#↑ +0.5 Tears#↑ +0.3 Shot Speed#↑ +2 Luck"},
-	[110] = {"110", "Gümüş Dolar", "Dükkanlar artık {{Shop}} The Womb ve Corpse katlarında da çıkar"},
-	[111] = {"111", "Kanlı Taç", "Hazine odaları {{TreasureRoom}} The Womb ve Corpse katında da çıkar"}, -- Bloody Crown
-	[119] = {"119", "Kök Hücre", "Sonraki kata girerken canını maximum kırmızı canının 50%sine ayarlar#Eğer canın bundan yüksek ise, yarım kırmızı kalp iyileştirir"}, -- Stem Cell
-	[128] = {"128", "Parmak Kemiği", "5% şans ile hasar alınca kemik kalbi verir"}, -- Finger Bone
-	[129] = {"129", "Akide Şekeri", "Diş gözyaşı atma şansı"}, --  Jawbreaker
-	[130] = {"130", "Çiğnenmiş Kalem", "Yavaşlatma gözyaşı atma şansı"}, --  Chewed Pen
-	[131] = {"131", "Kutsanmış Para", "Altın toplarken yarım Ruh Kalbi düşürme şansı"}, --  Blessed Penny
-	[132] = {"132", "Kırık Şırınga", "Oda için rastgele şırınga efekti alma şansı"}, --  Broken Syringe
-	[133] = {"133", "Kısa Fitil", "Bırakılan bombalar daha hızlı patlar"}, --  Short Fuse
-	[134] = {"134", "Dev Fasülye", "Osuruk boyutunu büyütür"}, --  Gigante Bean
-	[135] = {"135", "Çakmak", "Odaya girildiğinde düşmanları yakma şansı"}, --  A Lighter
-	[136] = {"136", "Kırık Kilit", "Kapılar, anahtar blokları ve altın kasalar patlamayla açılabilir#Home kapısını açabilir"}, --  Broken Padlock
-	[137] = {"137", "Mitoz", "Yeni kata girerken, diğer kattan 4e kadar alınmayan pickuplar başlangıç odasında belirir"}, --  Myosotis
-	[138] = {"138", "'M", "Aktif itemi kullanmak değişmesine sebep olur"}, --  'M
-	[139] = {"139", "Gözyaşı Rozeti", "Şans-bazlı gözyaşı efektleri daha fazla oluşur"}, --  Teardrop Charm
-	[140] = {"140", "Sodom Elması", "Kırmızı kalp toplamak onları mavi örümceğe çevirebilie#Full can iken bile çalışır#Efekt iyileşme için kullanılabilecek kalpleri kullanabilir"}, --  Apple of Sodom
-	[141] = {"141", "Unutulmuş Ninni", "Arkadaşların atış sıklığını arttırır"}, --  Forgotten Lullaby
-	[142] = {"142", "Beth'in Kaderi", "Her katın başında, 4 Book of Virtues {{Collectible584}} wispi çıkartır"}, --  Beth's Faith
-	[143] = {"143", "Eski Kapasitör", "Aktif itemin şarj olmasını engeller#Odayı temizlerken küçük pil çıkarma şansı"}, --  Old Capacitor
-	[144] = {"144", "Beyin Solucanı", "Gözyaşkarı 90 derece döner ve ıskalanan düşmanları vurur"}, --  Brain Worm
-	[145] = {"145", "Mükemmellik", "↑ +10 Şans#Hasar aldığında kendini yok eder"}, --  Perfection
-	[146] = {"146", "Şeytanın Tacı", "Hazine odaları {{TreasureRoom}} artık şeytan tekliflerine sahip olur"}, --  Devil's Crown
-	[147] = {"147", "Şarjlı Para", "Altın toplamarken itemin şarjını doldurma şansı"}, --  Charged Penny
-	[148] = {"148", "Arkadaşlık Kolyesi", "Arkadaşların Isaac etrafında dönmesini sağlar"}, --  Friendship Necklace
-	[149] = {"149", "Panik Butonu", "Hasar aldığında aktif itemini aktive eder"}, --  Panic Button
-	[150] = {"150", "Mavi Anahtar", "Anahtar gerektiren bir odaya girmek seni Hush alanına benzer bir odaya götürür#Oda iki oda arası gibi davranır"}, --  Blue Key
-	[151] = {"151", "Düz Törpü", "Dikenlerin geri girmesini sağlar ve onları zararsız yapar#Lanet odası {{CursedRoom}} kapılarını, mimikleri ve herhangi diken engellerini de etkiler"}, --  Flat File
-	[152] = {"152", "Teleskop Lensi", "İkinci bir Planetarium odasının çıkmasını sağlar#Planetariumlar artık The Womb içinde de çıkabilir"}, --  Telescope Lens
-	[153] = {"153", "Annenin Kolyesi", "Her oda, farklı bir Anne iteminin efektini sağlar"}, --  Mom's Lock
-	[154] = {"154", "Zar Kesesi", "Yeni bir odaya girildiğinde, geçici bir zat kullanılabilir itemi verir#Çıkarken zar yok olur#2 kulllanılabilir itemin tutulabilmesini"}, --  Dice Bag
-	[155] = {"155", "Kutsal Taç", "Cathedral katında bir Hazine Odası {{TreasureRoom}} ve Dükkan {{Shop}} oluşmasını sağlar"}, --  Holy Crown
-	[156] = {"156", "Annenin Öpücüğü", "Bir kalp konteynırı verir#Keeper dahil"}, --  Mother's Kiss
-	[157] = {"157", "Yırtık Kart", "Her 15 atışta bir, Ipecac {{Collectible149}} + My Reflection {{Collectible5}} efekti ve çok yüksek bir menzil ile gözyaşı atar"}, --  Torn Card
-	[158] = {"158", "Yırtık Cep", "Hasar alındığında, Isaac bütün pickuplarını düşürür#(İstisna: Kalpler, Kartlar, Haplar, Runelar)"}, --  Torn Pocket
-	[159] = {"159", "Altın Yaldızlı Anahtar", "+1 anahtar#Bütün kasaları kilitli kasalarla depiştirir#Bütün kilitli kasalar ekstradan kartlar, haplar veya trinketlar muhafaza eder#İstisna: Mega Kasa, Eski Kasa"}, --  Gilded Key
-	[160] = {"160", "Şanslı Kese", "Yeni kata girerken Grab çantası"}, --  Lucky Sack
-	[161] = {"161", "Ahlaksız Taç", "Sheol katında Hazine Odası {{TreasureRoom}} ve Dükkan {{Shop}} çıkmasını sağlar"}, --  Wicked Crown
-	[162] = {"162", "Azazel'in vuruşu", "Yeni odaya girdiğinde Azazele dönüşme şansı"}, --  Azazel's Stump
-	[163] = {"163", "Bokluş", "Oda temizlendiğinde 2 arkadaş küçük bok yaratır"}, --  Dingle Berry
-	[164] = {"164", "Halka Şapka", "Her koyulan bomba için 2 ekstra bomba verir"}, --  Ring Cap
-	[165] = {"165", "NAH!", "Womb ve ilerisinde, her düşen pickupı değiştirir#Bomba and Kalpler en yaygınıdır"}, --  Nuh Uh!
-	[166] = {"166", "Heykel Kili", "Her oda için rastgele pasıf item efekti verir"}, --  Modeling Clay
-	[167] = {"167", "Cilalı Kemik", "Oda temizlendiğinde arkadaş Bony çıkarma şansı"}, --  Polished Bone
-	[168] = {"168", "Boş Kalp", "Kata girerken +1 kemik kalp konteynırı"}, --  Hollow Heart
-	[169] = {"169", "Çocuk Çizimi", "Elde iken, Guppy transformasyonuna sayılır"}, --  Kid's Drawing
-	[170] = {"170", "Kristal Anahtar", "Her oda temizlediğinde Red Key {{Collectible580}} odası oluşturma şansı"}, --  Crystal Key
-	[171] = {"171", "Keeper'ın Pazarlığı", "Şeytan anlaşmaları kalp yerine altın kullanır"}, --  Keeper's Bargain
-	[172] = {"172", "Lanetli Para", "Altın toplarken rastgele bir odaya ışınlan#Gizli odalara ışınlanabilir"}, --  Cursed Penny
-	[173] = {"173", "Senin Ruhun", "{{Warning}} TEK KULLANIM {{Warning}}#Kalp kaybetmeden şeytan anlaşması yapmak için kullanılabilir"}, --  Your Soul
-	[174] = {"174", "Sayı Mıknatısı", "+10% Şeytan anlaşması şansı"}, --  Number Magnet
-	[175] = {"175", "Tuhaf Anahtar", "Hush dövüşüne açılan yolu açma şansı, oyun süresine bakılmaksızın#Pandora's Box {{Collectible297}} kullanılırken rastgele havuzlardan 6 item çıkartır"}, --  Strange Key
-	[176] = {"176", "Minik Kan Pıhtısı", "Kan birikmesi arkadaşı çıkartır, Isaac'in hareketlerini ve atış yönünü taklit eder"}, --  Lil Clot
-	[177] = {"177", "Geçici Dövme", "Challenge odası veya Boss challenge odası tamamlandığında ödül çıkartır"}, --  Temporary Tattoo
-	[178] = {"178", "Yutulmuş M80", "Oyuncu hasar aldığında patlar"}, --  Swallowed M80
-	[179] = {"179", "RC Kumanda", "Arkadaşların hareketleri oyuncu tarafından kontrol edilir"}, --  RC Remote
-	[180] = {"180", "Bulunmuş Ruh", "Isaac'in hareketlerini takip edip hayalet gözayşı atan arkadaş#Aynı gözyaşı ve efektlere sahip olur"}, --  Found Soul
-	[181] = {"181", "Ek Paket", "Aktif item kullanıldığında rastgele başka bir aktif item efektini de taklit eder"}, --  Expansion Pack
-	[182] = {"182", "Beth'in özü", "Katta bir, hasar alındığında wisp {{Collectible584}} yaratır ve dokunulmazlık verir#Melek odasında girildiğinde 5 wisp yaratır#Dılencilere ödeme yapılırken wisp oluşturur"}, --  Beth's Essence
-	[183] = {"183", "İkizler", "Her oda:#Arkadaş yokken: Brother Bobby {{Collectible8}} ve/veya Sister Maggy {{Collectible67}} verme şansı#Arkadaş varken: arkadaşı kopyalama şansı"}, --  The Twins
-	[184] = {"184", "Evlatlık Kağıtları", "Dükkanlar arkadaş satabilir#Arkadaşlar her zaman indirimde olur"}, --  Adoption Papers
-	[185] = {"185", "Çekirge Ayağı", "Düşman öldürürken rastgele bir locust oluşturma şansı"}, --  Cricket Leg
-	[186] = {"186", "Apollyon'un En İyi Arkadaşı", "{{Throwable}} {{ColorOrange}}Atılabilir{{CR}} (ateş tuşuna çift bas)#Nişan alıp ateş edebileceğin bir atak sineği verir"}, --  Apollyon's Best Friend
-	[187] = {"187", "Kırık Gözlük", "33% şans ile item odalarına ekstra kör item ekler#Alternatif katlardaki kör itemleri gösterir"}, --  Broken Glasses
-	[188] = {"188", "Buz Küpü", "Odaya girdiğinde düşmanı buz yapma şansı"}, --  Ice Cube
-	[189] = {"189", "Baphometin İmzası", "Düşman öldürüldüğünde 1 saniyelik kalkan aktive eder"}, --  Sigil of Baphomet
+local trinkets = {
+	[1] = {"1", "Yutulmuş Kuruş", "{{Coin}} Hasar aldığında 1 para düşer"}, -- Swallowed Penny
+	[2] = {"2", "Taşlaşmış Kaka", "Kırdığın kakalardan %50 ihtimalle ganimet çıkar"}, -- Petrified Poop
+	[3] = {"3", "AAA Pil", "{{Battery}} Aktif eşyanın son şarjı kendiliğinden dolar"}, -- AAA Battery
+	[4] = {"4", "Bozuk Kumanda", "Aktif eşyanı her kullandığında Işınlan! da çalışır"}, -- Broken Remote
+	[5] = {"5", "Mor Kalp", "Şampiyon düşmanlar 2 kat daha sık çıkar"}, -- Purple Heart
+	[6] = {"6", "Kırık Mıknatıs", "Paraları kendine çekersin"}, -- Broken Magnet
+	[7] = {"7", "Tespih Tanesi", "{{AngelChance}} Melek odası şansı %50 artar#{{Collectible33}} İncil dükkan ve kütüphanelerde daha sık çıkar"}, -- Rosary Bead
+	[8] = {"8", "Kartuş", "Hasar aldığında %5 ihtimalle Gamekid etkisi kazanırsın#{{Luck}} 38 şansta %100"}, -- Cartridge
+	[9] = {"9", "Nabız Solucanı", "Gözyaşların sürekli büyüyüp küçülür"}, -- Pulse Worm
+	[10] = {"10", "Kıvrım Solucanı", "↑ {{Tears}} +0.4 Atış Hızı#Dalgalı ve hayalet gözyaşları kazanırsın"}, -- Wiggle Worm
+	[11] = {"11", "Halka Solucan", "↑ {{Tears}} +0.4 Atış Hızı#Halkalar çizen hayalet gözyaşları kazanırsın"}, -- Ring Worm
+	[12] = {"12", "Yassı Solucan", "Gözyaşların %50 genişler ve düşmanları daha çok iter"}, -- Flat Worm
+	[13] = {"13", "Hediye Çeki", "{{Shop}} Dükkandaki bir sonraki alışverişin bedava#Kullanınca kaybolur"}, -- Store Credit
+	[14] = {"14", "Nasır", "Dikenlerden ve zararlı birikintilerden hasar almazsın"}, -- Callus
+	[15] = {"15", "Şanslı Taş", "{{Coin}} Kırdığın kayalardan %33 ihtimalle 1 para çıkar"}, -- Lucky Rock
+	[16] = {"16", "Annemin Ayak Tırnağı", "Her 20 saniyede Anne'nin ayağı odada rastgele bir yere basar"}, -- Mom's Toenail
+	[17] = {"17", "Siyah Ruj", "Kötülük arttı#{{BlackHeart}} Siyah kalp çıkma ihtimali %10 artar"}, -- Black Lipstick
+	[18] = {"18", "İncil Broşürü", "İnanç arttı#Ebedi kalp çıkma ihtimali %3 artar"}, -- Bible Tract
+	[19] = {"19", "Ataş", "{{Chest}} Kilitli sandıkları anahtarsız açarsın"}, -- Paper Clip
+	[20] = {"20", "Maymun Pençesi", "{{BlackHeart}} Canın yarım kalbe düştüğünde 1 siyah kalp düşer#3 kullanımdan sonra yok olur"}, -- Monkey Paw
+	[21] = {"21", "Gizemli Kağıt", "Hasar aldığında Polaroid, Negatif, Kayıp İlanı ya da Kayıp Sayfa etkisi kazanırsın"}, -- Mysterious Paper
+	[22] = {"22", "Daemon'un Kuyruğu", "Kötülük arttı#{{Key}} Kalplerin %80'i anahtara, kalanı siyah kalbe dönüşür"}, -- Daemon's Tail
+	[23] = {"23", "Kayıp İlanı", "{{Player10}} Öldüğünde The Lost olarak dirilirsin"}, -- Missing Poster
+	[24] = {"24", "Popo Kuruşu", "Para aldığında osurursun#{{Coin}} Kakalardan para çıkma ihtimali %20 artar"}, -- Butt Penny
+	[25] = {"25", "Gizemli Şeker", "Her 30 saniyede bir osurur ya da kaka yaparsın"}, -- Mysterious Candy
+	[26] = {"26", "Kancalı Solucan", "↑ {{Tears}} +0.4 Atış Hızı#↑ {{Range}} +1.5 Menzil#Gözyaşların köşeli bir yol çizer"}, -- Hook Worm
+	[27] = {"27", "Kırbaç Solucanı", "↑ {{Shotspeed}} +0.5 Gözyaşı Hızı"}, -- Whip Worm
+	[28] = {"28", "Kırık Ankh", "Öldüğünde %22 ihtimalle ??? olarak dirilirsin"}, -- Broken Ankh
+	[29] = {"29", "Balık Kafası", "Hasar aldığında 1 mavi sinek verir"}, -- Fish Head
+	[30] = {"30", "Kırmızı Göz", "{{Poison}} %10 ihtimalle zehirli gözyaşı atarsın#{{Luck}} 18 şansta %100"}, -- Pinky Eye
+	[31] = {"31", "Raptiye", "%10 ihtimalle delici ve hayalet gözyaşı atarsın#{{Luck}} 18 şansta %100"}, -- Push Pin
+	[32] = {"32", "Halüsinojen Mantar", "Her odada %25 ihtimalle rastgele bir mantar eşyasının etkisini alırsın"}, -- Liberty Cap
+	[33] = {"33", "Göbek Kordonu", "{{Heart}} Odaya en fazla yarım kırmızı kalple girersen Minik Steven yanında belirir#Hasar aldığında %30 ihtimalle oda boyunca İkizler dostunu kazanırsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Umbilical Cord
+	[34] = {"34", "Çocuğun Kalbi", "{{Heart}} Oda ödülü olarak kırmızı kalp çıkma ihtimali %10 artar#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 kırmızı kalp daha çıkar"}, -- Child's Heart
+	[35] = {"35", "Kıvrık Boynuz", "↑ {{Damage}} +2 Hasar"}, -- Curved Horn
+	[36] = {"36", "Paslı Anahtar", "{{Key}} Oda ödülü olarak anahtar çıkma ihtimali %10 artar#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 anahtar daha çıkar"}, -- Rusted Key
+	[37] = {"37", "Keçi Toynağı", "↑ {{Speed}} +0.15 Hız"}, -- Goat Hoof
+	[38] = {"38", "Annemin İncisi", "{{SoulHeart}} Ruh kalbi, siyah kalp ve kemik kalp çıkma ihtimali %10 artar"}, -- Mom's Pearl
+	[39] = {"39", "Kanser", "↑ {{Tears}} +1 Atış Hızı"}, -- Cancer
+	[40] = {"40", "Kırmızı Yama", "Hasar aldığında %20 ihtimalle oda boyunca:#↑ {{Damage}} +1.8 Hasar#{{Luck}} 8 şansta %100"}, -- Red Patch
+	[41] = {"41", "Kibrit Çöpü", "{{Bomb}} Oda ödülü olarak bomba çıkma ihtimali %10 artar#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 bomba daha çıkar#Kene'yi üstünden söker"}, -- Match Stick
+	[42] = {"42", "Şanslı Ayak Parmağı", "↑ {{Luck}} +1 Şans#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 ganimet daha çıkar"}, -- Lucky Toe
+	[43] = {"43", "Lanetli Kafatası", "Canın yarım kalbe düştüğünde rastgele bir odaya ışınlanırsın"}, -- Cursed Skull
+	[44] = {"44", "Emniyet Kapağı", "{{Pill}} Oda ödülü olarak hap çıkma ihtimali %10 artar#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 hap daha çıkar"}, -- Safety Cap
+	[45] = {"45", "Maça Ası", "{{Card}} Oda ödülü olarak kart çıkma ihtimali %10 artar#{{Chest}} Sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 kart daha çıkar"}, -- Ace of Spades
+	[46] = {"46", "Isaac'in Çatalı", "Oda temizlendiğinde %10 ihtimalle yarım kırmızı kalbin dolar#{{Luck}} 18 şansta %100"}, -- Isaac's Fork
+	[47] = {"47", "", "<Item does not exist>"},
+	[48] = {"48", "Kayıp Sayfa", "{{Damage}} Hasar aldığında %5 ihtimalle odadaki tüm düşmanlara 80 hasar verirsin#{{BlackHeart}} Necronomicon, siyah kalpler ve Kuru Bebek'in hasarını da bu seviyeye çıkarır#{{Luck}} 60 şansta %50"}, -- A Missing Page
+	[49] = {"49", "Kanlı Kuruş", "{{Heart}} Para aldığında %25 ihtimalle kırmızı kalp düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Bloody Penny
+	[50] = {"50", "Yanık Kuruş", "{{Bomb}} Para aldığında %25 ihtimalle bomba düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Burnt Penny
+	[51] = {"51", "Yassı Kuruş", "{{Key}} Para aldığında %25 ihtimalle anahtar düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Flat Penny
+	[52] = {"52", "Sahte Kuruş", "{{Coin}} Para aldığında %50 ihtimalle fazladan 1 para kazanırsın"}, -- Counterfeit Penny
+	[53] = {"53", "Kene", "{{BossRoom}} Boss odasına girdiğinde 1 kırmızı kalbin dolar ve bossun canı %15 azalır#{{Warning}} Dikkat: üstünden yalnızca {{Trinket41}} Kibrit Çöpü ile ya da yutunca çıkar"}, -- Tick
+	[54] = {"54", "Isaac'in Kafası", "Delici gözyaşları atan bir dost#{{Damage}} 3.5 hasar verir"}, -- Isaac's Head
+	[55] = {"55", "Maggy'nin İnancı", "Her katın başında 1 ebedi kalp verir"}, -- Maggy's Faith
+	[56] = {"56", "Judas'ın Dili", "{{DevilRoom}} 2 kalplik şeytan anlaşmaları 1 kalbe iner"}, -- Judas' Tongue
+	[57] = {"57", "???'nin Ruhu", "Güdümlü ve hayalet gözyaşları atan bir dost"}, -- ???'s Soul
+	[58] = {"58", "Samson'un Tutamı", "Düşman öldürdüğünde %6.66 ihtimalle oda boyunca hasarın 0.5 artar#{{Luck}} 10 şansta %100"}, -- Samson's Lock
+	[59] = {"59", "Cain'in Gözü", "Kat başında %25 ihtimalle özel odaları haritada gösterir#{{Luck}} 3 şansta %100"}, -- Cain's Eye
+	[60] = {"60", "Eve'in Kuş Ayağı", "Öldürdüğün düşmanlardan %5 ihtimalle Ölü Kuş çıkar#{{Luck}} 8 şansta %100"}, -- Eve's Bird Foot
+	[61] = {"61", "Sol El", "{{Chest}} Tüm sandıklar kırmızı sandığa dönüşür"}, -- The Left Hand
+	[62] = {"62", "Parlak Taş", "İşaretli kayalar ve altında gizli geçit olan kayalar ara sıra parlar"}, -- Shiny Rock
+	[63] = {"63", "Emniyet Makası", "{{Bomb}} Trol bombalar alınabilir bombalara dönüşür"}, -- Safety Scissors
+	[64] = {"64", "Gökkuşağı Solucanı", "Gözyaşların birkaç saniyede bir farklı bir solucan etkisi alır"}, -- Rainbow Worm
+	[65] = {"65", "Şerit Solucan", "↑ {{Range}} +3 Menzil"}, -- Tape Worm
+	[66] = {"66", "Tembel Solucan", "↓ {{Shotspeed}} -0.5 Gözyaşı Hızı"}, -- Lazy Worm
+	[67] = {"67", "Çatlak Zar", "Hasar aldığında %50 ihtimalle D6, D8, D10, D12 ya da D20 etkisi çalışır"}, -- Cracked Dice
+	[68] = {"68", "Süper Mıknatıs", "Düşmanları ve ganimetleri yavaşça kendine çekersin"}, -- Super Magnet
+	[69] = {"69", "Solmuş Polaroid", "Ara sıra birkaç saniyeliğine gizlenirsin ve düşmanların kafası karışır#Garip Kapı'yı açar"}, -- Faded Polaroid
+	[70] = {"70", "Bit", "Savaş sırasında ara sıra 1 mavi örümcek çıkar"}, -- Louse
+	[71] = {"71", "Bob'un Mesanesi", "{{Bomb}} Bombaların küçük bir zararlı birikinti bırakır"}, -- Bob's Bladder
+	[72] = {"72", "Saat Pili", "Küçük pil daha sık çıkar#{{Battery}} Oda temizlendiğinde %5 ihtimalle aktif eşyan 1 şarj daha dolar"}, -- Watch Battery
+	[73] = {"73", "Fünye", "{{Bomb}} Patlayan bombalarından %10 ihtimalle yeni bir bomba düşer"}, -- Blasting Cap
+	[74] = {"74", "Direk Dedektörü", "Kırdığın kayaların altından gizli geçit çıkma ihtimali %0.5 artar"}, -- Stud Finder
+	[75] = {"75", "Hata", "{{Trinket}} Her odada rastgele bir ziynetin etkisini alırsın"}, -- Error
+	[76] = {"76", "Poker Fişi", "{{Chest}} Sandıklar %50 ihtimalle daha çok ganimet verir, %50 ihtimalle yalnızca bir sinek çıkarır"}, -- Poker Chip
+	[77] = {"77", "Su Toplaması", "Gözyaşların düşmanları daha çok iter"}, -- Blister
+	[78] = {"78", "Saniye İbresi", "{{Poison}} Düşmanlara verdiğin zehir, korku, yavaşlatma gibi etkiler daha uzun sürer"}, -- Second Hand
+	[79] = {"79", "Sonsuz İsimsiz", "{{Card}} Kullandığın kart, hap ya da rünün %25 ihtimalle bir kopyası düşer"}, -- Endless Nameless
+	[80] = {"80", "Kara Tüy", "Taşıdığın her kötücül eşya hasarını artırır"}, -- Black Feather
+	[81] = {"81", "Kör Öfke", "Hasar aldıktan sonraki dokunulmazlık süren iki kat uzar"}, -- Blind Rage
+	[82] = {"82", "Altın At Nalı", "Hazine odalarında %15 ihtimalle 2 eşya çıkar, birini seçersin"}, -- Golden Horse Shoe
+	[83] = {"83", "Dükkan Anahtarı", "{{Shop}} Dükkanlara anahtarsız girersin"}, -- Store Key
+	[84] = {"84", "Açgözlü'nün Kaburgası", "{{Shop}} Dükkanlarda ve gizli odalarda Açgözlü çıkmaz#{{Coin}} Oda ödüllerinde para artar, kalp azalır"}, -- Rib of Greed
+	[85] = {"85", "Karma", "{{DonationMachine}} Bağış makinesine para verince %33 ihtimalle:#{{HealingRed}} 1 kalbin dolar (%40)#{{Coin}} 1 para kazanırsın (%40)#{{Luck}} +1 şans kazanırsın (%15)#{{Beggar}} Bir dilenci çıkar (%5)"}, -- Karma
+	[86] = {"86", "Mini Larva", "Kırdığın her kakadan 1 mavi sinek çıkar"}, -- Lil Larva
+	[87] = {"87", "Annemin Madalyonu", "{{Key}} Anahtar kullandığında yarım kırmızı kalbin dolar#{{Heart}} Yarım kırmızı kalpler tam kalbe dönüşür"}, -- Mom's Locket
+	[88] = {"88", "HAYIR!", "Aktif eşyalar artık çıkmaz"}, -- NO!
+	[89] = {"89", "Çocuk Tasması", "Dostların sana daha yakın durur"}, -- Child Leash
+	[90] = {"90", "Kahverengi Mantar", "{{Damage}} Kakalar kırıldığında patlar ve 100 hasar verir"}, -- Brown Cap
+	[91] = {"91", "Mekonyum", "Kakalar %33 ihtimalle siyah kakaya dönüşür#{{BlackHeart}} Siyah kakalardan %5 ihtimalle siyah kalp çıkar"}, -- Meconium
+	[92] = {"92", "Çatlak Taç", "Başlangıç değerinin üstündeki her özelliğin fazlası %20 daha artar#↑ Şunları aşan özelliklerin 1.2 katına çıkar:#{{Speed}} 1 Hız, {{Tears}} 2.73 Atış Hızı, {{Damage}} 3.5 Hasar#{{Range}} 6.5 Menzil, {{Shotspeed}} 1 Gözyaşı Hızı"}, -- Cracked Crown
+	[93] = {"93", "Kullanılmış Bebek Bezi", "Her odada %15 ihtimalle bütün sinekler dostun olur"}, -- Used Diaper
+	[94] = {"94", "Balık Kuyruğu", "Çıkan mavi sinek ve çekirgeler ikiye katlanır"}, -- Fish Tail
+	[95] = {"95", "Kara Diş", "{{Poison}} %3 ihtimalle 2 kat hasar veren zehirli bir diş atarsın#{{Luck}} 32 şansta %100"}, -- Black Tooth
+	[96] = {"96", "Ouroboros Solucanı", "↑ {{Tears}} +0.4 Atış Hızı#↑ {{Range}} +1.5 Menzil#Geniş sarmallar çizen hayalet gözyaşları kazanırsın#Bazen güdümlü de olurlar"}, -- Ouroboros Worm
+	[97] = {"97", "Bademcik", "12-20 kez hasar aldığında mermileri engelleyen bir bademcik dostu çıkar#İkinci bademcikten sonra yok olur"}, -- Tonsil
+	[98] = {"98", "Sümük", "%10 ihtimalle düşmana yapışıp 10 saniye hasar veren sümük atarsın#Sümük %50 ihtimalle güdümlüdür"}, -- Nose Goblin
+	[99] = {"99", "Süper Top", "%10 ihtimalle seken gözyaşı atarsın"}, -- Super Ball
+	[100] = {"100", "Parlak Ampul", "↑ {{Speed}} +0.25 Hız#↑ {{Tears}} +0.2 Atış Hızı#↑ {{Damage}} +0.5 Hasar#↑ {{Range}} +0.75 Menzil#↑ {{Shotspeed}} +0.1 Gözyaşı Hızı#↑ {{Luck}} +1 Şans#Aktif eşyan tamamen doluyken tüm özelliklerin artar"}, -- Vibrant Bulb
+	[101] = {"101", "Sönük Ampul", "↑ {{Speed}} +0.5 Hız#↑ {{Tears}} +0.5 Atış Hızı#↑ {{Damage}} +1.5 Hasar#↑ {{Range}} +1.5 Menzil#↑ {{Shotspeed}} +0.3 Gözyaşı Hızı#↑ {{Luck}} +2 Şans#Aktif eşyan tamamen boşken tüm özelliklerin artar"}, -- Dim Bulb
+	[102] = {"102", "Parçalanmış Kart", "{{SecretRoom}} Her katta fazladan 1 gizli oda oluşur"}, -- Fragmented Card
+	[103] = {"103", "Eşitlik!", "{{Coin}} Para, {{Bomb}} bomba ve {{Key}} anahtar sayın eşitken tekli ganimetler çiftli olur"}, -- Equality!
+	[104] = {"104", "Lades Kemiği", "Hasar aldığında %2 ihtimalle kırılır ve bir kaide eşya verir"}, -- Wish Bone
+	[105] = {"105", "Öğle Yemeği Torbası", "{{Collectible22}} Hasar aldığında %2 ihtimalle yırtılır ve Öğle Yemeği verir"}, -- Bag Lunch
+	[106] = {"106", "Kayıp Tıpa", "Yere bıraktığın birikintiler büyür"}, -- Lost Cork
+	[107] = {"107", "Karga Kalbi", "{{Heart}} Hasar aldığında önce kırmızı kalplerin gider"}, -- Crow Heart
+	[108] = {"108", "Ceviz", "{{Coin}} Patlamadan hasar aldığında %33 ihtimalle kırılır ve 1 para, 1 anahtar, 1 ziynet düşürür"}, -- Walnut
+	[109] = {"109", "Koli Bandı", "Dostların sana göre olduğu yerde sabit kalır"}, -- Duct Tape
+	[110] = {"110", "Gümüş Dolar", "{{Shop}} Rahim ve Ceset'te de dükkan çıkar"}, -- Silver Dollar
+	[111] = {"111", "Kanlı Taç", "{{TreasureRoom}} Rahim ve Ceset'te de hazine odası çıkar"}, -- Bloody Crown
+	[112] = {"112", "Kazanmak İçin Öde", "Hazine odalarında her zaman bir stok yenileme makinesi çıkar"}, -- Pay To Win
+	[113] = {"113", "Savaş Çekirgesi", "Düşmanlı bir odaya girdiğinde 1 patlayan çekirge çıkar"}, -- Locust of War
+	[114] = {"114", "Salgın Çekirgesi", "{{Poison}} Düşmanlı bir odaya girdiğinde 1 zehirleyen çekirge çıkar"}, -- Locust of Pestilence
+	[115] = {"115", "Kıtlık Çekirgesi", "{{Slow}} Düşmanlı bir odaya girdiğinde 1 yavaşlatan çekirge çıkar"}, -- Locust of Famine
+	[116] = {"116", "Ölüm Çekirgesi", "Düşmanlı bir odaya girdiğinde çok hasar veren 1 çekirge çıkar"}, -- Locust of Death
+	[117] = {"117", "Fetih Çekirgesi", "Düşmanlı bir odaya girdiğinde 1-4 beyaz çekirge çıkar"}, -- Locust of Conquest
+	[118] = {"118", "Yarasa Kanadı", "Düşman öldürdüğünde %5 ihtimalle oda boyunca uçarsın"}, -- Bat Wing
+	[119] = {"119", "Kök Hücre", "{{Heart}} Yeni katta boş kırmızı kalplerinin yarısı dolar"}, -- Stem Cell
+	[120] = {"120", "Saç Tokası", "{{BossRoom}} Boss odasına girdiğinde aktif eşyan tamamen dolar"}, -- Hairpin
+	[121] = {"121", "Tahta Haç", "Her katta aldığın ilk darbeyi engeller"}, -- Wooden Cross
+	[122] = {"122", "Tereyağı!", "Kullandığın aktif eşya yere düşer#Hasar aldığında %2 ihtimalle bir pasif eşyan yere düşer"}, -- Butter!
+	[123] = {"123", "Telkari Tüy", "{{Key}} Melekler anahtar parçası yerine melek odası eşyası düşürür"}, -- Filigree Feather
+	[124] = {"124", "Kapı Tamponu", "Odaya girdiğin kapı arkandan kapanmaz"}, -- Door Stop
+	[125] = {"125", "Uzatma Kablosu", "Dostlarınla aranda 6 hasar veren elektrik akar"}, -- Extension Cord
+	[126] = {"126", "Çürük Kuruş", "Para aldığında 1 mavi sinek verir"}, -- Rotten Penny
+	[127] = {"127", "Bebek Bükücü", "Dostların güdümlü gözyaşları kazanır"}, -- Baby-Bender
+	[128] = {"128", "Parmak Kemiği", "Hasar aldığında %4 ihtimalle 1 kemik kalp kazanırsın"}, -- Finger Bone
+	[129] = {"129", "Taş Şeker", "%10 ihtimalle 3.2 kat hasar veren bir diş atarsın#{{Luck}} 9 şansta %100"}, -- Jawbreaker
+	[130] = {"130", "Çiğnenmiş Kalem", "{{Slow}} %10 ihtimalle yavaşlatan gözyaşı atarsın#{{Luck}} 18 şansta %100"}, -- Chewed Pen
+	[131] = {"131", "Kutsanmış Kuruş", "{{SoulHeart}} Para aldığında bazen yarım ruh kalbi düşer#Kuruş %17, çift kuruş %30, beşlik %60, onluk %83"}, -- Blessed Penny
+	[132] = {"132", "Kırık Şırınga", "Her odada %25 ihtimalle rastgele bir şırınganın etkisini alırsın"}, -- Broken Syringe
+	[133] = {"133", "Kısa Fitil", "{{Bomb}} Bombaların daha çabuk patlar"}, -- Short Fuse
+	[134] = {"134", "Devasa Fasulye", "Osurukların büyür"}, -- Gigante Bean
+	[135] = {"135", "Çakmak", "{{Burning}} Odaya girdiğinde %20 ihtimalle rastgele düşmanlar yanar"}, -- A Lighter
+	[136] = {"136", "Kırık Asma Kilit", "{{Chest}} Kilitli kapıları ve sandıkları bombayla açabilirsin"}, -- Broken Padlock
+	[137] = {"137", "Myosotis Çiçeği", "Bir katta almadığın 4 ganimete kadarı sonraki katın ilk odasında çıkar"}, -- Myosotis
+	[138] = {"138", "'M", "Aktif eşyan her kullanımda başka bir eşyaya dönüşür"}, -- 'M
+	[139] = {"139", "Gözyaşı Tılsımı", "Şansa bağlı gözyaşı etkilerin +4 şansın varmış gibi çalışır"}, -- Teardrop Charm
+	[140] = {"140", "Sodom Elması", "{{Heart}} Aldığın kırmızı kalpler %50 ihtimalle can vermek yerine mavi örümceklere dönüşür#Canın doluyken her zaman dönüşür"}, -- Apple of Sodom
+	[141] = {"141", "Unutulmuş Ninni", "Dostların 2 kat hızlı ateş eder"}, -- Forgotten Lullaby
+	[142] = {"142", "Beth'in İnancı", "Yeni katta 4 ruh alevine kadar verir"}, -- Beth's Faith
+	[143] = {"143", "Eski Kapasitör", "Aktif eşyan oda temizleyince dolmaz#Oda temizlendiğinde %20 ihtimalle küçük pil düşer#{{Luck}} 5 şansta %33.3"}, -- Old Capacitor
+	[144] = {"144", "Beyin Solucanı", "Iskaladığın gözyaşları düşmanın hizasında ona doğru döner"}, -- Brain Worm
+	[145] = {"145", "Kusursuzluk", "↑ {{Luck}} +10 Şans#Hasar aldığında yok olur"}, -- Perfection
+	[146] = {"146", "Şeytanın Tacı", "{{DevilRoom}} Hazine odalarındaki eşyalar şeytan anlaşmasına dönüşür"}, -- Devil's Crown
+	[147] = {"147", "Şarjlı Kuruş", "{{Battery}} Para aldığında bazen aktif eşyan 1 şarj dolar#Kuruş %17, çift kuruş %33, beşlik %83, onluk %99"}, -- Charged Penny
+	[148] = {"148", "Dostluk Kolyesi", "Dostların etrafında döner"}, -- Friendship Necklace
+	[149] = {"149", "Panik Düğmesi", "Hasar almadan hemen önce dolu aktif eşyanı kendiliğinden kullanır"}, -- Panic Button
+	[150] = {"150", "Mavi Anahtar", "{{Key}} Kilitli kapıları anahtarsız açarsın ama önce bir ??? odasından geçersin"}, -- Blue Key
+	[151] = {"151", "Yassı Eğe", "{{Chest}} Engel, kapı ve sandıklardaki dikenler kapanır"}, -- Flat File
+	[152] = {"152", "Teleskop Merceği", "{{Planetarium}} Planetaryum çıkma ihtimali %9 artar#{{Planetarium}} Planetaryum Rahim ve Ceset'te de çıkabilir"}, -- Telescope Lens
+	[153] = {"153", "Annemin Tutamı", "Her odada %25 ihtimalle Anne'nin rastgele bir eşyasının etkisini alırsın"}, -- Mom's Lock
+	[154] = {"154", "Zar Kesesi", "Her odada %50 ihtimalle tek kullanımlık rastgele bir zar verir"}, -- Dice Bag
+	[155] = {"155", "Kutsal Taç", "{{Shop}} Katedral'de de dükkan ve hazine odası çıkar"}, -- Holy Crown
+	[156] = {"156", "Annenin Öpücüğü", "Can arttı#Üstündeyken 1 kalp haznesi verir"}, -- Mother's Kiss
+	[157] = {"157", "Yırtık Kart", "Her 15 atışta geri dönen ve patlayan bir gözyaşı atarsın"}, -- Torn Card
+	[158] = {"158", "Yırtık Cep", "Hasar aldığında taşıdığın ganimetlerden 2 tanesi yere düşer"}, -- Torn Pocket
+	[159] = {"159", "Yaldızlı Anahtar", "{{Chest}} Tüm sandıklar altın sandığa dönüşür ve bazen fazladan ganimet verir#{{Chest}} Eski Sandık ve Mega Sandık hariç"}, -- Gilded Key
+	[160] = {"160", "Şanslı Kese", "Her katın başında 1 kese verir"}, -- Lucky Sack
+	[161] = {"161", "Uğursuz Taç", "{{Shop}} Sheol'de de dükkan ve hazine odası çıkar"}, -- Wicked Crown
+	[162] = {"162", "Azazel'in Güdüğü", "Oda temizlendiğinde %33 ihtimalle sonraki oda boyunca Azazel'e dönüşürsün"}, -- Azazel's Stump
+	[163] = {"163", "Dingle Boncuğu", "Bok Parçaları sana saldırmaz#Oda temizlendiğinde 1 dost Bok Parçası çıkar"}, -- Dingle Berry
+	[164] = {"164", "Halkalı Kapsül", "{{Bomb}} Bıraktığın her bombanın yanına bedava 1 bomba daha koyar"}, -- Ring Cap
+	[165] = {"165", "I-ıh!", "{{Coin}} Rahim'den itibaren para ve anahtar yerine başka ganimetler çıkar"}, -- Nuh Uh!
+	[166] = {"166", "Oyun Hamuru", "Her odada %50 ihtimalle rastgele bir pasif eşyanın etkisini alırsın"}, -- Modeling Clay
+	[167] = {"167", "Cilalı Kemik", "Oda temizlendiğinde %25 ihtimalle dost bir Kemikli çıkar"}, -- Polished Bone
+	[168] = {"168", "Oyuk Kalp", "Her katın başında 1 kemik kalp verir"}, -- Hollow Heart
+	[169] = {"169", "Çocuğun Çizimi", "Guppy dönüşümü için 1 eşya sayılır"}, -- Kid's Drawing
+	[170] = {"170", "Kristal Anahtar", "Oda temizlendiğinde %33 ihtimalle bir kırmızı oda kapısı açılır#Kırmızı odalarda ihtimal düşer"}, -- Crystal Key
+	[171] = {"171", "Keeper'ın Pazarlığı", "{{DevilRoom}} Şeytan anlaşmaları %50 ihtimalle can yerine para ister"}, -- Keeper's Bargain
+	[172] = {"172", "Lanetli Kuruş", "{{Coin}} Para aldığında rastgele bir odaya ışınlanırsın#{{SecretRoom}} Gizli odalara da ışınlanabilirsin"}, -- Cursed Penny
+	[173] = {"173", "Senin Ruhun", "{{DevilRoom}} Bir sonraki şeytan anlaşman bedava olur#Kullanınca kaybolur"}, -- Your Soul
+	[174] = {"174", "Sayı Mıknatısı", "{{DevilRoom}} Şeytan/melek odası ihtimali %10 artar#{{DevilRoom}} Şeytan odaları özel düzende çıkar ve Krampus gelmez"}, -- Number Magnet
+	[175] = {"175", "Garip Anahtar", "??? katının kapısını süreye bakmadan açar#Pandora'nın Kutusu'nu açarken harcanır ve 6 eşya çıkarır"}, -- Strange Key
+	[176] = {"176", "Mini Pıhtı", "Seninle birlikte ateş eden 1 Mini Pıhtı verir#Hasarının %35'ini verir, ölürse sonraki odada geri gelir"}, -- Lil Clot
+	[177] = {"177", "Geçici Dövme", "{{Chest}} Meydan okuma odalarından 1 sandık daha çıkar#Boss meydan okuma odalarından 1 eşya daha çıkar"}, -- Temporary Tattoo
+	[178] = {"178", "Yutulmuş Torpil", "Hasar aldığında %50 ihtimalle patlarsın"}, -- Swallowed M80
+	[179] = {"179", "Uzaktan Kumanda", "Dostların seninle aynı anda hareket eder"}, -- RC Remote
+	[180] = {"180", "Bulunmuş Ruh", "Seni taklit eden ve seninle birlikte ateş eden bir dost#Hasarının %50'sini verir#Tek darbede ölür, sonraki katta geri gelir"}, -- Found Soul
+	[181] = {"181", "Genişleme Paketi", "Aktif eşyanı kullandığında rastgele 1 aktif eşya daha çalışır"}, -- Expansion Pack
+	[182] = {"182", "Beth'in Özü", "{{AngelRoom}} Melek odasına girdiğinde 5 ruh alevi çıkar#{{Coin}} Dilenciye para verdiğinde %25 ihtimalle bir ruh alevi çıkar"}, -- Beth's Essence
+	[183] = {"183", "İkiz Kardeşler", "Odaya girdiğinde %50 ihtimalle bir dostun kopyalanır#Dostun yoksa Kardeş Bobby ya da Abla Maggy gelir"}, -- The Twins
+	[184] = {"184", "Evlatlık Belgeleri", "{{Shop}} Dükkanlarda ve Karaborsa'da dost da satılır"}, -- Adoption Papers
+	[185] = {"185", "Cırcır Böceği Bacağı", "Öldürdüğün düşmanlardan %17 ihtimalle rastgele bir çekirge çıkar"}, -- Cricket Leg
+	[186] = {"186", "Apollyon'un En İyi Dostu", "1 Uçurum çekirgesi verir"}, -- Apollyon's Best Friend
+	[187] = {"187", "Kırık Gözlük", "Hazine odalarında %50 ihtimalle 1 gizli eşya daha çıkar#Alternatif yoldaki gizli eşyaları %50 ihtimalle görürsün"}, -- Broken Glasses
+	[188] = {"188", "Buz Küpü", "{{Petrify}} Odaya girdiğinde düşmanları %20 ihtimalle taşlaştırırsın#Taşlaşan düşmanlar ölünce donar#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Ice Cube
+	[189] = {"189", "Baphomet Mührü", "{{Rune}} Düşman öldürünce 1 saniye boyunca hasar almazsın#Süre üst üste birikir (en fazla 5 saniye)"}, -- Sigil of Baphomet
 }
-EID:updateDescriptionsViaTable(repTrinkets, EID.descriptions[languageCode].trinkets)
+EID.descriptions[languageCode].trinkets = EID.descriptions[languageCode].trinkets or {}
+EID:updateDescriptionsViaTable(trinkets, EID.descriptions[languageCode].trinkets)
 
--- Card Buffs caused by Tarot Cloth
--- Note: "#" will be replaced with "#{{Collectible451}}" automatically, in order to add Tarot Cloth icon infront of each buff-bulletpoint
-
-EID.descriptions[languageCode].tarotClothBuffs = {
-	[2] = "{{Collectible34}} The Book of Belial efektini sağlar", -- I - The Magician
-	[3] = "İlk ayaktan hemen sonra ikinci bir ayak iner", -- II - The High Priestess
-	[4] = "Özellik artışlarını dört katına çıkartır", -- III - The Empress
-	[5] = "Boss henüz yenilmedi ise, ışınlanmanın üzerine 1 Ruh kalbi verir", -- IV - The Emperor
-	[6] = "3 Ruh Kalbi oluşturur", -- V - The Hierophant
-	[7] = "3 kırmızı kalp oluşturur", -- VI - The Lovers
-	[8] = "Süre iki katı", -- VII - The Chariot
-	[9] = "Ödül iki katı", -- VIII - Justice
-	[10] = "Greedin dükkanda çıkmasına engel olur#Greed ile savaşıldıysa dükkanı normal dükkana çevirir", -- IX - The Hermit
-	[11] = "2 Slot Makinası çıkartır", -- X - Wheel of Fortune
-	[12] = "İki katı özellik artışı, hasar yüzdesi hariç", -- XI - Strength
-	[14] = "80 hasar verir", -- XIII - Death
-	[15] = "2 Kan bankası makinası çıkartır", -- XIV - Temperance
-	[16] = "Hasar artışı iki katına çıkar", -- XV - The Devil
-	[17] = "12 troll bombası çıkartır", -- XVI - The Tower
-	[18] = "Hazie odasına henüz girilmedi ise, seçilebilecek 2 item gösterilir", -- XVII - The Stars
-	[21] = "2 dilenci çıkartır", -- XX - Judgement
-	[56] = "Pickupların dışında tüm itemleri de düşürür, Tarot Cloth dahil", -- 0 - The Fool?
-	[59] = "3 geçici kalp konteynırı verir", -- III - The Empress?
-	[61] = "6 kemik kalpi çıkartır", -- V - The Hierophant?
-	[62] = "4 kırık kalp ve 4 item çıkartır", -- VI - The Lovers?
-	[64] = "4-14 altın kasa çıkartır", -- VIII - Justice?
-	[70] = "20 hap iç", -- XIV - Temperance?
-	[72] = "14 taş grubu çıkartır", -- XVI - The Tower?
-	[73] = "2 item siler ve 4 çıkartır", -- XVII - The Stars?
-	[76] = "2 stok makinası çıkartır", -- XX - Judgement?
+---------- Golden trinkets (the Turkish texts replace the whole description) ----------
+local goldenTrinketData = {
+	[1] = {fullReplace = true}, -- Swallowed Penny
+	[2] = {fullReplace = true}, -- Petrified Poop
+	[3] = {fullReplace = true}, -- AAA Battery
+	[4] = {fullReplace = true}, -- Broken Remote
+	[6] = {fullReplace = true}, -- Broken Magnet
+	[8] = {fullReplace = true}, -- Cartridge
+	[9] = {fullReplace = true}, -- Pulse Worm
+	[12] = {fullReplace = true}, -- Flat Worm
+	[13] = {fullReplace = true}, -- Store Credit
+	[15] = {fullReplace = true}, -- Lucky Rock
+	[17] = {fullReplace = true}, -- Black Lipstick
+	[18] = {fullReplace = true}, -- Bible Tract
+	[20] = {fullReplace = true}, -- Monkey Paw
+	[24] = {fullReplace = true}, -- Butt Penny
+	[25] = {fullReplace = true}, -- Mysterious Candy
+	[29] = {fullReplace = true}, -- Fish Head
+	[30] = {fullReplace = true}, -- Pinky Eye
+	[31] = {fullReplace = true}, -- Push Pin
+	[32] = {fullReplace = true}, -- Liberty Cap
+	[38] = {fullReplace = true}, -- Mom's Pearl
+	[46] = {fullReplace = true}, -- Isaac's Fork
+	[48] = {fullReplace = true}, -- A Missing Page
+	[49] = {fullReplace = true}, -- Bloody Penny
+	[50] = {fullReplace = true}, -- Burnt Penny
+	[51] = {fullReplace = true}, -- Flat Penny
+	[55] = {fullReplace = true}, -- Maggy's Faith
+	[59] = {fullReplace = true}, -- Cain's Eye
+	[60] = {fullReplace = true}, -- Eve's Bird Foot
+	[64] = {fullReplace = true}, -- Rainbow Worm
+	[67] = {fullReplace = true}, -- Cracked Dice
+	[69] = {fullReplace = true}, -- Faded Polaroid
+	[72] = {fullReplace = true}, -- Watch Battery
+	[73] = {fullReplace = true}, -- Blasting Cap
+	[74] = {fullReplace = true}, -- Stud Finder
+	[75] = {fullReplace = true}, -- Error
+	[78] = {fullReplace = true}, -- Second Hand
+	[79] = {fullReplace = true}, -- Endless Nameless
+	[81] = {fullReplace = true}, -- Blind Rage
+	[82] = {fullReplace = true}, -- Golden Horse Shoe
+	[86] = {fullReplace = true}, -- Lil Larva
+	[88] = {fullReplace = true}, -- NO!
+	[90] = {fullReplace = true}, -- Brown Cap
+	[95] = {fullReplace = true}, -- Black Tooth
+	[118] = {fullReplace = true}, -- Bat Wing
+	[122] = {fullReplace = true}, -- Butter!
+	[125] = {fullReplace = true}, -- Extension Cord
+	[128] = {fullReplace = true}, -- Finger Bone
+	[129] = {fullReplace = true}, -- Jawbreaker
+	[130] = {fullReplace = true}, -- Chewed Pen
+	[132] = {fullReplace = true}, -- Broken Syringe
+	[137] = {fullReplace = true}, -- Myosotis
+	[139] = {fullReplace = true}, -- Teardrop Charm
+	[141] = {fullReplace = true}, -- Forgotten Lullaby
+	[142] = {fullReplace = true}, -- Beth's Faith
+	[143] = {fullReplace = true}, -- Old Capacitor
+	[153] = {fullReplace = true}, -- Mom's Lock
+	[154] = {fullReplace = true}, -- Dice Bag
+	[156] = {fullReplace = true}, -- Mother's Kiss
+	[158] = {fullReplace = true}, -- Torn Pocket
+	[160] = {fullReplace = true}, -- Lucky Sack
+	[162] = {fullReplace = true}, -- Azazel's Stump
+	[163] = {fullReplace = true}, -- Dingle Berry
+	[164] = {fullReplace = true}, -- Ring Cap
+	[166] = {fullReplace = true}, -- Modeling Clay
+	[167] = {fullReplace = true}, -- Polished Bone
+	[168] = {fullReplace = true}, -- Hollow Heart
+	[169] = {fullReplace = true}, -- Kid's Drawing
+	[170] = {fullReplace = true}, -- Crystal Key
+	[174] = {fullReplace = true}, -- Number Magnet
+	[176] = {fullReplace = true}, -- Lil Clot
+	[178] = {fullReplace = true}, -- Swallowed M80
+	[180] = {fullReplace = true}, -- Found Soul
+	[183] = {fullReplace = true}, -- The Twins
+	[185] = {fullReplace = true}, -- Cricket Leg
+	[186] = {fullReplace = true}, -- Apollyon's Best Friend
+	[187] = {fullReplace = true}, -- Broken Glasses
+	[188] = {fullReplace = true}, -- Ice Cube
 }
+EID.descriptions[languageCode].goldenTrinketData = EID.descriptions[languageCode].goldenTrinketData or {}
+EID:updateDescriptionsViaTable(goldenTrinketData, EID.descriptions[languageCode].goldenTrinketData)
 
-EID.descriptions[languageCode].goldenTrinket = "ALTIN: Efekt iki katı!"
+---------- Golden trinkets: Golden | Mom's Box | Both ----------
+local goldenTrinketEffects = {
+	[1] = {"{{Coin}} Hasar aldığında {{ColorGold}}2{{CR}} para düşer", "{{Coin}} Hasar aldığında {{ColorGold}}3{{CR}} para düşer"}, -- Swallowed Penny
+	[2] = {"Kırdığın kakalardan {{ColorGold}}%60{{CR}} ihtimalle ganimet çıkar"}, -- Petrified Poop
+	[3] = {"{{Battery}} Aktif eşyanın son {{ColorGold}}2{{CR}} şarjı kendiliğinden dolar", "{{Battery}} Aktif eşyanın son {{ColorGold}}3{{CR}} şarjı kendiliğinden dolar"}, -- AAA Battery
+	[4] = {"Aktif eşyanı her kullandığında {{ColorGold}}Işınlanma 2.0{{CR}} da çalışır"}, -- Broken Remote
+	[6] = {"{{Bomb}} {{ColorGold}}Para{{CR}}, {{ColorGold}}bomba ve anahtarları{{CR}} kendine çekersin"}, -- Broken Magnet
+	[8] = {"Hasar aldığında {{ColorGold}}%10{{CR}} ihtimalle Gamekid etkisi kazanırsın#{{Luck}} Şansın arttıkça ihtimal artar", "Hasar aldığında {{ColorGold}}%15{{CR}} ihtimalle Gamekid etkisi kazanırsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Cartridge
+	[9] = {"Gözyaşların sürekli büyüyüp küçülür#{{ColorGold}}Etkisi 2 katına çıkar{{CR}}", "Gözyaşların sürekli büyüyüp küçülür#{{ColorGold}}Etkisi 3 katına çıkar{{CR}}"}, -- Pulse Worm
+	[12] = {"Gözyaşların {{ColorGold}}%100{{CR}} genişler ve düşmanları daha çok iter", "Gözyaşların {{ColorGold}}%150{{CR}} genişler ve düşmanları daha çok iter"}, -- Flat Worm
+	[13] = {"{{Shop}} Dükkandaki bir sonraki alışverişin bedava#{{ColorGold}}Kullanınca %25 ihtimalle normal haline döner{{CR}}"}, -- Store Credit
+	[15] = {"{{Coin}} Kırdığın kayalardan %33 ihtimalle {{ColorGold}}2{{CR}} para çıkar", "{{Coin}} Kırdığın kayalardan %33 ihtimalle {{ColorGold}}3{{CR}} para çıkar"}, -- Lucky Rock
+	[17] = {"Kötülük arttı#{{BlackHeart}} Siyah kalp çıkma ihtimali {{ColorGold}}%20{{CR}} artar", "Kötülük arttı#{{BlackHeart}} Siyah kalp çıkma ihtimali {{ColorGold}}%33{{CR}} artar"}, -- Black Lipstick
+	[18] = {"İnanç arttı#Ebedi kalp çıkma ihtimali {{ColorGold}}%6{{CR}} artar", "İnanç arttı#Ebedi kalp çıkma ihtimali {{ColorGold}}%9{{CR}} artar"}, -- Bible Tract
+	[20] = {"{{BlackHeart}} Canın yarım kalbe düştüğünde {{ColorGold}}2{{CR}} siyah kalp düşer#3 kullanımdan sonra yok olur", "{{BlackHeart}} Canın yarım kalbe düştüğünde {{ColorGold}}3{{CR}} siyah kalp düşer#3 kullanımdan sonra yok olur"}, -- Monkey Paw
+	[24] = {"Para aldığında osurursun#{{Coin}} Kakalardan para çıkma ihtimali {{ColorGold}}%30{{CR}} artar"}, -- Butt Penny
+	[25] = {"Her 30 saniyede bir osurur ya da {{ColorGold}}altın{{CR}} kaka yaparsın"}, -- Mysterious Candy
+	[29] = {"Hasar aldığında {{ColorGold}}2{{CR}} mavi sinek verir", "Hasar aldığında {{ColorGold}}3{{CR}} mavi sinek verir"}, -- Fish Head
+	[30] = {"{{Poison}} {{ColorGold}}%20{{CR}} ihtimalle zehirli gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar", "{{Poison}} {{ColorGold}}%33{{CR}} ihtimalle zehirli gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Pinky Eye
+	[31] = {"{{ColorGold}}%20{{CR}} ihtimalle delici ve hayalet gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar", "{{ColorGold}}%33{{CR}} ihtimalle delici ve hayalet gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Push Pin
+	[32] = {"Her odada {{ColorGold}}%50 ihtimalle{{CR}} rastgele bir mantar eşyasının etkisini alırsın", "Her odada {{ColorGold}}rastgele{{CR}} bir mantar eşyasının etkisini alırsın"}, -- Liberty Cap
+	[38] = {"{{SoulHeart}} Ruh kalbi, siyah kalp ve kemik kalp çıkma ihtimali {{ColorGold}}%20{{CR}} artar"}, -- Mom's Pearl
+	[46] = {"Oda temizlendiğinde %10 ihtimalle {{ColorGold}}1{{CR}} kırmızı kalbin dolar#{{Luck}} Şansın arttıkça ihtimal artar", "Oda temizlendiğinde %10 ihtimalle {{ColorGold}}1.5{{CR}} kırmızı kalbin dolar#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Isaac's Fork
+	[48] = {"{{Damage}} Hasar aldığında %5 ihtimalle odadaki tüm düşmanlara {{ColorGold}}120{{CR}} hasar verirsin#{{BlackHeart}} Necronomicon, siyah kalpler ve Kuru Bebek'in hasarını da bu seviyeye çıkarır#{{Luck}} Şansın arttıkça ihtimal artar", "{{Damage}} Hasar aldığında %5 ihtimalle odadaki tüm düşmanlara {{ColorGold}}160{{CR}} hasar verirsin#{{BlackHeart}} Necronomicon, siyah kalpler ve Kuru Bebek'in hasarını da bu seviyeye çıkarır#{{Luck}} Şansın arttıkça ihtimal artar"}, -- A Missing Page
+	[49] = {"{{Heart}} Para aldığında {{ColorGold}}%50{{CR}} ihtimalle kırmızı kalp düşer#{{Coin}} Değerli paralarda ihtimal artar", "{{Heart}} Para aldığında {{ColorGold}}%75{{CR}} ihtimalle kırmızı kalp düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Bloody Penny
+	[50] = {"{{Bomb}} Para aldığında {{ColorGold}}%50{{CR}} ihtimalle bomba düşer#{{Coin}} Değerli paralarda ihtimal artar", "{{Bomb}} Para aldığında {{ColorGold}}%75{{CR}} ihtimalle bomba düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Burnt Penny
+	[51] = {"{{Key}} Para aldığında {{ColorGold}}%50{{CR}} ihtimalle anahtar düşer#{{Coin}} Değerli paralarda ihtimal artar", "{{Key}} Para aldığında {{ColorGold}}%75{{CR}} ihtimalle anahtar düşer#{{Coin}} Değerli paralarda ihtimal artar"}, -- Flat Penny
+	[55] = {"Her katın başında {{ColorGold}}2{{CR}} ebedi kalp verir", "Her katın başında {{ColorGold}}3{{CR}} ebedi kalp verir"}, -- Maggy's Faith
+	[59] = {"Kat başında {{ColorGold}}%50{{CR}} ihtimalle özel odaları haritada gösterir#{{Luck}} Şansın arttıkça ihtimal artar", "Kat başında {{ColorGold}}%75{{CR}} ihtimalle özel odaları haritada gösterir#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Cain's Eye
+	[60] = {"Öldürdüğün düşmanlardan {{ColorGold}}%10{{CR}} ihtimalle Ölü Kuş çıkar#{{Luck}} Şansın arttıkça ihtimal artar", "Öldürdüğün düşmanlardan {{ColorGold}}%15{{CR}} ihtimalle Ölü Kuş çıkar#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Eve's Bird Foot
+	[64] = {"Gözyaşların birkaç saniyede bir farklı bir solucan etkisi alır#{{ColorGold}}Etkiler daha güçlü olur{{CR}}", "Gözyaşların birkaç saniyede bir farklı bir solucan etkisi alır#{{ColorGold}}Etkiler çok daha güçlü olur{{CR}}"}, -- Rainbow Worm
+	[67] = {"Hasar aldığında {{ColorGold}}%75 ihtimalle{{CR}} D6, D8, D10, D12 ya da D20 etkisi çalışır", "Hasar aldığında {{ColorGold}}D6{{CR}}, D8, D10, D12 ya da D20 etkisi çalışır"}, -- Cracked Dice
+	[69] = {"Ara sıra birkaç saniyeliğine gizlenirsin ve düşmanların kafası karışır#Garip Kapı'yı açar#{{ColorGold}}Etkisi daha uzun sürer{{CR}}"}, -- Faded Polaroid
+	[72] = {"Küçük pil daha sık çıkar#{{Battery}} Oda temizlendiğinde %5 ihtimalle aktif eşyan {{ColorGold}}2{{CR}} şarj daha dolar", "Küçük pil daha sık çıkar#{{Battery}} Oda temizlendiğinde %5 ihtimalle aktif eşyan {{ColorGold}}3{{CR}} şarj daha dolar"}, -- Watch Battery
+	[73] = {"{{Bomb}} Patlayan bombalarından {{ColorGold}}%20{{CR}} ihtimalle yeni bir bomba düşer", "{{Bomb}} Patlayan bombalarından {{ColorGold}}%30{{CR}} ihtimalle yeni bir bomba düşer"}, -- Blasting Cap
+	[74] = {"Kırdığın kayaların altından gizli geçit çıkma ihtimali {{ColorGold}}%1{{CR}} artar"}, -- Stud Finder
+	[75] = {"{{Trinket}} Her odada rastgele bir ziynetin etkisini alırsın#{{ColorGold}}Etkileri mümkünse daha güçlü olur{{CR}}", "{{Trinket}} Her odada rastgele bir ziynetin etkisini alırsın#{{ColorGold}}Etkileri mümkünse çok daha güçlü olur{{CR}}"}, -- Error
+	[78] = {"{{Poison}} Düşmanlara verdiğin zehir, korku, yavaşlatma gibi etkiler {{ColorGold}}çok daha{{CR}} uzun sürer"}, -- Second Hand
+	[79] = {"{{Card}} Kullandığın kart, hap ya da rünün {{ColorGold}}%33{{CR}} ihtimalle bir kopyası düşer", "{{Card}} Kullandığın kart, hap ya da rünün {{ColorGold}}%50{{CR}} ihtimalle bir kopyası düşer"}, -- Endless Nameless
+	[81] = {"Hasar aldıktan sonraki dokunulmazlık süren iki kat uzar#{{ColorGold}}Etkisi 2 katına çıkar{{CR}}", "Hasar aldıktan sonraki dokunulmazlık süren iki kat uzar#{{ColorGold}}Etkisi 3 katına çıkar{{CR}}"}, -- Blind Rage
+	[82] = {"Hazine odalarında {{ColorGold}}%30{{CR}} ihtimalle 2 eşya çıkar, birini seçersin"}, -- Golden Horse Shoe
+	[86] = {"Kırdığın her kakadan {{ColorGold}}2{{CR}} mavi sinek çıkar", "Kırdığın her kakadan {{ColorGold}}3{{CR}} mavi sinek çıkar"}, -- Lil Larva
+	[88] = {"Aktif eşyalar artık çıkmaz#{{ColorGold}}En düşük kaliteli eşyalar da çıkmaz{{CR}}"}, -- NO!
+	[90] = {"{{Damage}} Kakalar kırıldığında patlar ve {{ColorGold}}200{{CR}} hasar verir", "{{Damage}} Kakalar kırıldığında patlar ve {{ColorGold}}300{{CR}} hasar verir"}, -- Brown Cap
+	[95] = {"{{Poison}} {{ColorGold}}%6{{CR}} ihtimalle 2 kat hasar veren zehirli bir diş atarsın#{{Luck}} Şansın arttıkça ihtimal artar", "{{Poison}} {{ColorGold}}%9{{CR}} ihtimalle 2 kat hasar veren zehirli bir diş atarsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Black Tooth
+	[118] = {"Düşman öldürdüğünde {{ColorGold}}%10{{CR}} ihtimalle oda boyunca uçarsın", "Düşman öldürdüğünde {{ColorGold}}%15{{CR}} ihtimalle oda boyunca uçarsın"}, -- Bat Wing
+	[122] = {"Kullandığın aktif eşya yere düşer#Hasar aldığında {{ColorGold}}%4{{CR}} ihtimalle bir pasif eşyan yere düşer", "Kullandığın aktif eşya yere düşer#Hasar aldığında {{ColorGold}}%6{{CR}} ihtimalle bir pasif eşyan yere düşer"}, -- Butter!
+	[125] = {"Dostlarınla aranda {{ColorGold}}12{{CR}} hasar veren elektrik akar", "Dostlarınla aranda {{ColorGold}}18{{CR}} hasar veren elektrik akar"}, -- Extension Cord
+	[128] = {"Hasar aldığında {{ColorGold}}%8{{CR}} ihtimalle 1 kemik kalp kazanırsın", "Hasar aldığında {{ColorGold}}%12{{CR}} ihtimalle 1 kemik kalp kazanırsın"}, -- Finger Bone
+	[129] = {"{{ColorGold}}%20{{CR}} ihtimalle 3.2 kat hasar veren bir diş atarsın#{{Luck}} Şansın arttıkça ihtimal artar", "{{ColorGold}}%30{{CR}} ihtimalle 3.2 kat hasar veren bir diş atarsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Jawbreaker
+	[130] = {"{{Slow}} {{ColorGold}}%20{{CR}} ihtimalle yavaşlatan gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar", "{{Slow}} {{ColorGold}}%30{{CR}} ihtimalle yavaşlatan gözyaşı atarsın#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Chewed Pen
+	[132] = {"Her odada {{ColorGold}}%50 ihtimalle{{CR}} rastgele bir şırınganın etkisini alırsın", "Her odada {{ColorGold}}rastgele{{CR}} bir şırınganın etkisini alırsın"}, -- Broken Syringe
+	[137] = {"Bir katta almadığın {{ColorGold}}6{{CR}} ganimete kadarı sonraki katın ilk odasında çıkar", "Bir katta almadığın {{ColorGold}}8{{CR}} ganimete kadarı sonraki katın ilk odasında çıkar"}, -- Myosotis
+	[139] = {"Şansa bağlı gözyaşı etkilerin {{ColorGold}}+6{{CR}} şansın varmış gibi çalışır", "Şansa bağlı gözyaşı etkilerin {{ColorGold}}+8{{CR}} şansın varmış gibi çalışır"}, -- Teardrop Charm
+	[141] = {"Dostların {{ColorGold}}2.5{{CR}} kat hızlı ateş eder", "Dostların {{ColorGold}}3{{CR}} kat hızlı ateş eder"}, -- Forgotten Lullaby
+	[142] = {"Yeni katta {{ColorGold}}8{{CR}} ruh alevine kadar verir"}, -- Beth's Faith
+	[143] = {"Aktif eşyan oda temizleyince dolmaz#Oda temizlendiğinde {{ColorGold}}%33{{CR}} ihtimalle küçük pil düşer#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Old Capacitor
+	[153] = {"Her odada {{ColorGold}}%50 ihtimalle{{CR}} Anne'nin rastgele bir eşyasının etkisini alırsın", "Her odada {{ColorGold}}Anne'nin{{CR}} rastgele bir eşyasının etkisini alırsın"}, -- Mom's Lock
+	[154] = {"Her odada {{ColorGold}}tek{{CR}} kullanımlık rastgele bir zar verir"}, -- Dice Bag
+	[156] = {"Can arttı#Üstündeyken {{ColorGold}}2{{CR}} kalp haznesi verir", "Can arttı#Üstündeyken {{ColorGold}}3{{CR}} kalp haznesi verir"}, -- Mother's Kiss
+	[158] = {"Hasar aldığında taşıdığın ganimetlerden {{ColorGold}}3{{CR}} tanesi yere düşer", "Hasar aldığında taşıdığın ganimetlerden {{ColorGold}}4{{CR}} tanesi yere düşer"}, -- Torn Pocket
+	[160] = {"Her katın başında {{ColorGold}}2{{CR}} kese verir", "Her katın başında {{ColorGold}}3{{CR}} kese verir"}, -- Lucky Sack
+	[162] = {"Oda temizlendiğinde {{ColorGold}}%50 ihtimalle{{CR}} sonraki oda boyunca Azazel'e dönüşürsün", "Oda temizlendiğinde {{ColorGold}}sonraki{{CR}} oda boyunca Azazel'e dönüşürsün"}, -- Azazel's Stump
+	[163] = {"Bok Parçaları sana saldırmaz#Oda temizlendiğinde {{ColorGold}}2{{CR}} dost Bok Parçası çıkar", "Bok Parçaları sana saldırmaz#Oda temizlendiğinde {{ColorGold}}3{{CR}} dost Bok Parçası çıkar"}, -- Dingle Berry
+	[164] = {"{{Bomb}} Bıraktığın her bombanın yanına bedava {{ColorGold}}2{{CR}} bomba daha koyar", "{{Bomb}} Bıraktığın her bombanın yanına bedava {{ColorGold}}3{{CR}} bomba daha koyar"}, -- Ring Cap
+	[166] = {"Her odada {{ColorGold}}rastgele{{CR}} bir pasif eşyanın etkisini alırsın"}, -- Modeling Clay
+	[167] = {"Oda temizlendiğinde {{ColorGold}}%33{{CR}} ihtimalle dost bir Kemikli çıkar", "Oda temizlendiğinde {{ColorGold}}%50{{CR}} ihtimalle dost bir Kemikli çıkar"}, -- Polished Bone
+	[168] = {"Her katın başında {{ColorGold}}2{{CR}} kemik kalp verir", "Her katın başında {{ColorGold}}3{{CR}} kemik kalp verir"}, -- Hollow Heart
+	[169] = {"Guppy dönüşümü için {{ColorGold}}2{{CR}} eşya sayılır"}, -- Kid's Drawing
+	[170] = {"Oda temizlendiğinde {{ColorGold}}%50 ihtimalle{{CR}} bir kırmızı oda kapısı açılır#Kırmızı odalarda ihtimal düşer", "Oda temizlendiğinde {{ColorGold}}bir{{CR}} kırmızı oda kapısı açılır#Kırmızı odalarda ihtimal düşer"}, -- Crystal Key
+	[174] = {"{{DevilRoom}} Şeytan/melek odası ihtimali {{ColorGold}}%15{{CR}} artar#{{DevilRoom}} Şeytan odaları özel düzende çıkar ve Krampus gelmez", "{{DevilRoom}} Şeytan/melek odası ihtimali {{ColorGold}}%20{{CR}} artar#{{DevilRoom}} Şeytan odaları özel düzende çıkar ve Krampus gelmez"}, -- Number Magnet
+	[176] = {"Seninle birlikte ateş eden {{ColorGold}}2{{CR}} Mini Pıhtı verir#Hasarının %35'ini verir, ölürse sonraki odada geri gelir", "Seninle birlikte ateş eden {{ColorGold}}3{{CR}} Mini Pıhtı verir#Hasarının %35'ini verir, ölürse sonraki odada geri gelir"}, -- Lil Clot
+	[178] = {"Hasar aldığında {{ColorGold}}patlarsın{{CR}}"}, -- Swallowed M80
+	[180] = {"Seni taklit eden ve seninle birlikte ateş eden bir dost#Hasarının {{ColorGold}}%75'ini{{CR}} verir#Tek darbede ölür, sonraki katta geri gelir", "Seni taklit eden ve seninle birlikte ateş eden bir dost#Hasarının {{ColorGold}}tamamını{{CR}} verir#Tek darbede ölür, sonraki katta geri gelir"}, -- Found Soul
+	[183] = {"Odaya girdiğinde %50 ihtimalle {{ColorGold}}1-2{{CR}} dostun kopyalanır#Dostun yoksa Kardeş Bobby ya da Abla Maggy gelir"}, -- The Twins
+	[185] = {"Öldürdüğün düşmanlardan {{ColorGold}}%33{{CR}} ihtimalle rastgele bir çekirge çıkar", "Öldürdüğün düşmanlardan {{ColorGold}}%50{{CR}} ihtimalle rastgele bir çekirge çıkar"}, -- Cricket Leg
+	[186] = {"{{ColorGold}}2{{CR}} Uçurum çekirgesi verir", "{{ColorGold}}3{{CR}} Uçurum çekirgesi verir"}, -- Apollyon's Best Friend
+	[187] = {"Hazine odalarında {{ColorGold}}1{{CR}} gizli eşya daha çıkar#Alternatif yoldaki gizli eşyaları {{ColorGold}}görürsün{{CR}}"}, -- Broken Glasses
+	[188] = {"{{Petrify}} Odaya girdiğinde düşmanları {{ColorGold}}%33{{CR}} ihtimalle taşlaştırırsın#Taşlaşan düşmanlar ölünce donar#{{Luck}} Şansın arttıkça ihtimal artar", "{{Petrify}} Odaya girdiğinde düşmanları {{ColorGold}}%50{{CR}} ihtimalle taşlaştırırsın#Taşlaşan düşmanlar ölünce donar#{{Luck}} Şansın arttıkça ihtimal artar"}, -- Ice Cube
+}
+EID.descriptions[languageCode].goldenTrinketEffects = EID.descriptions[languageCode].goldenTrinketEffects or {}
+EID:updateDescriptionsViaTable(goldenTrinketEffects, EID.descriptions[languageCode].goldenTrinketEffects)
 
 ---------- Cards ----------
-
-local repCards={
-	[27] = {"27", "Sinek Ası", "Bütün pickup, kasa, ve boss olmayan düşmanları bombaya çevirir"}, -- Ace of Clubs
-	[28] = {"28", "Karo Ası", "Bütün pickup, kasa, ve boss olmayan düşmanları altına çevirir"}, -- Ace of Diamonds
-	[29] = {"29", "Maça Ası", "Bütün pickup, kasa, ve boss olmayan düşmanları anahtara çevirir"}, -- Ace of Spades
-	[30] = {"30", "Kupa Ası", "Bütün pickup, kasa, ve boss olmayan düşmanları kalbe çevirir"}, -- Ace of Hearts
-	[39] = {"39", "Korumacılık", "20 saniyeliğine dokunulmazlık"}, -- Algiz
-	[51] = {"51", "Kutsal Kart", "Holy Mantle efekti verir#(Sonrakı alınan hasar 0)#Efekt hasar alana kadar sürer"}, -- Holy card
-	[55] = {"55", "Rune Parçası", "Rastgele bir rune efekti aktive eder#Rune efekti daha zayıftır"}, -- Rune Shard
-	[56] = {"56", "0 - Deli?", "Bütün kalplerini ve pickuplarını yere bırakır#Sadece yarım kalp kalır#Pickuplar {{Collectible74}} {{Collectible19}} olarak tekrar değişir miktar yetersiz ise"}, -- 0 - The Fool?
-	[57] = {"57", "I - Sihirbaz?", "Büyük bir ateş ve düşmanları iten bir aura verir#1 dakikalığına"}, -- I - The Magician?
-	[58] = {"58", "II - Baş Rahibe?", "Annenin ayağı 1 dakikalığına sürekli iner"}, -- II - The High Priestess?
-	[59] = {"59", "III - İmparatoriçe?", "Geçici efekt:#↑ +2 kırmızı kalp#↑ +1.35 Gözyaşı"}, -- III - The Empress?
-	[60] = {"60", "IV - İmparator?", "Seni ekstra ödülleri olan ekstra bir Boss odasına ışınlar"}, -- IV - The Emperor?
-	[61] = {"61", "V - Papa?", "2 kemik kalpi çıkartır"}, -- V - The Hierophant?
-	[62] = {"62", "VI - Aşıklar?", "Odanın havzuzundan rastgele 1 item çıkartır#1 kırmızı kalp konteynırı veya 2 Ruh Kalbini kırık kalbe çevirir"}, -- VI - The Lovers?
-	[63] = {"63", "VII - Savaş Arabası?", "10 saniyeliğine dokunulmaz bir heykele dönüş#Süre boyunca çok fazla atış sıklığı"}, -- VII - The Chariot?
-	[64] = {"64", "VIII - Adalet?", "2-4 altın kasa çıkartır"}, -- VIII - Justice?
-	[65] = {"65", "IX - Yaşlı Adam?", "odadaki pickupları ve itemleri altına çevirir#Coin değerleri dükkan fiyatlarına eşdeğer olur"}, -- IX - The Hermit?
-	[66] = {"66", "X - Feleğin Çarkı?", "Rastgele zar odası efekti"}, -- X - Wheel of Fortune?
-	[67] = {"67", "XI - Güç?", "Odadaki düşmanlar zayıflar, yavaşlar ve iki katı hasar alır"}, -- XI - Strength?
-	[68] = {"68", "XII - Asılı Adam?", "Oyuncuyu 30 saniyeliğine Keepera dönüştürür#Üçlü atış verir ve hız eksilir#Öldürülen düşmanlar rastgele altın verir"}, -- XII - The Hanged Man?
-	[69] = {"69", "XIII - Ölüm?", "Book of the Dead {{Collectible545}} efekti verir#(her öldürülen düşman için kemik şeyleri çıkartır)"}, -- XIII - Death?
-	[70] = {"70", "XIV - İtidal?", "5 rastgele hap efekti uygular"}, -- XIV - Temperance?
-	[71] = {"71", "XV - Şeytan?", "İncil efekti verir {{Collectible33}}#Seraphim {{Collectible390}} arkadaşı verir# 30 Saniyeliğine"}, -- XV - The Devil?
-	[72] = {"72", "XVI - Kule?", "6 grup rastgele taş ve engel çıkartır"}, -- XVI - The Tower?
-	[73] = {"73", "XVII - Yıldızlar?", "En eski pasif itemi siler#Odanın havuzundan rastgele 2 item çıkartır"}, -- XVII - The Stars?
-	[74] = {"74", "XVIII - Ay?", "Ultra gizli odaya ışınlar#Dönüş yolu kırmızı odalardan oluşacaktır"}, -- XVIII - The Moon?
-	[75] = {"75", "XIX - Güneş?", "Spirit of the Night {{Collectible159}} efekti verir#↑ +1.5 Hasar# Bulunan kat için #Kırmızı kalpleri kemik kalplerine çevirir, efekt bittiğinde geri döner#Curse of Darkness uygular"}, -- XIX - The Sun?
-	[76] = {"76", "XX - Hüküm?", "Stok makinası çıkartır"}, -- XX - Judgement?
-	[77] = {"77", "XXI - Dünya?", "Sürünme alanına tuzak kapısı çıkartır"}, -- XXI - The World?
-	[78] = {"78", "Kırık Anahtar", "Tek kullanımlık Red Key {{Collectible580}}"}, -- Cracked Key
-	[79] = {"79", "Kupa Kızı", "1-20 kırmızı kalp çıkartır"}, -- Queen of Hearts
-	[80] = {"80", "Çılgın Kart", "Son kullanılan hap, kart, rune, Ruh taşı veya aktif itemin efektini kopyalar"}, -- Wild Card
-	[81] = {"81", "Isaacin Ruhu", "Odadaki itemleri değiştirir#1 saniye sonra orjinal formuna döner#Efekt tekrar eder"}, -- Soul of Isaac
-	[82] = {"82", "Magdalenein Ruhu", "Isaaci oda için boyu değişen kırmızı bir auraya sarar#Öldürülen düşmanlar 2 saniye içinde kaybolan kalpler düşürür"}, -- Soul of Magdalene
-	[83] = {"83", "Cainin Ruhu", "Red Key {{Collectible580}} ile mümkün olan her çıkış için kırmızı oda açar"}, -- Soul of Cain
-	[84] = {"84", "Judasın Ruhu", "Isaaci düşmanların içinden geçip komaya sokabilecek bir hayalete dönüştürür#Birkaç saniye sonra, hepsine saldırır, heder başına hasar bonusu alır"}, -- Soul of Judas
-	[85] = {"85", "???in Ruhu", "8 kahverengi havuz ile zehir osuruğu çıkartır#Ardından 7 göt bombası izi bırakır#Havuzda durmak ↑ +1.35 Gözyaşı ve ↑ +1 hasar verir"}, -- Soul of ???
-	[86] = {"86", "Evein Ruhu", "14 Dead Bird familiars fly in and attack enemies# Lasts for current room"}, -- Soul of Eve
-	[87] = {"87", "Samsonın Ruhu", "Turn into a berserk Samson with melee attack for 10 seconds#↑ +0.4 Hız#↑ Gözyaşı#↑ +3 Hasar"}, -- Soul of Samson
-	[88] = {"88", "Azazelin Ruhu", " 7.5 saniyeliğine Mega Blast {{Collectible441}} aktive eder"}, -- Soul of Azazel
-	[89] = {"89", "Lazarusun Ruhu", "Öl ve anında yarım kalp ve biraz dokunulşmazlık zamanı ile tekrar doğ#Ölümcül hasar alındığında item otomatik kullanılır(ekstra can gibi)"}, -- Soul of Lazarus
-	[90] = {"90", "Edenin Ruhu", "D6 {{Collectible105}} ve D20 {{Collectible166}} efektlerini aktive eder#Değişen itemler rastgele havuzlardan gelir"}, -- Soul of Eden
-	[91] = {"91", "the Lostun Ruhu", "Oda için öl ve The Lost olarak geri dön"}, -- Soul of the Lost
-	[92] = {"92", "Lilithin Ruhu", "Rastgele 1 arkadaş ekler"}, -- Soul of Lilith
-	[93] = {"93", "the Keeperın Ruhu", "3-25 rastgele altın verir"}, -- Soul of the Keeper
-	[94] = {"94", "Apollyonun Ruhu", "15 rastgele locust sineği çıkartır"}, -- oul of Apollyon
-	[95] = {"95", "the Forgottenın Ruhu", "Oda için The Forgottenı geçici ikinci karakter olarak çıkartır"}, -- Soul of the Forgotten
-	[96] = {"96", "Bethanyin Ruhu", "Rastgele özelliklerle 6 Book of Virtues {{Collectible584}} wispi çıkar"}, -- Soul of Bethany
-	[97] = {"97", "Jacob and Esaunun Ruhu", "Oda için Esauyu geçici ikinci karakter olarak çıkartır"}, -- Soul of Jacob and Esau
+local cards = {
+	[1] = {"1", "0 - Budala", "Katın ilk odasına ışınlar"}, -- 0 - The Fool
+	[2] = {"2", "I - Büyücü", "Oda boyunca güdümlü gözyaşları ve +3 menzil kazanırsın"}, -- I - The Magician
+	[3] = {"3", "II - Azize", "Anne'nin ayağı bir düşmanın üstüne basar"}, -- II - The High Priestess
+	[4] = {"4", "III - İmparatoriçe", "Oda boyunca +1.5 hasar ve +0.3 hız kazanırsın"}, -- III - The Empress
+	[5] = {"5", "IV - İmparator", "{{BossRoom}} Boss odasına ışınlar"}, -- IV - The Emperor
+	[6] = {"6", "V - Aziz", "{{SoulHeart}} 2 ruh kalbi verir"}, -- V - The Hierophant
+	[7] = {"7", "VI - Aşıklar", "{{Heart}} 2 kırmızı kalp verir"}, -- VI - The Lovers
+	[8] = {"8", "VII - Savaş Arabası", "6 saniye boyunca hasar almazsın ve hızın 0.28 artar#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin"}, -- VII - The Chariot
+	[9] = {"9", "VIII - Adalet", "{{Key}} 1 kalp, 1 anahtar, 1 bomba ve 1 para verir"}, -- VIII - Justice
+	[10] = {"10", "IX - Ermiş", "{{Shop}} Dükkana ışınlar"}, -- IX - The Hermit
+	[11] = {"11", "X - Kader Çarkı", "{{Slotmachine}} Odaya bir kumar makinesi koyar#{{FortuneTeller}} %25 ihtimalle onun yerine fal makinesi çıkar"}, -- X - Wheel of Fortune
+	[12] = {"12", "XI - Güç", "Oda boyunca +1 can, 1.5 kat hasar, +0.3 hız, +0.3 hasar ve +2.5 menzil kazanırsın"}, -- XI - Strength
+	[13] = {"13", "XII - Asılan Adam", "Oda boyunca uçarsın"}, -- XII - The Hanged Man
+	[14] = {"14", "XIII - Ölüm", "{{Damage}} Odadaki tüm düşmanlara 40 hasar verir"}, -- XIII - Death
+	[15] = {"15", "XIV - Denge", "Odaya bir kan bağışı makinesi koyar"}, -- XIV - Temperance
+	[16] = {"16", "XV - Şeytan", "Oda boyunca +2 hasar kazanırsın"}, -- XV - The Devil
+	[17] = {"17", "XVI - Kule", "{{Bomb}} Odaya 6 trol bomba saçar"}, -- XVI - The Tower
+	[18] = {"18", "XVII - Yıldız", "{{TreasureRoom}} Hazine odasına ışınlar#{{Planetarium}} Katta varsa planetaryuma ışınlar"}, -- XVII - The Stars
+	[19] = {"19", "XVIII - Ay", "{{SecretRoom}} Gizli odaya ışınlar"}, -- XVIII - The Moon
+	[20] = {"20", "XIX - Güneş", "Canını tamamen doldurur ve haritayı gösterir#{{Damage}} Tüm düşmanlara 100 hasar verir#Karanlık Laneti'ni kaldırır"}, -- XIX - The Sun
+	[21] = {"21", "XX - Mahkeme", "Odaya bir dilenci çağırır"}, -- XX - Judgement
+	[22] = {"22", "XXI - Dünya", "Haritayı gösterir"}, -- XXI - The World
+	[23] = {"23", "Sinek 2'lisi", "{{Bomb}} Bombalarını ikiye katlar#{{Bomb}} Bomban yoksa 2 bomba verir"}, -- 2 of Clubs
+	[24] = {"24", "Karo 2'lisi", "Paranı ikiye katlar#{{Coin}} Paran yoksa 2 para verir"}, -- 2 of Diamonds
+	[25] = {"25", "Maça 2'lisi", "{{Key}} Anahtarlarını ikiye katlar#{{Key}} Anahtarın yoksa 2 anahtar verir"}, -- 2 of Spades
+	[26] = {"26", "Kupa 2'lisi", "{{Heart}} Kırmızı kalplerini ikiye katlar#Kırmızı kalbin yoksa 1 kalp doldurur"}, -- 2 of Hearts
+	[27] = {"27", "Sinek Ası", "{{Chest}} Odadaki ganimet, sandık, ziynet ve düşmanları bombaya çevirir"}, -- Ace of Clubs
+	[28] = {"28", "Karo Ası", "{{Chest}} Odadaki ganimet, sandık, ziynet ve düşmanları paraya çevirir"}, -- Ace of Diamonds
+	[29] = {"29", "Maça Ası", "{{Chest}} Odadaki ganimet, sandık, ziynet ve düşmanları anahtara çevirir"}, -- Ace of Spades
+	[30] = {"30", "Kupa Ası", "{{Chest}} Odadaki ganimet, sandık, ziynet ve düşmanları kalbe çevirir"}, -- Ace of Hearts
+	[31] = {"31", "Joker", "{{DevilRoom}} Şeytan ya da melek odasına ışınlar"}, -- Joker
+	[32] = {"32", "Hagalaz", "Odadaki tüm kayaları kırar"}, -- Hagalaz
+	[33] = {"33", "Jera", "{{Chest}} Odadaki sandık ve ganimetleri kopyalar"}, -- Jera
+	[34] = {"34", "Ehwaz", "Sonraki kata inen bir kapak açar#Yer süslerinin üstünde kullanılırsa gizli geçit açar"}, -- Ehwaz
+	[35] = {"35", "Dagaz", "{{SoulHeart}} Kattaki lanetleri kaldırır ve 1 ruh kalbi verir"}, -- Dagaz
+	[36] = {"36", "Ansuz", "{{SecretRoom}} Gizli odalar dahil tüm haritayı gösterir"}, -- Ansuz
+	[37] = {"37", "Perthro", "Odadaki kaide eşyaları yeniden zarlar"}, -- Perthro
+	[38] = {"38", "Berkano", "3 mavi örümcek ve 3 mavi sinek verir"}, -- Berkano
+	[39] = {"39", "Algiz", "20 saniyelik kalkan verir"}, -- Algiz
+	[40] = {"40", "Boş Rün", "{{Rune}} Rastgele bir rünün etkisini verir#{{Rune}} %25 ihtimalle bir Boş Rün daha düşer"}, -- Blank Rune
+	[41] = {"41", "Kara Rün", "{{Damage}} Odadaki tüm düşmanlara 40 hasar verir#Kaide eşyaları yutup rastgele özelliklerini artırır#Ganimetleri mavi sinek ve örümceklere çevirir"}, -- Black Rune
+	[42] = {"42", "Kaos Kartı", "{{Card}} Kartı fırlatırsın, dokunduğu her şey anında ölür"}, -- Chaos Card
+	[43] = {"43", "Kredi Kartı", "Odadaki satılık her şeyi bedava yapar"}, -- Credit Card
+	[44] = {"44", "Kurallar Kartı", "Oyunla ilgili bir ipucu gösterir"}, -- Rules Card
+	[45] = {"45", "İnsanlığa Karşı Kart", "Tüm odayı kakayla doldurur"}, -- A Card Against Humanity
+	[46] = {"46", "İntihar Papazı", "Seni öldürür ve 10 ganimet ya da eşya bırakır"}, -- Suicide King
+	[47] = {"47", "Hapisten Çıkış Kartı", "Odadaki tüm kapıları açar"}, -- Get Out Of Jail Free Card
+	[48] = {"48", "? Kartı", "{{Battery}} Aktif eşyanın etkisini şarj harcamadan kullanır"}, -- ? Card
+	[49] = {"49", "Zar Parçası", "Odadaki tüm eşya ve ganimetleri yeniden zarlar"}, -- Dice Shard
+	[50] = {"50", "Acil Durum Kişisi", "{{Damage}} Anne'nin 2 eli iner, düşmanları yakalar ve hasar verir"}, -- Emergency Contact
+	[51] = {"51", "Kutsal Kart", "Aldığın bir sonraki darbeyi engeller"}, -- Holy Card
+	[52] = {"52", "Dev Büyüme", "Oda boyunca büyürsün ve +7 hasar, +3 menzil kazanırsın#Kayaları ezerek geçersin"}, -- Huge Growth
+	[53] = {"53", "Kadim Anımsayış", "{{Card}} Rastgele 3 kart verir"}, -- Ancient Recall
+	[54] = {"54", "Çağ Yürüyüşü", "Oda boyunca düşmanlar yavaşlar#Hızın 0.5 artar, gözyaşı hızın 1 azalır"}, -- Era Walk
+	[55] = {"55", "Rün Parçası", "{{Rune}} Rastgele bir rünün daha zayıf halini kullanır"}, -- Rune Shard
+	[56] = {"56", "0 - Budala?", "Canını yarım kalbe düşürür, kalan kalplerini ve ganimetlerini yere saçar"}, -- 0 - The Fool?
+	[57] = {"57", "I - Büyücü?", "1 dakika boyunca düşmanları ve mermileri geri itersin"}, -- I - The Magician?
+	[58] = {"58", "II - Azize?", "1 dakika boyunca Anne'nin ayağı seni takip edip üstüne basmaya çalışır"}, -- II - The High Priestess?
+	[59] = {"59", "III - İmparatoriçe?", "1 dakika boyunca +2 kalp haznesi, +1.5 atış hızı ve -0.1 hız kazanırsın"}, -- III - The Empress?
+	[60] = {"60", "IV - İmparator?", "{{BossRoom}} 2 kat sonraki bossla savaşacağın fazladan bir boss odasına ışınlar"}, -- IV - The Emperor?
+	[61] = {"61", "V - Aziz?", "2 kemik kalp verir"}, -- V - The Hierophant?
+	[62] = {"62", "VI - Aşıklar?", "Bulunduğun odanın havuzundan 1 eşya verir#{{Heart}} 1 kırmızı kalp haznesi ya da 2 ruh kalbin 1 kırık kalbe dönüşür"}, -- VI - The Lovers?
+	[63] = {"63", "VII - Savaş Arabası?", "10 saniye boyunca heykele dönüşürsün#Hasar almaz ve hareket edemezsin ama 4 kat hızlı ateş edersin"}, -- VII - The Chariot?
+	[64] = {"64", "VIII - Adalet?", "{{Chest}} 2-4 kilitli sandık verir"}, -- VIII - Justice?
+	[65] = {"65", "IX - Ermiş?", "{{Trinket}} Odadaki eşya, ziynet ve ganimetleri değerleri kadar paraya çevirir"}, -- IX - The Hermit?
+	[66] = {"66", "X - Kader Çarkı?", "Rastgele bir zar odasının etkisini verir"}, -- X - Wheel of Fortune?
+	[67] = {"67", "XI - Güç?", "30 saniye boyunca düşmanlar yavaşlar ve iki kat hasar alır"}, -- XI - Strength?
+	[68] = {"68", "XII - Asılan Adam?", "30 saniye boyunca Keeper'a dönüşürsün#{{Coin}} Öldürdüğün düşmanlar para düşürür"}, -- XII - The Hanged Man?
+	[69] = {"69", "XIII - Ölüm?", "Oda boyunca öldürdüğün düşmanlardan yanında savaşan Kemikliler ya da etrafında dönen kemikler çıkar"}, -- XIII - Death?
+	[70] = {"70", "XIV - Denge?", "{{Pill}} Art arda 5 rastgele hap içirir"}, -- XIV - Temperance?
+	[71] = {"71", "XV - Şeytan?", "30 saniye boyunca uçarsın ve yanında bir Serafim savaşır#Mom, Mom's Heart ve It Lives'ı anında öldürür#Dikkat: Satan'a karşı kullanırsan ölürsün"}, -- XV - The Devil?
+	[72] = {"72", "XVI - Kule?", "Odaya 7 kaya kümesi yerleştirir"}, -- XVI - The Tower?
+	[73] = {"73", "XVII - Yıldız?", "En eski pasif eşyanı kaybeder, bulunduğun odanın havuzundan 2 eşya kazanırsın"}, -- XVII - The Stars?
+	[74] = {"74", "XVIII - Ay?", "{{SecretRoom}} Ultra gizli odaya ışınlar"}, -- XVIII - The Moon?
+	[75] = {"75", "XIX - Güneş?", "Kat boyunca uçarsın, hayalet gözyaşları ve +1.5 hasar kazanırsın#{{Heart}} Kırmızı kalplerin geçici olarak kemik kalbe dönüşür#Karanlık Laneti gelir"}, -- XIX - The Sun?
+	[76] = {"76", "XX - Mahkeme?", "Odaya bir stok yenileme makinesi koyar"}, -- XX - Judgement?
+	[77] = {"77", "XXI - Dünya?", "Gizli geçide inen bir kapak açar"}, -- XXI - The World?
+	[78] = {"78", "Çatlak Anahtar", "Uygun bir duvarın yanında kullanırsan kırmızı oda açar"}, -- Cracked Key
+	[79] = {"79", "Kupa Kızı", "{{Heart}} 1-20 kırmızı kalp verir"}, -- Queen of Hearts
+	[80] = {"80", "Renk Değiştir", "{{Card}} Son kullandığın aktif eşya, hap, kart ya da rünün etkisini tekrarlar"}, -- Wild Card
+	[81] = {"81", "Isaac'in Ruhu", "Odadaki kaide eşyalar ikinci bir eşyayla dönüşümlü çıkar, birini seçersin"}, -- Soul of Isaac
+	[82] = {"82", "Magdalene'in Ruhu", "{{Heart}} Oda boyunca öldürdüğün düşmanlardan yarım kırmızı kalp düşer#Kalpler 2 saniye sonra kaybolur"}, -- Soul of Magdalene
+	[83] = {"83", "Cain'in Ruhu", "Odadaki tüm kapıları açar ve mümkün olan her duvarda kırmızı oda açar"}, -- Soul of Cain
+	[84] = {"84", "Judas'ın Ruhu", "3 saniye boyunca Karanlık Sanatlar etkisi verir#İçinden geçtiğin düşmanlar hasarını geçici olarak artırır"}, -- Soul of Judas
+	[85] = {"85", "???'nin Ruhu", "{{Poison}} 8 kez zehirli osurur ve arkanda 7 Popo Bombası bırakırsın#Bıraktığın izin üstünde durursan +1.5 atış hızı ve +1 hasar kazanırsın"}, -- Soul of ???
+	[86] = {"86", "Eve'in Ruhu", "Düşmanlara saldıran 14 Ölü Kuş çağırır"}, -- Soul of Eve
+	[87] = {"87", "Samson'un Ruhu", "10 saniyeliğine cinnet geçirirsin#Öldürdüğün her düşman süreyi 1 saniye uzatır"}, -- Soul of Samson
+	[88] = {"88", "Azazel'in Ruhu", "7.5 saniye boyunca dev bir Brimstone lazeri atarsın"}, -- Soul of Azazel
+	[89] = {"89", "Lazarus'un Ruhu", "Öldüğünde kendiliğinden kullanılır ve yarım kalple dirilirsin"}, -- Soul of Lazarus
+	[90] = {"90", "Eden'in Ruhu", "{{Trinket}} Odadaki tüm eşya, ziynet ve ganimetleri rastgele havuzlardan yeniden zarlar"}, -- Soul of Eden
+	[91] = {"91", "The Lost'un Ruhu", "Oda boyunca The Lost'a dönüşürsün"}, -- Soul of the Lost
+	[92] = {"92", "Lilith'in Ruhu", "Kalıcı rastgele bir dost verir"}, -- Soul of Lilith
+	[93] = {"93", "The Keeper'ın Ruhu", "{{Coin}} 1-25 para verir"}, -- Soul of the Keeper
+	[94] = {"94", "Apollyon'un Ruhu", "Rastgele 15 çekirge verir"}, -- Soul of Apollyon
+	[95] = {"95", "The Forgotten'ın Ruhu", "Oda boyunca yanında The Forgotten savaşır"}, -- Soul of the Forgotten
+	[96] = {"96", "Bethany'nin Ruhu", "Rastgele 6 ruh alevi verir"}, -- Soul of Bethany
+	[97] = {"97", "Jacob ve Esau'nun Ruhu", "Oda boyunca yanında bir Esau savaşır#Eşya sayısı seninkiyle aynıdır"}, -- Soul of Jacob and Esau
 }
-EID:updateDescriptionsViaTable(repCards, EID.descriptions[languageCode].cards)
+EID.descriptions[languageCode].cards = EID.descriptions[languageCode].cards or {}
+EID:updateDescriptionsViaTable(cards, EID.descriptions[languageCode].cards)
+
+---------- Tarot Cloth ----------
+local tarotClothBuffs = {
+	[2] = "Hasarın da artar", -- I - The Magician
+	[3] = {"Anne'nin ayağı bir düşmanın üstüne {{ColorShinyPurple}}iki kez{{CR}} basar"}, -- II - The High Priestess
+	[4] = {"Oda boyunca {{ColorShinyPurple}}+4.5{{CR}} hasar ve {{ColorShinyPurple}}+0.6{{CR}} hız kazanırsın"}, -- III - The Empress
+	[5] = "Boss yaşıyorsa 1 ruh kalbi verir", -- IV - The Emperor
+	[6] = {"{{SoulHeart}} {{ColorShinyPurple}}3{{CR}} ruh kalbi verir"}, -- V - The Hierophant
+	[7] = {"{{Heart}} {{ColorShinyPurple}}3{{CR}} kırmızı kalp verir"}, -- VI - The Lovers
+	[8] = {"{{ColorShinyPurple}}12{{CR}} saniye boyunca hasar almazsın ve hızın 0.28 artar#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin"}, -- VII - The Chariot
+	[9] = {"{{Key}} {{ColorShinyPurple}}2{{CR}} kalp, {{ColorShinyPurple}}2{{CR}} anahtar, {{ColorShinyPurple}}2{{CR}} bomba ve {{ColorShinyPurple}}2{{CR}} para verir"}, -- VIII - Justice
+	[10] = "{{Shop}} Dükkanda Açgözlü çıkmaz", -- IX - The Hermit
+	[12] = {"Oda boyunca {{ColorShinyPurple}}+2{{CR}} can, 1.5 kat hasar, {{ColorShinyPurple}}+0.6{{CR}} hız, {{ColorShinyPurple}}+0.6{{CR}} hasar ve {{ColorShinyPurple}}+5{{CR}} menzil kazanırsın"}, -- XI - Strength
+	[14] = {"{{Damage}} Odadaki tüm düşmanlara {{ColorShinyPurple}}80{{CR}} hasar verir"}, -- XIII - Death
+	[15] = {"Odaya {{ColorShinyPurple}}iki{{CR}} kan bağışı makinesi koyar"}, -- XIV - Temperance
+	[16] = {"Oda boyunca {{ColorShinyPurple}}+4{{CR}} hasar kazanırsın"}, -- XV - The Devil
+	[17] = {"{{Bomb}} Odaya {{ColorShinyPurple}}12{{CR}} trol bomba saçar"}, -- XVI - The Tower
+	[18] = "Daha girmediğin hazine odasında 1 eşya daha çıkar", -- XVII - The Stars
+	[20] = {"Canını tamamen doldurur ve haritayı gösterir#{{Damage}} Tüm düşmanlara {{ColorShinyPurple}}400{{CR}} hasar verir#Karanlık Laneti'ni kaldırır"}, -- XIX - The Sun
+	[21] = {"Odaya {{ColorShinyPurple}}iki{{CR}} dilenci çağırır"}, -- XX - Judgement
+	[56] = "Son 6 eşyan da yere düşer", -- 0 - The Fool?
+	[59] = {"1 dakika boyunca {{ColorShinyPurple}}+3{{CR}} kalp haznesi, +1.5 atış hızı ve -0.1 hız kazanırsın"}, -- III - The Empress?
+	[61] = {"{{ColorShinyPurple}}3{{CR}} kemik kalp verir"}, -- V - The Hierophant?
+	[62] = {"Bulunduğun odanın havuzundan {{ColorShinyPurple}}2{{CR}} eşya verir#{{Heart}} {{ColorShinyPurple}}2{{CR}} kırmızı kalp haznesi ya da {{ColorShinyPurple}}4{{CR}} ruh kalbin {{ColorShinyPurple}}2{{CR}} kırık kalbe dönüşür"}, -- VI - The Lovers?
+	[64] = {"{{Chest}} {{ColorShinyPurple}}4-14{{CR}} kilitli sandık verir"}, -- VIII - Justice?
+	[65] = "Her biri 1 para daha verir", -- IX - The Hermit?
+	[66] = {"Rastgele {{ColorShinyPurple}}iki{{CR}} zar odasının etkisini verir"}, -- X - Wheel of Fortune?
+	[67] = {30, 60}, -- XI - Strength?
+	[68] = {"{{ColorShinyPurple}}60{{CR}} saniye boyunca Keeper'a dönüşürsün#{{Coin}} Öldürdüğün düşmanlar para düşürür"}, -- XII - The Hanged Man?
+	[70] = {"{{Pill}} Art arda {{ColorShinyPurple}}10{{CR}} rastgele hap içirir"}, -- XIV - Temperance?
+	[72] = {"Odaya {{ColorShinyPurple}}14{{CR}} kaya kümesi yerleştirir"}, -- XVI - The Tower?
+	[73] = {"En eski {{ColorShinyPurple}}2{{CR}} pasif eşyanı kaybeder, bulunduğun odanın havuzundan {{ColorShinyPurple}}4{{CR}} eşya kazanırsın"}, -- XVII - The Stars?
+	[76] = {"Odaya {{ColorShinyPurple}}iki{{CR}} stok yenileme makinesi koyar"}, -- XX - Judgement?
+}
+EID.descriptions[languageCode].tarotClothBuffs = EID.descriptions[languageCode].tarotClothBuffs or {}
+EID:updateDescriptionsViaTable(tarotClothBuffs, EID.descriptions[languageCode].tarotClothBuffs)
+
+---------- Tarot Cloth + Blank Card ----------
+local tarotClothBlankCardBuffs = {
+	[11] = "1 makine çıkar", -- X - Wheel of Fortune
+	[12] = "özellik artışları ikiye katlanmaz", -- XI - Strength
+	[14] = "40 hasar verir", -- XIII - Death
+	[15] = "1 makine çıkar", -- XIV - Temperance
+	[16] = "+2 hasar", -- XV - The Devil
+	[20] = "200 hasar verir", -- XIX - The Sun
+	[21] = "1 dilenci çıkar", -- XX - Judgement
+	[56] = "3 eşya düşürür", -- 0 - The Fool?
+	[64] = "2-7 sandık çıkar", -- VIII - Justice?
+	[65] = "fazladan para çıkmaz", -- IX - The Hermit?
+	[66] = "1 etki çalışır", -- X - Wheel of Fortune?
+	[68] = "30 saniye sürer", -- XII - The Hanged Man?
+	[72] = "7 kaya kümesi çıkar", -- XVI - The Tower?
+	[73] = "1 eşyanı alır, 2 eşya verir", -- XVII - The Stars?
+	[76] = "1 makine çıkar", -- XX - Judgement?
+}
+EID.descriptions[languageCode].tarotClothBlankCardBuffs = EID.descriptions[languageCode].tarotClothBlankCardBuffs or {}
+EID:updateDescriptionsViaTable(tarotClothBlankCardBuffs, EID.descriptions[languageCode].tarotClothBlankCardBuffs)
 
 ---------- Pills ----------
-
-local repPills={
-	[4] = {"3", "Bombalar Anahtar", "Bomba ve anahtar sayısını birbirleri ile değiştirir#Altın bomba ve anahtar da değişir"}, -- Bombs are Key
-	[12] = {"11", "Menzil Düşer", "↓ -0.6 Menzil eksilir"}, -- Range down
-	[13] = {"12", "Menzil Artar", "↑ +0.75 Menzil"}, -- Range up
-	[42] = {"41", "Başım dönüyor...", "Isaaci ve tüm düşmanları yavaşlatır"}, -- I'm Drowsy...
-	[43] = {"42", "Heyecanlıyım!!!", "Isaaci ve tüm düşmanları hızlandırır#30 ve 60 saniye sonra tekrar aktif olur"}, -- I'm Excited!!!
-
-	[48] = {"47", "Atış Hızı Azalır", "↓ -0.15 Atış hızı eksilir"}, -- Shot speed down
-	[49] = {"48", "Atış Hızı Artar", "↑ +0.15 Gözyaşı hızı"}, -- Shot speed up
-	[50] = {"49", "Deneysel Hap", "↑ Rastgele 1 özelliği arttır#↓ Rastgele 1 diğer özelliği azaltır#PHD ile azalmaz"}, -- Experimental Pill
-	[9999] = {"", "Altın Hap", "Rastgele hap efekti#Birkaç kullanımdan sonra kendini yok eder"}, -- golden Pill
+local pills = {
+	[1] = {"0", "Gaz Sancısı", "{{Damage}} Osurup yakındaki düşmanlara 5 hasar verir ve onları zehirlersin"}, -- Bad Gas
+	[2] = {"1", "Kötü Kafa", "1 kalp kaybedersin#Canın 1 kalp ya da daha azsa Tam Can hapına dönüşür"}, -- Bad Trip
+	[3] = {"2", "Çelik Taşaklar", "{{SoulHeart}} 2 ruh kalbi verir"}, -- Balls of Steel
+	[4] = {"3", "Bombalar Anahtardır", "{{Bomb}} Bomba ve anahtar sayını değiş tokuş eder"}, -- Bombs are Key
+	[5] = {"4", "Patlayıcı İshal", "{{Bomb}} 5 saniye boyunca arkanda her saniye bir bomba bırakırsın"}, -- Explosive Diarrhea
+	[6] = {"5", "Tam Can", "{{Heart}} Kırmızı kalplerini tamamen doldurur"}, -- Full Health
+	[7] = {"6", "Can Azaldı", "1 kalp haznesi kaybedersin#En fazla 1 kalp haznen varsa Can Arttı hapına dönüşür"}, -- Health Down
+	[8] = {"7", "Can Arttı", "1 kalp haznesi verir"}, -- Health Up
+	[9] = {"8", "Hap Buldum", "Hiçbir etkisi yok"}, -- I Found Pills
+	[10] = {"9", "Ergenlik", "3 tane kullanınca Yetişkin'e dönüşür ve 1 kalp haznesi kazanırsın"}, -- Puberty
+	[11] = {"10", "Şirin Sinek", "Etrafında dönen bir Şirin Sinek verir"}, -- Pretty Fly
+	[12] = {"11", "Menzil Azaldı", "-1 menzil"}, -- Range Down
+	[13] = {"12", "Menzil Arttı", "+1.25 menzil"}, -- Range Up
+	[14] = {"13", "Hız Azaldı", "-0.12 hız"}, -- Speed Down
+	[15] = {"14", "Hız Arttı", "+0.15 hız"}, -- Speed Up
+	[16] = {"15", "Atış Hızı Azaldı", "-0.28 atış hızı"}, -- Tears Down
+	[17] = {"16", "Atış Hızı Arttı", "+0.35 atış hızı"}, -- Tears Up
+	[18] = {"17", "Şans Azaldı", "-1 şans"}, -- Luck Down
+	[19] = {"18", "Şans Arttı", "+1 şans"}, -- Luck Up
+	[20] = {"19", "Işınlanma Hapı", "Rastgele bir odaya ışınlar"}, -- Telepills
+	[21] = {"20", "48 Saat Enerji!", "Aktif eşyanı doldurur ve 1-2 pil verir"}, -- 48 Hour Energy!
+	[22] = {"21", "Kan Kusma", "Canın 1 kırmızı kalbe düşer#{{Heart}} Yere 1-4 kırmızı kalp düşer"}, -- Hematemesis
+	[23] = {"22", "Felç", "2 saniye boyunca hareket edemezsin"}, -- Paralysis
+	[24] = {"23", "Sonsuza dek görebiliyorum!", "{{SecretRoom}} Kattaki gizli oda girişlerini açar"}, -- I can see forever!
+	[25] = {"24", "Feromonlar", "{{Charm}} Odadaki tüm düşmanları ayartır"}, -- Pheromones
+	[26] = {"25", "Hafıza Kaybı", "Kayıpların Laneti gelir ve harita gizlenir"}, -- Amnesia
+	[27] = {"26", "Limon Partisi", "Yere büyük ve zararlı bir birikinti bırakır"}, -- Lemon Party
+	[28] = {"27", "Sen Bi Büyücü müsün?", "30 saniye boyunca çapraz ateş edersin"}, -- R U A Wizard?
+	[29] = {"28", "Ağrı Kesici!", "Oda boyunca darbeler en fazla yarım kalp götürür"}, -- Percs!
+	[30] = {"29", "Bağımlı!", "Oda boyunca her darbe 1 tam kalp götürür"}, -- Addicted!
+	[31] = {"30", "Gev-Şe", "Birkaç saniye boyunca arkanda kaka bırakırsın"}, -- Re-Lax
+	[32] = {"31", "???", "Kat boyunca Dolambaç Laneti gelir"}, -- ???
+	[33] = {"32", "Biri seni büyütür", "Büyürsün"}, -- One makes you larger
+	[34] = {"33", "Biri seni küçültür", "Küçülürsün"}, -- One makes you small
+	[35] = {"34", "İstila!", "Odadaki her kakayı 1 mavi örümceğe çevirir"}, -- Infested!
+	[36] = {"35", "İstila mı?", "Odadaki her düşman için 1 mavi örümcek verir#Düşman yoksa 1-3 örümcek verir"}, -- Infested?
+	[37] = {"36", "Güç Hapı!", "6.5 saniye boyunca hasar almazsın, düşmanlar senden kaçar#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin#Her 2 düşmanda yarım kalbin dolar"}, -- Power Pill!
+	[38] = {"37", "Retro Görüş", "30 saniye boyunca ekran pikselleşir"}, -- Retro Vision
+	[39] = {"38", "Sonsuza Dek Dost!", "3 mavi sinek verir"}, -- Friends Till The End!
+	[40] = {"39", "X-Lax", "Yere kaygan bir birikinti bırakır"}, -- X-Lax
+	[41] = {"40", "Bir şeyler ters...", "{{Slow}} Yere yavaşlatan siyah bir birikinti bırakır"}, -- Something's wrong...
+	[42] = {"41", "Uykum var...", "Odadaki her şey yavaşlar"}, -- I'm Drowsy...
+	[43] = {"42", "Çok heyecanlıyım!!!", "Odadaki her şey hızlanır#Etki 3 kez tekrar eder"}, -- I'm Excited!!
+	[44] = {"43", "Yutt!", "{{Trinket}} Taşıdığın ziyneti yutarsın ve etkisi kalıcı olur"}, -- Gulp!
+	[45] = {"44", "Öğğ!", "200 hasar veren bir İpeka gözyaşı kusarsın"}, -- Horf!
+	[46] = {"45", "Güneşin üstünde yürüyor gibiyim!", "6 saniye boyunca hasar almazsın ama ateş edemezsin"}, -- Feels like I'm walking on sunshine!
+	[47] = {"46", "Geğğrk!", "Son kullandığın hapı geri verir"}, -- Vurp!
+	[48] = {"47", "Gözyaşı Hızı Azaldı", "-0.15 gözyaşı hızı"}, -- Shot speed Down
+	[49] = {"48", "Gözyaşı Hızı Arttı", "+0.15 gözyaşı hızı"}, -- Shot speed Up
+	[50] = {"49", "Deneysel Hap", "Rastgele bir özelliğini artırır, bir özelliğini azaltır"}, -- Experimental Pill
+	[9999] = {"", "Altın Hap", "Rastgele bir hap etkisi verir#Her kullanımda yok olabilir"},
 }
-EID:updateDescriptionsViaTable(repPills, EID.descriptions[languageCode].pills)
+EID.descriptions[languageCode].pills = EID.descriptions[languageCode].pills or {}
+EID:updateDescriptionsViaTable(pills, EID.descriptions[languageCode].pills)
 
-EID.descriptions[languageCode].horsepills={
-	{"0", "Kötü Gaz", "Tüm odayı zehirler"}, -- Bad Gas
-	{"1", "Kötü Kafa", "Sana 2 kalp hasar verir"}, -- Bad Trip
-	{"2", "Çelik Taşaklar", "+4 Ruh Kalbi"}, -- Balls of Steel
-	{"3", "Bombalar Anahtar", "Bomba ve anahtar sayısını birbirleri ile değiştirir#Anahtar ve bomba sayısını 50% arttırır#Altın bomba ve anahtar da değişir"}, -- Bombs are Key
-	{"4", "Patlayıcı İshal", "Bulunduğun yerde mega takip eden troll bomba çıkartır"}, -- Explosive Diarrhea
-	{"5", "Full can", "Full can#+3 Ruh Kalbi"}, -- Full can
-	{"6", "Can Azalt", "↓ -2 HP azalır"}, -- Health Down
-	{"7", "Can Arttır", "↑ +2 boş kalp konteynırı"}, -- HP
-	{"8", "Hap Buldum", "Efekti yok"}, -- I Found Pills
-	{"9", "Ergenlik", "Efekti yok"}, -- Puberty
-	{"10", "Güzel Sinek", "1 Büyük fan sinek {{Collectible279}} yörüngeci çıkartır#Üst limit yok"}, -- Pretty Fly
-	{"11", "Menzil Düşer", "↓ -1.2 Menzil eksilir"}, -- Range down
-	{"12", "Menzil Artar", "↑ +0.9 Menzil"}, -- Range up
-	{"13", "Hız Azalt", "↓ -0.24 Hız eksilir"}, -- Speed down
-	{"14", "Hız Arttır", "↑ +0.3 Hız"}, -- Speed up
-	{"15", "Gözyaşı Azalt", "↓ -0.56 Gözyaşı azalır"}, -- Tears down
-	{"16", "Gözyaşı Arttır", "↑ +0.70 Gözyaşı"}, -- Tears down
-	{"17", "Şans Azalt", "↓ -2 Luck down"}, -- Luck Down
-	{"18", "Şans Arttır", "↑ +2 Şans"}, -- Luck Up
-	{"19", "Işınhap", "Rastgele bir odaya ışınla"}, -- Telepills
-	{"20", "48 Saatlik Enerji!", "Aktif itemini şarj eder#Pil düşürür"}, -- 48 Hour Energy!
-	{"21", "Kan Kusma", "1 kalp konteynırı dışında hepsini boşaltır#Kırmızı kalp çıkartır"}, -- Hematemesis
-	{"22", "Paraliz", "4 saniye hareket edemezsin"}, -- Paralysis
-	{"23", "Sonsuzluğu Görüyorum!", "Kattaki gizli oda girişlerini açar#Full haritalama sağlar"}, -- I can see forever!
-	{"24", "Feromon", "Odadaki tüm düşmanları kalıcı arkadaşcıl yapar"}, -- Pheromones
-	{"25", "Amnezya", "Kat haritasını gizler"}, -- Amnesia
-	{"26", "Limon Partisi", "Odayı dolduran düşmanlara hasar veren sarı bir havuz çıkartır"}, -- Lemon Party
-	{"27", "Sen Büyücü Müsün?", "60 saniye boyunca çapraz ateş et"}, -- R U a Wizard?
-	{"28", "Artılar!", "Oda için sadece yarım kalp hasarı al"},  -- Percs!
-	{"29", "Bağımlı!", "Oda için sadece tam kalp hasarı al"}, -- Addicted!
-	{"30", "Rahatla", "4 saniye boyunca yürüyerek bok çıkart"}, -- Re-Lax
-	{"31", "???", "Kat için Curse of the maze efekti"}, -- ???
-	{"32", "Büyütür", "Çok fazla büyürsün#Hitboxına etki etmez"}, -- One makes you larger
-	{"33", "Küçültür", "Çok fazla küçülürsün#Hitboxın da küçülür"}, -- One makes you small
-	{"34", "Enfeksiyonlandın!", "Odadaki her bok için 2 mavi sinek çıkartır"}, -- Infested!
-	{"35", "Enfeksiyonlandın?", "Odadaki her düşman için 2 mavi örümcek çıkartır#Odada düşman olmadığında 3-6 mavi sinek çıkartır"}, -- Infested?
-	{"36", "Güç Hapı!", "Kısa dokunulmazlık efekti#↑ #7 Hasar#↑ +3 Menzil# oda boyunca sürer"}, -- Power Pill!
-	{"37", "Retro Görüş", "90 Saniyeliğine ekranı pikselleştirir"}, -- Retro Vision
-	{"38", "Sonuna Kadar Arkadaş!", "6 Mavi sinek çıkartır"}, -- Friends Till The End!
-	{"39", "X-Lax", "Uzun süreli kaygan bir havuz çıkartır"}, -- X-Lax
-	{"40", "Bir yanlışlık var...", "Uzun süreli yavaşlatan bir havuz çıkartır"}, -- Something's wrong...
-	{"41", "Başım dönüyor...", "Odadaki tüm düşmanları yavaşlar"}, -- I'm Drowsy...
-	{"42", "Heyecanlıyım!!!", "Odadaki tüm düşmanları hızlandırır"}, --I'm Excited!!!
-	{"43", "Gulp!", "Elindeki trinketi ye ve efektini kalıcı olarak kazan"}, -- Gulp!
-	{"44", "Horf!", "Ipecac gözyaşları atar"}, -- Horf!
-	{"45", "Güneş Işığında Yürüyorum!", "Kısa dokunulmazlık#Tüm düşmanları korkut#2 yenilen düşman yarım kalp iyileştirir"}, -- Feels like I'm walking on sunshine!
-	{"46", "Vurp!", "Son kullanılan hapı at hapı olarak çıkartır"}, -- Vurp!
-	{"47", "Shot speed down", "↓ -0.3 Atış hızı eksilir"}, -- Shot speed down
-	{"48", "Shot speed up", "↑ +0.3 Gözyaşı hızı"}, -- Shot speed up
-	{"49", "Deneysel Hap", "↑ Rastgele 1 özelliği iki kere arttır#↓ Rastgele 1 diğer özelliği iki kere azaltır#PHD ile azalmaz"}, -- Experimental Pill
-	[9999] = {"", "Golden Pill", "Rastgele bir at hapı efekti#Birkaç kullanımdan sonra kendini yok eder"}, -- golden Pill
+---------- Horse Pills ----------
+local horsepills = {
+	[1] = {"0", "Gaz Sancısı", "{{Damage}} Osurup odadaki tüm düşmanlara 5 hasar verir ve onları zehirlersin"}, -- Bad Gas
+	[2] = {"1", "Kötü Kafa", "2 kalp kaybedersin#Seni öldürecekse Tam Can hapına dönüşür"}, -- Bad Trip
+	[3] = {"2", "Çelik Taşaklar", "{{SoulHeart}} 4 ruh kalbi verir"}, -- Balls of Steel
+	[4] = {"3", "Bombalar Anahtardır", "{{Bomb}} Bomba ve anahtar sayını değiş tokuş eder ve ikisini de %50 artırır"}, -- Bombs are Key
+	[5] = {"4", "Patlayıcı İshal", "{{Bomb}} 5 saniye boyunca arkanda her saniye bir dev ve güdümlü bomba bırakırsın"}, -- Explosive Diarrhea
+	[6] = {"5", "Tam Can", "{{Heart}} Kırmızı kalplerini tamamen doldurur ve 3 ruh kalbi verir"}, -- Full Health
+	[7] = {"6", "Can Azaldı", "2 kalp haznesi kaybedersin#En fazla 2 kalp haznen varsa Can Arttı hapına dönüşür"}, -- Health Down
+	[8] = {"7", "Can Arttı", "2 kalp haznesi verir"}, -- Health Up
+	[9] = {"8", "Hap Buldum", "Hiçbir etkisi yok"}, -- I Found Pills
+	[10] = {"9", "Ergenlik", "3 tane kullanınca Yetişkin'e dönüşür ve 1 kalp haznesi kazanırsın"}, -- Puberty
+	[11] = {"10", "Şirin Sinek", "Etrafında dönen bir Büyük Hayran verir"}, -- Pretty Fly
+	[12] = {"11", "Menzil Azaldı", "-2 menzil"}, -- Range Down
+	[13] = {"12", "Menzil Arttı", "+2.5 menzil"}, -- Range Up
+	[14] = {"13", "Hız Azaldı", "-0.24 hız"}, -- Speed Down
+	[15] = {"14", "Hız Arttı", "+0.3 hız"}, -- Speed Up
+	[16] = {"15", "Atış Hızı Azaldı", "-0.56 atış hızı"}, -- Tears Down
+	[17] = {"16", "Atış Hızı Arttı", "+0.7 atış hızı"}, -- Tears Up
+	[18] = {"17", "Şans Azaldı", "-2 şans"}, -- Luck Down
+	[19] = {"18", "Şans Arttı", "+2 şans"}, -- Luck Up
+	[20] = {"19", "Işınlanma Hapı", "Rastgele bir odaya ışınlar"}, -- Telepills
+	[21] = {"20", "48 Saat Enerji!", "Aktif eşyanı doldurur ve 3-4 pil verir"}, -- 48 Hour Energy!
+	[22] = {"21", "Kan Kusma", "Canın 1 kırmızı kalbe düşer#{{Heart}} Yere 4-7 kırmızı kalp düşer"}, -- Hematemesis
+	[23] = {"22", "Felç", "4 saniye boyunca hareket edemezsin"}, -- Paralysis
+	[24] = {"23", "Sonsuza dek görebiliyorum!", "{{SecretRoom}} Kattaki gizli oda girişlerini açar ve tüm haritayı gösterir"}, -- I can see forever!
+	[25] = {"24", "Feromonlar", "Odadaki tüm düşmanları kalıcı dostun yapar"}, -- Pheromones
+	[26] = {"25", "Hafıza Kaybı", "{{CurseLost}} Kayıpların Laneti gelir ve harita gizlenir"}, -- Amnesia
+	[27] = {"26", "Limon Partisi", "Yere dev ve zararlı bir birikinti bırakır"}, -- Lemon Party
+	[28] = {"27", "Sen Bi Büyücü müsün?", "60 saniye boyunca çapraz ateş edersin"}, -- R U A Wizard?
+	[29] = {"28", "Ağrı Kesici!", "{{Timer}} Oda boyunca darbeler en fazla yarım kalp götürür"}, -- Percs!
+	[30] = {"29", "Bağımlı!", "{{Timer}} Oda boyunca her darbe 1 tam kalp götürür"}, -- Addicted!
+	[31] = {"30", "Gev-Şe", "Çok daha uzun süre boyunca arkanda kaka bırakırsın"}, -- Re-Lax
+	[32] = {"31", "???", "{{CurseMaze}} Kat boyunca Dolambaç Laneti gelir"}, -- ???
+	[33] = {"32", "Biri seni büyütür", "Çok büyürsün"}, -- One makes you larger
+	[34] = {"33", "Biri seni küçültür", "Çok küçülürsün"}, -- One makes you small
+	[35] = {"34", "İstila!", "Odadaki her kakayı 2 mavi örümceğe çevirir"}, -- Infested!
+	[36] = {"35", "İstila mı?", "Odadaki her düşman için 2 mavi örümcek verir#Düşman yoksa 2-6 örümcek verir"}, -- Infested?
+	[37] = {"36", "Güç Hapı!", "6.5 saniye boyunca hasar almazsın, düşmanlar senden kaçar#{{Damage}} Ateş edemezsin ama dokunduğun düşmanlara hasar verirsin#Her 2 düşmanda yarım kalbin dolar#Devleşirsin: +7 hasar, +3 menzil"}, -- Power Pill!
+	[38] = {"37", "Retro Görüş", "90 saniye boyunca ekran pikselleşir"}, -- Retro Vision
+	[39] = {"38", "Sonsuza Dek Dost!", "12 mavi sinek verir"}, -- Friends Till The End!
+	[40] = {"39", "X-Lax", "Yere uzun süre kalan kaygan bir birikinti bırakır"}, -- X-Lax
+	[41] = {"40", "Bir şeyler ters...", "{{Slow}} Yere uzun süre kalan yavaşlatan siyah bir birikinti bırakır"}, -- Something's wrong...
+	[42] = {"41", "Uykum var...", "{{Slow}} Odadaki her şey yavaşlar"}, -- I'm Drowsy...
+	[43] = {"42", "Çok heyecanlıyım!!!", "Odadaki her şey hızlanır#30 ve 60 saniye sonra etki tekrarlanır"}, -- I'm Excited!!
+	[44] = {"43", "Yutt!", "{{Trinket}} Taşıdığın ziyneti yutarsın ve etkisi kalıcı olur#{{HealingRed}} Yuttuğun her ziynet için 1 kırmızı kalbin dolar"}, -- Gulp!
+	[45] = {"44", "Öğğ!", "Hasarları 150-400 arası değişen 6 İpeka gözyaşı kusarsın"}, -- Horf!
+	[46] = {"45", "Güneşin üstünde yürüyor gibiyim!", "6.5 saniye boyunca hasar almazsın ama ateş edemezsin#Dokunduğun düşmanlara hasar verirsin"}, -- Feels like I'm walking on sunshine!
+	[47] = {"46", "Geğğrk!", "{{Pill}} Son kullandığın hapı büyük hap olarak geri verir"}, -- Vurp!
+	[48] = {"47", "Gözyaşı Hızı Azaldı", "-0.3 gözyaşı hızı"}, -- Shot speed Down
+	[49] = {"48", "Gözyaşı Hızı Arttı", "+0.3 gözyaşı hızı"}, -- Shot speed Up
+	[50] = {"49", "Deneysel Hap", "Rastgele bir özelliğini artırır, bir özelliğini azaltır (etkisi iki kat)"}, -- Experimental Pill
+	[9999] = {"", "Altın Hap", "Rastgele bir büyük hap etkisi verir#Her kullanımda yok olabilir"},
 }
+EID.descriptions[languageCode].horsepills = EID.descriptions[languageCode].horsepills or {}
+EID:updateDescriptionsViaTable(horsepills, EID.descriptions[languageCode].horsepills)
 
-EID.descriptions[languageCode].CraftingBagContent = "Çantadaki:"
-EID.descriptions[languageCode].CraftingRoomContent = "Odadaki:"
-EID.descriptions[languageCode].CraftingResults = "Sonuçlar:#(Kaydır: TAB(basılı tut) + Ateş △/▽)"
-EID.descriptions[languageCode].CraftingBagModError = "!!! {{ColorRed}}HATA:#{{ColorRed}}Bu özellik şu anda modlu itemleri desteklemiyor"
+---------- Character info ----------
+local CharacterInfo = {
+	[0] = {"Isaac", ""},
+	[1] = {"Magdalene", ""},
+	[2] = {"Cain", ""},
+	[3] = {"Judas", ""},
+	[4] = {"???", "Kırmızı kalbin olamaz#{{SoulHeart}} Can artışları ruh kalbi verir#{{DevilRoom}} Şeytan anlaşmalarında kırmızı kalp yerine 1-2 ruh kalbi ödersin#Kaka kırınca 1 mavi sinek çıkar"},
+	[5] = {"Eve", ""},
+	[6] = {"Samson", ""},
+	[7] = {"Azazel", "Uçarsın#{{Collectible118}} Gözyaşı yerine kısa menzilli bir kan lazeri atarsın"},
+	[8] = {"Lazarus", "Katta ilk kez ölünce:#Lazarus Risen olarak dirilirsin#1 kırmızı kalp haznesi kaybedersin#↑ {{Damage}} +0.5 Hasar"},
+	[9] = {"Eden", "Oyuna her seferinde rastgele özellik ve eşyalarla başlarsın"},
+	[10] = {"The Lost", "Uçarsın#Hayalet gözyaşları atarsın#{{Warning}} Tek darbede ölürsün#{{DevilRoom}} Her odada bir şeytan anlaşması bedava"},
+	[11] = {"Lazarus Risen", "Özelliklerin artar, hasarın 1.4 katına çıkar#Sonraki katta Lazarus'a dönersin"},
+	[12] = {"Black Judas", "{{Damage}} x2 Hasar çarpanı#Kırmızı kalbin olamaz#{{BlackHeart}} Can artışları siyah kalp verir#{{Player3}} Bitirme işaretleri Judas'a yazılır"},
+	[13] = {"Lilith", "Gözyaşı atamazsın#Senin yerine {{Collectible360}} Karabasan ateş eder"},
+	[14] = {"Keeper", "{{CoinHeart}} Para toplayınca canın dolar#En fazla 3 para kalbin olur#Kalpler mavi sineğe dönüşür#{{DevilRoom}} Şeytan anlaşmaları 15 ya da 30 para"},
+	[15] = {"Apollyon", ""},
+	[16] = {"The Forgotten", "Kemikle dövüşürsün, şarj edince fırlatırsın#{{BoneHeart}} En fazla 6 kemik kalbin olur#{{Player17}} {{ButtonRT}} ile The Soul'a geçersin"},
+	[17] = {"The Soul", "Uçar ve hayalet gözyaşları atar#{{SoulHeart}} En fazla 6 ruh ya da siyah kalbi olur#The Forgotten'a zincirlidir, fazla uzaklaşamaz#{{Player16}} {{ButtonRT}} ile The Forgotten'a geçersin"},
+	[18] = {"Bethany", "{{SoulHeart}} Ruh kalpleri canına eklenmez, aktif eşyanı şarj eder"},
+	[21] = {"Tainted Isaac", "Kaide eşyalar iki seçenek arasında değişir#En fazla 8 pasif eşya taşırsın#Fazlasını alınca hangisini bırakacağını {{ButtonRT}} ile seçersin"},
+	[22] = {"Tainted Magdalene", "2 kalpten sonraki kırmızı kalplerin yavaş yavaş erir#Düşmanlara dokununca 6 kat hasar verirsin#{{HalfHeart}} Düşmanlardan bazen 2 saniyede kaybolan yarım kalp düşer#Dokunarak öldürürsen kesin düşer#{{Collectible45}} Ganimetler dışında her şey seni iki kat iyileştirir#{{AngelDevilChance}} Eriyen kalplere aldığın hasar şeytan odası şansını etkilemez"},
+	[23] = {"Tainted Cain", "Dokunduğun kaide eşyalar ganimete dönüşür"},
+	[24] = {"Tainted Judas", "Kırmızı kalbin olamaz#{{BlackHeart}} Can artışları siyah kalp verir"},
+	[25] = {"Tainted ???", "Bomba yerine kaka büyüsü kullanırsın#{{Crafting29}} Hasar verdikçe kaka düşer#{{Collectible715}} Sıradaki büyüyü saklayabilirsin"},
+	[26] = {"Tainted Eve", "Ateş ettikçe kalplerin pıhtıya dönüşür#Her kalpten farklı bir pıhtı çıkar#Pıhtıların canı zamanla azalır#{{ButtonRT}} basılı tutunca pıhtılar yerinde kalır#Yarım kalple pıhtısız kalırsan bıçakla saldırırsın, iyileşip odadan çıkınca geçer"},
+	[27] = {"Tainted Samson", "Hasar verdikçe ve aldıkça cinnet dolar#{{Timer}} Cinnet 5 saniye sürer:#↑ {{Speed}} +0.4 Hız#↓ {{Tears}} x0.5 Atış Hızı çarpanı#↑ {{Tears}} +2 Atış Hızı#↑ {{Damage}} +3 Hasar#Sadece yakından vurursun ve mermileri geri çevirirsin#{{Timer}} Öldürdüğün her düşman süreyi 1 saniye uzatır, kısa süre hasar almazsın"},
+	[28] = {"Tainted Azazel", "Şarja başlarken kan hapşırırsın#Hapşırığın isabet ederse yarı sürede şarj olursun#Hapşırığın 1.5 kat hasar verir#{{BrimstoneCurse}} Hapşırdığın düşmanlar kan lazerinden daha çok hasar alır#Lanetli düşmanlar ölünce patlar ve laneti yakındakilere bulaştırır"},
+	[29] = {"Tainted Lazarus", "İki halin var, ikisinin eşyaları ve canı ayrı#Oda temizlendiğinde ya da {{NameOnlyC711}} kullanınca diğerine geçersin"},
+	[30] = {"Tainted Eden", "Hasar alınca özelliklerin, eşyaların, ziynetin, kart ve hapların yeniden zarlanır#Yeni eşyalar aynı havuzdan gelir#Kendine verdiğin hasar sayılmaz"},
+	[31] = {"Tainted Lost", "{{Card51}} Çıkan kartlar %10 ihtimalle Kutsal Kart olur#Kalitesi {{Quality2}} ve altındaki eşyalar %20 ihtimalle yeniden zarlanır#Sadece saldırı eşyaları çıkar"},
+	[32] = {"Tainted Lilith", "Ateş edince fetüs fırlar ve yakındakilere 3 kat hasar verir#Tuşu basılı tutarsan dışarıda kalır ve en yakın düşmana ateş eder"},
+	[33] = {"Tainted Keeper", "En fazla 2 para kalbin olur#Düşmanlardan 2 saniyede kaybolan paralar düşer#Kaide eşyaların çoğu 15 para#Şeytan ve melek eşyaları 15 ya da 30 para#Dükkanlara anahtarsız girersin, içlerinde daha çok ürün olur"},
+	[34] = {"Tainted Apollyon", ""},
+	[35] = {"Tainted Forgotten", "The Forgotten hareket edemeyen bir kemik yığınıdır#The Soul onu taşır ve 3 kat hasarla fırlatır#Sadece The Soul hasar alır#Bombalar The Forgotten'ın yanına bırakılır#Kırmızı kalbin olamaz#{{SoulHeart}} Can artışları ruh kalbi verir"},
+	[36] = {"Tainted Bethany", "{{Heart}} Kırmızı kalpler aktif eşyanı şarj eder#Kırmızı kalbin olamaz#{{SoulHeart}} Can artışları ruh kalbi ve kan şarjı verir#Özelliklerin %25 daha az artar"},
+	[37] = {"Tainted Jacob", "Dark Esau seni kovalar, yaklaşınca üstüne atılır#Atılırken düşmanlara çok hasar verir#Sana çarparsa hayalet olursun, kat sonuna kadar tek darbede ölürsün#Hayaletken her odada bir şeytan anlaşması bedava"},
+	[38] = {"Dead Tainted Lazarus", "İki halin var, ikisinin eşyaları ve canı ayrı#Oda temizlendiğinde ya da {{NameOnlyC711}} kullanınca diğerine geçersin"},
+	[39] = {"Tainted Jacob's Soul", "Uçarsın#Hayalet gözyaşları atarsın#{{Warning}} Tek darbede ölürsün#{{Warning}} Dark Esau sana çarparsa ölürsün#{{DevilRoom}} Her odada bir şeytan anlaşması bedava#Sonraki katta Tainted Jacob'a dönersin"},
+	[40] = {"Tainted Forgotten Soul", "The Forgotten hareket edemeyen bir kemik yığınıdır#The Soul onu taşır ve 3 kat hasarla fırlatır#Sadece The Soul hasar alır#Bombalar The Forgotten'ın yanına bırakılır#Kırmızı kalbin olamaz#{{SoulHeart}} Can artışları ruh kalbi verir"},
+}
+EID.descriptions[languageCode].CharacterInfo = EID.descriptions[languageCode].CharacterInfo or {}
+EID:updateDescriptionsViaTable(CharacterInfo, EID.descriptions[languageCode].CharacterInfo)
 
+---------- Tainted ??? poop spells ----------
+local poopSpells = {
+	[1] = {"Kaka", "Ganimet düşürebilen sıradan kaka"},
+	[2] = {"Mısırlı Kaka", "Kırılana kadar mavi sinek çıkarır"},
+	[3] = {"Yanan Kaka", "Dokunan düşmanlara hasar verir#Kırılınca yerinde ateş kalır"},
+	[4] = {"Taş Kaka", "Fırlatınca 3 kez hasar verebilir#Zor kırılır"},
+	[5] = {"Kokan Kaka", "Zehirli gaz yayar#{{Warning}} Gaz ateşe değince patlar!"},
+	[6] = {"Siyah Kaka", "{{Slow}} Yavaşlatan bir birikinti bırakır#{{Confusion}} Kırılınca bütün düşmanlara 10 hasar verip sersemletir"},
+	[7] = {"Kutsal Kaka", "{{Collectible543}} Beyaz kaka bırakır#Halenin içindeyken:#↑ {{Damage}} x1.2 Hasar çarpanı#↑ {{Tears}} x2.5 Atış Hızı çarpanı#Gözyaşların güdümlü olur#Darbeleri %50 ihtimalle engeller"},
+	[8] = {"Kahverengi Birikinti", "Arkanda birikinti bırakırsın#Üstünde dururken atış hızın ve hasarın artar#Başka bir kakaya değerse onun özelliğini alır"},
+	[9] = {"Osuruk", "Yakındaki düşman ve mermileri iter, zehirli gaz bırakır#{{Warning}} Gaz ateşe değince patlar!"},
+	[10] = {"Bomba", "Fırlatabildiğin sıradan bomba"},
+	[11] = {"Patlamalı İshal", "Peş peşe 5 yanan bomba bırakırsın"},
+	["Unknown"] = {"{{PoopSpell1}}", "Bilinmeyen Kaka", "Bu kakanın ne yaptığı bilinmiyor"},
+}
+EID.descriptions[languageCode].poopSpells = EID.descriptions[languageCode].poopSpells or {}
+EID:updateDescriptionsViaTable(poopSpells, EID.descriptions[languageCode].poopSpells)
 
+---------- Sacrifice Room ----------
+local sacrifice = {
+	[1] = {"1", "", "{{Coin}} %50 ihtimalle 1 para"},
+	[2] = {"2", "", "{{Coin}} %50 ihtimalle 1 para"},
+	[3] = {"3", "", "{{AngelRoom}} %67 ihtimalle melek odası şansın artar"},
+	[4] = {"4", "", "{{Chest}} %50 ihtimalle rastgele 1 sandık"},
+	[5] = {"5", "", "{{Coin}} %33 ihtimalle 3 para#{{AngelRoom}} %67 ihtimalle melek odası şansın artar"},
+	[6] = {"6", "", "{{AngelRoom}} %33 ihtimalle şeytan ya da melek odasına ışınlanırsın#{{Chest}} %67 ihtimalle rastgele 1 sandık"},
+	[7] = {"7", "", "{{AngelRoom}} %33 ihtimalle melek odası eşyası#{{SoulHeart}} %67 ihtimalle 1 ruh kalbi"},
+	[8] = {"8", "", "{{Bomb}} 7 trol bomba"},
+	[9] = {"9", "", "{{BossRoom}} Uriel ortaya çıkar"},
+	[10] = {"10", "", "{{SoulHeart}} %50 ihtimalle 7 ruh kalbi#{{Coin}} %50 ihtimalle 30 para"},
+	[11] = {"11", "", "{{BossRoom}} Gabriel ortaya çıkar"},
+	[12] = {"12", "", "{{Warning}} %50 ihtimalle Karanlık Oda'ya ışınlanırsın"},
+}
+EID.descriptions[languageCode].sacrifice = EID.descriptions[languageCode].sacrifice or {}
+EID:updateDescriptionsViaTable(sacrifice, EID.descriptions[languageCode].sacrifice)
 
--- If Debug enabled, add overwrite tables to the languagepack in order for the language completion script to be able to compare them
-if EID.enableDebug then
-	EID.descriptions[languageCode].repCollectibles = repCollectibles
-	EID.descriptions[languageCode].repTrinkets = repTrinkets
-	EID.descriptions[languageCode].repCards = repCards
-	EID.descriptions[languageCode].repPills = repPills
-end
+---------- Dice Room ----------
+local dice = {
+	[1] = {"1", "", "Üstündeki bütün eşyalar, aynı havuzdan başkalarıyla değişir"},
+	[2] = {"2", "", "Odadaki bütün ganimetler değişir"},
+	[3] = {"3", "", "Kattaki bütün ganimet ve ziynetler değişir"},
+	[4] = {"4", "", "Kattaki bütün kaide eşyalar değişir"},
+	[5] = {"5", "", "Kat baştan başlar, bütün odalar değişir"},
+	[6] = {"6", "", "Hem üstündeki hem kattaki bütün eşya, ganimet ve ziynetler değişir"},
+}
+EID.descriptions[languageCode].dice = EID.descriptions[languageCode].dice or {}
+EID:updateDescriptionsViaTable(dice, EID.descriptions[languageCode].dice)
+
+---------- Conditional descriptions ----------
+local ConditionalDescs = {
+	["1000.76.1"] = "{{Warning}} Sadece zara basan karakterin eşyaları yeniden zarlanır",
+	["1000.76.6"] = "{{Warning}} Birlikte oynarken herkesin eşyaları yeniden zarlanır!",
+	["2 of Hearts Blood Charges"] = "{1} ile kan şarjını ikiye katlar",
+	["20/20"] = "{1} varken atış hızın düşmez",
+	["4.5 Volt Multiple"] = "İkinci aktif eşyan, ilki dolmadan şarj olmaz",
+	["4.5 Volt Timed"] = "Süreyle şarj olan eşyalarda işe yaramaz",
+	["5.70.28"] = "Öne ve yanlara ateş edersin", -- Percs!
+	["5.100.2 (Copies)"] = "Aynı anda 1 gözyaşı daha atarsın#Atış hızın bir daha düşmez", -- The Inner Eye
+	["5.100.7"] = "{1} sürerken hasarın 1.5 katına çıkar", -- Blood of the Martyr
+	["5.100.34"] = "↑ {{Damage}} x1.5 Hasar çarpanı", -- The Book of Belial
+	["5.100.45"] = "Diğer oyuncuların da yarım kalbini doldurur", -- Yum Heart
+	["5.100.64 (Copies)"] = "Her yenisi fiyatları biraz daha düşürür", -- Steam Sale
+	["5.100.81"] = "Kırmızı kalbi olmayan karakterler 1 ruh ya da siyah kalple kalır", -- Dead Cat
+	["5.100.116 (1 Room)"] = "1 odalık eşyalar, oda temizlenene kadar 15 saniyede bir dolar", -- 9 Volt
+	["5.100.116 (Timed)"] = "Süreyle şarj olan eşyalar yarı dolu başlar", -- 9 Volt
+	["5.100.118 (Copies)"] = "Birden fazlası ışını büyütür ve daha çok hasar verir", -- Brimstone
+	["5.100.122"] = "{1} ile 1 kırmızı kalpte de çalışır", -- Whore of Babylon
+	["5.100.135 (Hard Mode)"] = "{{HardMode}} Zor modda daha az para verir", -- IV Bag
+	["5.100.135 (PHD)"] = "{1} varken 2-3 para verir", -- IV Bag
+	["5.100.153 (Copies)"] = "Aynı anda 2 gözyaşı daha atarsın#Atış hızın daha da düşmez", -- Mutant Spider
+	["5.100.188"] = "{1} ile hasarı 7.5 olur", -- Abel
+	["5.100.201"] = "{1} eşyasını doldurur", -- Iron Bar
+	["5.100.205 (Wafer)"] = "Sadece yarım kalp harcar", -- Sharp Plug
+	["5.100.208"] = "Zor modda şampiyon çıkma ihtimali %20", -- Champion Belt
+	["5.100.224 (Copies)"] = "İkincisi sadece +0.5 atış hızı verir", -- Cricket's Body
+	["5.100.230 (Bethany)"] = "{1} yarım kalple kalır", -- Abaddon
+	["5.100.230 (Keeper)"] = "{1} 1 para kalbiyle kalır", -- Abaddon
+	["5.100.230 (Tainted Bethany)"] = "{1} kan şarjlarını kaybetmez", -- Abaddon
+	["5.100.240"] = "{1} eşyayı bıraksa da özellikleri eski haline dönmez", -- Experimental Treatment
+	["5.100.245"] = "{1} yüzünden atış hızın düşmez", -- 20/20
+	["5.100.245 (Copies)"] = "Aynı anda 1 gözyaşı daha atarsın#Atış hızın daha da düşmez", -- 20/20
+	["5.100.245 (Keeper)"] = "↑ {{Tears}} Atış hızın artar#↑ Gözyaşların daha az dağılır#↓ {{Damage}} x0.8 Hasar çarpanı", -- 20/20
+	["5.100.246"] = "{{SuperSecretRoom}} Süper gizli odayı haritada gösterir", -- Blue Map
+	["5.100.260"] = "{1} seni artık ışınlamaz", -- Black Candle
+	["5.100.297"] = {"Taşıma Kolisi kilidini açar", "Hiçbir şey"}, -- Pandora's Box
+	["5.100.297 (Greed)"] = "{{GreedMode}} Açgözlü modunda kata göre ödüller:#Bodrum: 2{{Bomb}} + 2{{Key}}#Mağaralar: Boss eşyası + 2{{SoulHeart}}#Derinler: 20{{Coin}}#Rahim: 2 boss eşyası#Sheol: Şeytan eşyası + 1{{BlackHeart}}#Dükkan/Ultra Açgözlü: 1{{Coin}}", -- Pandora's Box
+	["5.100.316"] = "Artık {1} yüzünden ışınlanmazsın", -- Cursed Eye
+	["5.100.333"] = "{{SuperSecretRoom}} Süper gizli odayı haritada gösterir", -- The Mind
+	["5.100.344"] = "{{GreedMode}} Açgözlü modunda 1 siyah kalp ve 3 bomba verir", -- Match Book
+	["5.100.358 (Copies)"] = "Ortadan 1 gözyaşı daha atarsın", -- The Wiz
+	["5.100.360"] = "{{Damage}} {1} ile senin kadar hasar verir", -- Incubus
+	["5.100.416"] = "{{GreedMode}} Açgözlü modunda da 999 para taşıyabilirsin", -- Deep Pockets
+	["5.100.482"] = "Tainted karakterler başka bir Tainted karaktere dönüşür", -- Clicker
+	["5.100.483"] = "{{GoldenBomb}} Altın bomban varsa harcanır ama bir kez daha kullanabilirsin", -- Mama Mega!
+	["5.100.483 (Greed)"] = "{{GreedMode}} Her dalgada değil, odada bir kez patlar", -- Mama Mega!
+	["5.100.501"] = "{1} daha çok para kalbi alabilir#Can artışları her 25 paran için 1 hazne daha verir", -- Greed's Gullet
+	["5.100.501 (Deep Pockets)"] = "99'u geçen her 100 para için +1 kalp haznesi", -- Greed's Gullet
+	["5.100.514"] = "{{GreedMode}} Açgözlü modunda bazı düşman ve mermiler ara sıra donar#Donan mermiler yok olur", -- Broken Modem
+	["5.100.521"] = "{{Collectible376}} Bedava aldığın eşyanın yerine yenisi konmaz", -- Coupon
+	["5.100.523"] = "{1} için pasif eşya sayılır", -- Moving Box
+	["5.100.531 (Copies)"] = "İkincisi sadece +1 hasar verir", -- Haemolacria
+	["5.100.535"] = "{{GreedMode}} Boss dalgalarında kalkan vermez, sadece Ultra Açgözlü'de verir", -- Blanket
+	["5.100.549"] = "Sadece +0.4 atış hızı verir", -- Brittle Bones
+	["5.100.580"] = "{{GreedMode}} Açgözlü modunda özel oda nadiren açılır#{{SuperSecretRoom}} Yine de süper gizli odayı bulmaya yarar", -- Red Key
+	["5.100.600"] = "{1} ile atış hızın 1.2 katına çıkar", -- Eye Drops
+	["5.100.642"] = "The Lost ile tek kullanımlıktır#Bulunduğun odanın havuzundan bir eşya verir", -- Magic Skin
+	["5.100.644"] = "{1} eşyayı bıraksa da artan özelliği düşmez", -- Consolation Prize
+	["5.100.694"] = "{1} ile de çalışır, 4 darbeye dayanırsın", -- Heartbreak
+	["5.100.694 (Keeper)"] = "Keeper ile:#↑ {{Damage}} Her kırık kalp için +0.25 Hasar#{{BrokenHeart}} +1 kırık kalp#{{BrokenHeart}} Ölümcül her darbe +1 kırık kalp verir#{{Warning}} 3 kırık kalpte ölürsün", -- Heartbreak
+	["5.100.694 (Tainted Keeper)"] = "{{Warning}} {1} bunu alınca tek darbede ölür", -- Heartbreak
+	["5.100.705"] = "İçinden geçtiğin her mermi ve düşman için geçici +1 hasar", -- Dark Arts
+	["5.100.710"] = {"Tuşu basılı tutup savurarak ganimet toplarsın#8 ganimetle bir eşya üretir#Ganimetler ne kadar değerliyse eşya o kadar kaliteli olur#Torba doluyken {{ButtonRT}} ile sırayı kaydırır, değişecek ganimeti seçersin#Torba dolunca tuşu basılı tutarsan görünen eşyayı üretirsin"}, -- Bag of Crafting
+	["5.100.711"] = "Lazarus'un diğer haline geçersin", -- Flip
+	["5.100.713"] = {"Bütün pıhtıları can çubuğuna geri çağırır#Fazla pıhtılar yalnızca yanına gelir#{{Timer}} 1 saniyede dolar"}, -- Sumptorium
+	["5.100.722"] = {"{{Chained}} Dark Esau'yu zincirler#5 saniye sonra ya da tekrar kullanınca kurtulup sana doğru atılır"}, -- Anima Sola
+	["5.100.728"] = "{{Damage}} {1} ile senin kadar hasar verir", -- Gello
+	["5.300.5"] = "Rastgele bir boss odasına ışınlar", -- IV - The Emperor
+	["5.300.10"] = "Dükkan yoksa rastgele bir odaya ışınlar", -- IX - The Hermit
+	["5.300.15"] = "{{GreedMode}} Açgözlü modunda {{DemonBeggar}} şeytan dilenci çıkarır", -- XIV - Temperance
+	["5.300.16"] = "↑ {{Damage}} x1.5 Hasar çarpanı", -- XV - The Devil
+	["5.300.18"] = "Hazine odası yoksa rastgele bir odaya ışınlar", -- XVII - The Stars
+	["5.300.18 (Greed)"] = "{{GreedMode}} {{TreasureRoom}} Rastgele bir hazine odasına ışınlar", -- XVII - The Stars
+	["5.300.18 (Late Greed)"] = "{{GreedMode}} Katın ilk odasına ışınlar", -- XVII - The Stars
+	["5.300.19"] = "{{GreedMode}} Katın ilk odasına ışınlar", -- XVIII - The Moon
+	["5.300.20"] = "{{GreedMode}} Açgözlü modunda sadece canını doldurur ve 100 hasar verir", -- XIX - The Sun
+	["5.300.48"] = "BEN HATA odasına ışınlar#{{NameOnlyC286}} ve ? Kartı yok olur", -- ? Card
+	["5.300.74"] = "{{GreedMode}} Katın ilk odasına ışınlar", -- XVIII - The Moon?
+	["5.300.83"] = "{{GreedMode}} Açgözlü modunda özel oda nadiren açılır#{{SuperSecretRoom}} Yine de süper gizli odayı bulmaya yarar", -- Soul of Cain
+	["5.350.23"] = "{{Warning}} Üstündeyken {{SacrificeRoom}} kurban odasında ölürsen The Lost açılır", -- Missing Poster
+	["5.350.34"] = "{{GreedMode}} Açgözlü modunda sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 kalp daha çıkar", -- Child's Heart
+	["5.350.36"] = "{{GreedMode}} Açgözlü modunda sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 anahtar daha çıkar", -- Rusted Key
+	["5.350.41"] = "{{GreedMode}} Açgözlü modunda sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 bomba daha çıkar", -- Match Stick
+	["5.350.44"] = "{{GreedMode}} Açgözlü modunda sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 hap daha çıkar", -- Safety Cap
+	["5.350.45"] = "{{GreedMode}} Açgözlü modunda sandık, işaretli kaya ve makinelerden %33 ihtimalle 1 kart daha çıkar", -- Ace of Spades
+	["5.350.72"] = "{{GreedMode}} Açgözlü modunda ganimetlerin pil olma ihtimali %10 artar#{{Battery}} Dalga bitince %5 ihtimalle aktif eşyan 1 şarj daha dolar", -- Watch Battery
+	["5.350.100 (Bethany)"] = "{1} ruh şarjlarıyla da çalışır", -- Vibrant Bulb
+	["5.350.100 (Tainted Bethany)"] = "{1} kan şarjlarıyla da çalışır", -- Vibrant Bulb
+	["5.350.101 (Bethany)"] = "Ruh şarjı sayılmaz", -- Dim Bulb
+	["5.350.101 (Tainted Bethany)"] = "Kan şarjı sayılmaz", -- Dim Bulb
+	["5.350.101 (Timed)"] = "Süreyle şarj olan eşyalarda işe yaramaz", -- Dim Bulb
+	["5.350.120"] = "{{GreedMode}} Boss dalgalarında şarj etmez, sadece Ultra Açgözlü'de eder", -- Hairpin
+	["5.350.125"] = "Oyuncular arasında da elektriklenme olur", -- Extension Cord
+	["5.350.162"] = "{{GreedMode}} Açgözlü modunda dalga bitince %50 ihtimalle {{Player7}} Azazel'e dönüşürsün#{{Timer}} Sonraki dalganın sonuna kadar sürer", -- Azazel's Stump
+	["5.350.172"] = "{1} ışınlanma etkisini kaldırır", -- Cursed Penny
+	["9 Volt 1 Room"] = "Oda temizlenene kadar 15 saniyede bir dolar",
+	["9 Volt Timed"] = "Kullanınca şarjı yarıdan başlar",
+	["? + Blank Pedestal"] = "? Kartı ile kullanırsan BEN HATA odasına ışınlanırsın, ikisi de yok olur",
+	["? Card Single Use"] = "? Kartı ile kullanırsan tek kullanımlık eşyalar harcanmaz",
+	["Almost No Effect"] = "{1} ile pek işe yaramaz",
+	["Binge Eater Healing"] = "{{HealingRed}} 2 kalp doldurur",
+	["Black Feather"] = "↑ {{Damage}} +0.5 Hasar",
+	["Black Lotus Black"] = "Can yerine 1 ruh kalbi ve 2 siyah kalp",
+	["Black Lotus Soul"] = "Can yerine 2 ruh kalbi ve 1 siyah kalp",
+	["Both Peppers"] = "{1} varken %12.5 ihtimalle alev de çıkar, 7 şansta her atışta çıkar",
+	["Brimstone Ipecac"] = "Lazerin hasarı 2 artar ve çarptığı yerde patlar",
+	["Brimstone Mom's Knife"] = "Asıl silahın {1} olur#Şarj ettikçe daha çok bıçak fırlatırsın",
+	["Brimstone Pop!"] = "Lazer kısalır, ucundan {1} gözyaşları çıkar",
+	["Brimstone Proptosis"] = "Lazer yakındakilere 6 kat hasar verir, uzaklaştıkça zayıflar",
+	["Bulb Multiple"] = "Sadece birinci aktif eşyana bakar",
+	["Bulb Zero"] = "Şarjsız aktif eşyalar sayılmaz",
+	["Can't Be Charged"] = "{1} ile şarj olmaz",
+	["Can't Be Duplicated"] = "Kopyalanamaz",
+	["Can't Charge"] = "{1} bununla şarj olmaz",
+	["Chocolate Milk Marked"] = "Nişan uzaklaştıkça atışın güçlenir",
+	["Chocolate Milk Overrides"] = "↑ {{Tears}} x1.25 Atış Hızı çarpanı",
+	["Damage Multiplier Stack"] = "Hasar çarpanları üst üste binmez",
+	["Dies on Use"] = "{{Warning}} {1} bunu kullanırsa ölür",
+	["Different Effect"] = "{{ColorSilver}}{1} ile farklı çalışır{{CR}}",
+	["Epic Fetus Brimstone"] = "Asıl silahın {1} olur#Füzeler patlayınca 10 lazer çıkar",
+	["Epic Fetus Mom's Knife"] = "Asıl silahın {1} olur#Füzeler patlayınca 10 bıçak çıkar",
+	["Epic Fetus Soy Milk"] = "Füzeler hızlanmaz ama hasarları çok azalır",
+	["Eye of Belial Dr. Fetus"] = "Bombalar düşmanları delip 2.5 kat hasar verir#Güdümlü olmazlar, patlama hasarı da artmaz",
+	["Eye of the Occult Beam"] = "Kendiliğinden ateş edersin, lazer nişana doğru kıvrılır",
+	["Fork Blood Charges"] = "Oda temizlendiğinde %10 ihtimalle 1 kan şarjı kazanırsın",
+	["Ghost Pepper Fart"] = "Osurduğunda arkandan alev çıkar",
+	["Golden Poop Chance"] = "Altın kaka da çıkabilir",
+	["Golden Poop Jar"] = "1 şarjla kullanınca altın kaka da çıkabilir",
+	["Haemolacria Brimstone"] = "Asıl silahın {1} olur#Gözyaşları 4-7 lazere bölünür",
+	["Health Up Blood Charges"] = "+{1} kan şarjı",
+	["Health Up Soul Charges"] = "+{1} ruh şarjı",
+	["Hemoptysis"] = "{1} ile de çalışır",
+	["Ice Tears"] = "Dondurmak öldürmek sayılmaz",
+	["Keeper 0-1"] = "{1} ile 0-1 para verir",
+	["Ludovico Ipecac"] = "Gözyaşının hasarı 2 artar ama patlamaz ve zehirlemez",
+	["Lullaby Clots"] = "(Pıhtılar dahil)",
+	["Lullaby Incubus"] = "(Karabasan dahil)",
+	["Mongo Babies"] = "{1} bunu taklit edebilir",
+	["Mother's Kiss Bone"] = "Üstündeyken {{BoneHeart}} +1 kemik kalp",
+	["Mother's Kiss Coin"] = "Üstündeyken {{CoinHeart}} +1 para kalbi#Para kalbi sınırın 1 artar",
+	["Mother's Kiss Soul"] = "Üstündeyken {{SoulHeart}} +1 ruh kalbi",
+	["No Champion Drops"] = "{{GreedMode}} Açgözlü modunda şampiyonlardan ganimet düşmez!",
+	["No Effect"] = "{1} ile işe yaramaz",
+	["No Effect (Copies)"] = "İkincisi işe yaramaz",
+	["No Effect (Familiars)"] = "Dostlara ayrıca etki etmez",
+	["No Effect (Greed)"] = "{{GreedMode}} Açgözlü modunda işe yaramaz",
+	["No Effect From"] = "{1} buna etki etmez",
+	["No Effect Replace"] = "{{Warning}} {1} ile işe yaramaz",
+	["Overridden"] = "{1} varken etkisiz kalır",
+	["Overrides"] = "Bu varken {1} etkisiz kalır",
+	["Proptosis Anti-Gravity"] = "Gözyaşları havada beklerken zayıflamaz",
+	["Room to Wave"] = "{{GreedMode}} Açgözlü modunda oda yerine dalga sayılır",
+	["Sacrificial Abyss"] = "{{NameOnlyC706}} çekirgeleri de dost sayılır",
+	["Sacrificial Angels"] = "{1} kurban edilirse 2 siyah kalp çıkar",
+	["Sacrificial Clots"] = "Pıhtılar kuruşa dönüşür",
+	["Sacrificial Conception"] = "{1} ile gelen dostlar kurban edilebilir, sonra geri gelir",
+	["Sacrificial Item Wisps"] = "{{NameOnlyC712}} ile gelen dostları da kurban edebilirsin#Bütün {{NameOnlyC712}} ruh alevleri {{HalfSoulHeart}} yarım ruh kalbine dönüşür",
+	["Sacrificial Nugget"] = "Kahverengi sinekler kuruşa dönüşür",
+	["Sacrificial Plum"] = "Çağırdığın Baby Plum da dost sayılır, flüt elinden gitmez",
+	["Sacrificial Quints"] = "Beşizlerden biri kurban edilirse {{NameOnlyC661}} gider",
+	["Sacrificial Star"] = "{{NameOnlyC651}} da dost sayılır",
+	["Sacrificial Void"] = "{{NameOnlyC477}} yuttuysa tekrar tekrar kullanabilirsin",
+	["Salvaging Bonus"] = "Ganimete çevirdiğin eşyalar için de geçerli",
+	["Salvaging Lucky Toe"] = "Ganimete çevirdiğin eşyalardan %66 ihtimalle 1 ganimet daha çıkar",
+	["Sparks Arc Back"] = "Elektrik aynı düşmana geri sıçrayabilir",
+	["Sparks Arc Count"] = "Elektrik 2 düşmana daha sıçrayabilir",
+	["Sparks Arc Length"] = "Kıvılcımlar daha uzağa sıçrar",
+	["Sparks Damage"] = "Elektrik %50 fazla hasar verir",
+	["Spirit Sword C Section"] = "Asıl silahın {1} olur#Fetüsler kılıç taşır ve dönerek saldırır",
+	["Spirit Sword Ipecac"] = "Kılıcın hasarı 6 artar ve zehirler ama patlamaz#Kılıçtan çıkan ışınlar patlar",
+	["Spirit Sword Mom's Knife"] = "Asıl silahın {1} olur#Dönerek saldırınca kılıç fırlar",
+	["Spirit Sword Technology"] = "Kılıç ışın kılıcı olur, mermileri geri yansıtabilir",
+	["Stem Cell Blood Charges"] = "Her yeni katta 1 kan şarjı kazanırsın",
+	["Suicide 1"] = "{1} ölümünü engelleyemez",
+	["Suicide 2"] = "{1} kaynaklı ölüm engellenemez",
+	["Super Bandage Black"] = "Can yerine 2 ruh kalbi ve 1 siyah kalp",
+	["Super Bandage Soul"] = "Can yerine 3 ruh kalbi",
+	["Tainted Revive"] = "{1} olarak dirilirsin",
+	["Technology 2 One Eye"] = "{1} varken gözyaşı yerine sadece lazer atarsın",
+	["Technology Ipecac"] = "Lazerin hasarı 2 artar ve çarptığı yerde patlar",
+	["Vampire Blood Charges"] = "Öldürdüğün her 13 düşman 1 kan şarjı verir",
+	["Void Single Use"] = "Tek kullanımlık eşyalar bir kez çalışır",
+	["White Poop"] = "Onun yerine beyaz kaka çıkar",
+	["White Poop Chance"] = "Beyaz kaka da çıkabilir",
+	["White Poop Jar"] = "1 şarjla kullanınca beyaz kaka çıkar",
+}
+EID.descriptions[languageCode].ConditionalDescs = EID.descriptions[languageCode].ConditionalDescs or {}
+EID:updateDescriptionsViaTable(ConditionalDescs, EID.descriptions[languageCode].ConditionalDescs)
+
+---------- Interface texts ----------
+EID.descriptions[languageCode].AchievementWarningText = "Başarımlar kapalı!#Başarım açabilmek için önce bütün modlar kapalıyken Mom'u (Derinler II) yenmen gerekiyor.#(Mom'u yendiysen bu yazıya aldırma)#(Bu uyarıyı EID ayarlarından kapatabilirsin)"
+EID.descriptions[languageCode].AchievementWarningTitle = "{{ColorYellow}}{{Warning}} DİKKAT {{Warning}}"
+EID.descriptions[languageCode].BlankCardEffect = "Boş Kart ile:"
+EID.descriptions[languageCode].CraftingBagContent = "Torba:"
+EID.descriptions[languageCode].CraftingBagQuality = "Torbanın kalitesi:"
+EID.descriptions[languageCode].CraftingBestQuality = "En iyi kalite:"
+EID.descriptions[languageCode].CraftingFloorContent = "Kat:"
+EID.descriptions[languageCode].CraftingHideKey = "Gizle:"
+EID.descriptions[languageCode].CraftingIsHidden = "Şu an gizli ({1} ile göster)"
+EID.descriptions[languageCode].CraftingMore = "...+{1} tane daha"
+EID.descriptions[languageCode].CraftingNumAvailableItems = "8 ganimetin {1} tanesi var"
+EID.descriptions[languageCode].CraftingPreviewKey = "Önizle:"
+EID.descriptions[languageCode].CraftingResults = "(Gezin: {{CONFIG_BoC_Toggle}} + {{ButtonY}} {{ButtonA}}, Kilitle: {{ButtonX}}, Yenile: {{ButtonB}}, Torbayı sıfırla: {{ButtonRB}} basılı tut, Ara: {1})"
+EID.descriptions[languageCode].CraftingRoomContent = "Oda:"
+EID.descriptions[languageCode].CraftingSearch = "Ara:"
+EID.descriptions[languageCode].CraftingWarningAvailableItems = "Ne çıkacağını görmek için en az 8 ganimet lazım!"
+EID.descriptions[languageCode].EternalD6Rolls = "Kalan zar hakkı: {1}"
+EID.descriptions[languageCode].ExperimentalPillFalsePHD = "Hiçbir özelliğin artmaz"
+EID.descriptions[languageCode].ExperimentalPillPHD = "Hiçbir özelliğin azalmaz"
+EID.descriptions[languageCode].FalsePHDDamage = "↑ {{Damage}} +0.6 Hasar"
+EID.descriptions[languageCode].FalsePHDHeart = "{{BlackHeart}} 1 siyah kalp çıkarır"
+EID.descriptions[languageCode].FalsePHDHorseDamage = "↑ {{Damage}} +1.2 Hasar"
+EID.descriptions[languageCode].FlipItemToggleInfo = "(Açıklaması için {{CONFIG_BoC_Toggle}} basılı tut)"
+EID.descriptions[languageCode].GlitchedCrownToggleInfo = "(Sonraki açıklama için {{CONFIG_BoC_Toggle}} bas: {1})"
+EID.descriptions[languageCode].GlowingHourglassTransformed = "Sonraki katta yine Parlak Kum Saati olur"
+EID.descriptions[languageCode].ModdedRecipesWarningText = "Mod eşyaları varken torbadan çıkacak eşya yanlış görünebilir!#Doğrusunu görmek için REPENTOGON kur#(Bu uyarıyı EID ayarlarından kapatabilirsin)"
+EID.descriptions[languageCode].OldGameVersionWarningText = "EID, oyunun en yeni Steam sürümüne göre hazırlandı#Senin sürümün desteklenmiyor, bazı bilgiler yanlış olabilir#(Bu uyarıyı EID ayarlarından kapatabilirsin)"
+EID.descriptions[languageCode].PandorasBoxStrangeKeyEffect = "Bunun yerine anahtarın gider, rastgele havuzlardan 6 eşya çıkar"
+EID.descriptions[languageCode].ResultsWithX = "({1} varken)"
+EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} TEK KULLANIMLIK {{Warning}}"
+EID.descriptions[languageCode].TaintedCainPedestalBase = "Dokununca 3-8 rastgele ganimete dönüşür"
+EID.descriptions[languageCode].TaintedCainPedestalBaseBirthright = "Dokununca {{BlinkBirthright}}6-16{{CR}} rastgele ganimete dönüşür"
+EID.descriptions[languageCode].TaintedCainPedestalBonus = "%33 ihtimalle fazladan {1}"
+EID.descriptions[languageCode].TaintedCainPedestalDaemonsTail = "%80 daha az kalp çıkar"
+EID.descriptions[languageCode].TaintedCainPedestalGuaranteed = "Kesin çıkar: {1}"
+EID.descriptions[languageCode].TaintedCainPedestalLuckyToe = "%66 ihtimalle fazladan 1 ganimet"
+EID.descriptions[languageCode].TaintedCainPedestalLuckyToeBirthright = "%66 ihtimalle fazladan {{BlinkBirthright}}2{{CR}} ganimet"
+EID.descriptions[languageCode].VariableCharge = "{1} şarj:"
+EID.descriptions[languageCode].VoidOptionText = " yutulur, bu kalır"
+EID.descriptions[languageCode].VoidShopText = "Alıp hemen yutarsan kazanacakların:"
+EID.descriptions[languageCode].diceHeader = "[Zar Odası]"
+EID.descriptions[languageCode].goldenTrinket = "Etkisi iki katına çıktı!"
+EID.descriptions[languageCode].itemPoolFor = "Eşya havuzu:"
+EID.descriptions[languageCode].itemPoolNames = {"Dükkan", "Boss", "Şeytan", "Melek", "Gizli Oda", "Kütüphane", "Bul Karayı Al Parayı", "Altın Sandık", "Kırmızı Sandık", "Dilenci", "Şeytan Dilenci", "Lanet Odası", "Anahtar Dilencisi", "Şarjlı Otlakçı", "Annemin Sandığı", "Açgözlü Hazine", "Açgözlü Boss", "Açgözlü Dükkan", "Açgözlü Şeytan", "Açgözlü Melek", "Açgözlü Lanet", "Açgözlü Gizli Oda", "Kanca Makinesi", "Ultra Gizli Oda", "Bomba Otlakçısı", "Planetaryum", "Eski Sandık", "Bebek Dükkanı", "Ahşap Sandık", "Çürük Dilenci", [0] = "Hazine"}
+EID.descriptions[languageCode].languageName = "Turkish"
+EID.descriptions[languageCode].quadrupledTrinket = "Etkisi dört katına çıktı!"
+EID.descriptions[languageCode].sacrificeHeader = "[Sonraki kurban]"
+EID.descriptions[languageCode].spindownError = "Eşya yok olur"
+EID.descriptions[languageCode].transformations = {"", "Guppy", "Mantar Adam", "Beelzebub", "Yapışık", "Kafası Güzel", "Evet anne?!", "Boku Yedik", "Bob", "Leviathan", "Serafim", "Süper Otlakçı", "Kitap Kurdu", "Örümcek Bebek", "Yetişkin", "Ezici", "Ruh Çağıran"}
+EID.descriptions[languageCode].tripledTrinket = "Etkisi üç katına çıktı!"
+EID.descriptions[languageCode].unidentifiedPill = "Tanımlanmamış Hap"
